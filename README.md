@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Makerverse
 
-## Getting Started
+Makerverse is the SunShade Systems phygital commerce service. It helps makers sell limited physical goods, run timed drops, reserve stock, operate a vendor booth console, and send drop alert email.
 
-First, run the development server:
+## Documentation
 
-```bash
+The Fumadocs-ready documentation set lives in [`docs/`](docs/):
+
+- [`docs/index.mdx`](docs/index.mdx) — plain-language overview, environments, capabilities, and system neighbors.
+- [`docs/architecture.mdx`](docs/architecture.mdx) — data flows, schema contracts, API endpoints, authentication rules, and off-limits boundaries.
+- [`docs/setup.mdx`](docs/setup.mdx) — zero-secret setup, environment variables, and verification commands.
+- [`docs/meta.json`](docs/meta.json) — sidebar ordering for the mounted documentation portal.
+
+## Quick start
+
+Use Node.js 22. From the repository root in PowerShell:
+
+```powershell
+npm ci
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. The default `.env.example` uses zero-secret offline mock mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Before opening a pull request, run:
 
-## Learn More
+```powershell
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Target pull requests at `staging`. Do not add SQL migrations to this repository; schema migrations belong in `sunshade-db-platform`.
