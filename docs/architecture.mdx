@@ -96,10 +96,11 @@ Admin API authentication accepts `Authorization: Bearer <token>` or `x-admin-key
 ### Storefront catalog flow
 
 1. Browser pages call the public API routes or data-access modules.
-2. Data-access modules query Supabase first.
-3. Successful empty database results stay empty.
-4. Mock rows are used only when `NEXT_PUBLIC_USE_MOCKS=true` outside production. `MAKERVERSE_OFFLINE_MOCKS=1` prevents live server clients, and `NEXT_PUBLIC_OFFLINE_MOCKS=1` prevents live browser clients. Together these flags support zero-secret local mock development.
-5. Production must not resurrect mock rows after an empty authoritative database query.
+2. Data-access modules query Supabase first when a live client is configured.
+3. Successful empty database results normally stay empty.
+4. In mock-enabled development, `getVendorBatches` is the current exception and substitutes sample batches after a successful empty schedule query.
+5. Mock rows are enabled only by `NEXT_PUBLIC_USE_MOCKS=true` outside production. `MAKERVERSE_OFFLINE_MOCKS=1` prevents live server clients, and `NEXT_PUBLIC_OFFLINE_MOCKS=1` prevents live browser clients. The offline flags do not enable mock rows by themselves.
+6. Production must not resurrect mock rows after an empty authoritative database query.
 
 ### Vendor authentication flow
 
@@ -136,7 +137,7 @@ Admin API authentication accepts `Authorization: Bearer <token>` or `x-admin-key
 4. The dispatcher claims a batch with `drop_alert_claimed_at` to prevent duplicate concurrent sends.
 5. It deduplicates active brand, product-line, and batch subscriptions by email address.
 6. `@digitalcanopy/email` sends the batch notification through Resend.
-7. The dispatcher writes `drop_alert_sent_at` only after a live send. Dry runs clear the claim lease instead.
+7. The dispatcher writes `drop_alert_sent_at` after non-dry-run processing, even when the batch has no subscribers. Treat it as a completion marker rather than proof that an email was delivered. Dry runs clear the claim lease instead.
 8. Resend webhooks write telemetry events with `svix_id` idempotency.
 9. Complaints, suppressions, and non-transient bounces deactivate matching active subscriptions.
 
@@ -152,7 +153,7 @@ Admin API authentication accepts `Authorization: Bearer <token>` or `x-admin-key
 - `GET /api/unsubscribe` must remain read-only so mail scanners cannot unsubscribe users.
 - Cron secrets are compared in constant time.
 - Resend webhook signatures use the signed content form `<id>.<timestamp>.<rawBody>`, a five-minute replay tolerance, and constant-time signature comparison.
-- Mock datasets are development and test tools only. They must not appear in production or after a successful empty database result.
+- Mock datasets are development and test tools only. They must not appear in production. New data-access paths must not resurrect mocks after a successful empty database result; the existing vendor-schedule exception is documented above.
 
 ## Provenance cryptography notes
 

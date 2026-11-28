@@ -20,7 +20,7 @@ Read `docs/architecture.mdx` before changing API routes, server actions, data ac
 2. Every Supabase query or mutation must check the returned `{ error }` before using data or reporting success.
 3. Never expose `SUPABASE_SERVICE_ROLE_KEY`, webhook secrets, cron secrets, NFC keys, or real personal data to browser code, logs, Git, or documentation examples.
 4. Do not invent runtime metrics, seed fake production data, or hardcode machine-specific filesystem paths.
-5. Mock data is allowed only outside production when `NEXT_PUBLIC_USE_MOCKS=true` or during explicit zero-secret local development with `MAKERVERSE_OFFLINE_MOCKS=1` and `NEXT_PUBLIC_OFFLINE_MOCKS=1`. A successful empty database result must remain empty.
+5. Mock data is allowed only outside production when `NEXT_PUBLIC_USE_MOCKS=true`. `MAKERVERSE_OFFLINE_MOCKS=1` and `NEXT_PUBLIC_OFFLINE_MOCKS=1` disable live Supabase clients for zero-secret local development, but they do not independently enable mock data. New data-access paths must keep successful empty database results empty; the current vendor-schedule exception is documented in `docs/architecture.mdx`.
 6. Never trust client-supplied user IDs, shopper session headers, email ownership, or `user_metadata` roles as proof of identity or privilege.
 7. Administrative authorization must use a configured service/admin credential or Supabase Auth plus `app_metadata.role` values `admin` or `service_role`.
 8. Shopper demand signals and hold mutations must follow the server-side identity rules in `lib/auth/shopperAuth.ts`.

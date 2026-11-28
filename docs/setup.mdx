@@ -52,7 +52,7 @@ Blank values in `.env.example` mean the optional service is disabled locally. Fi
 | `NEXT_PUBLIC_USE_MOCKS` | Zero-secret local mode | Set to `true` to enable mock data outside production. |
 | `NEXT_PUBLIC_SUPABASE_URL` | Live Supabase mode | Public Supabase project URL used by browser and server clients. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Live Supabase mode | Public anon key used by browser and server clients. |
-| `SUPABASE_URL` | Live Supabase fallback | Server-only fallback URL when `NEXT_PUBLIC_SUPABASE_URL` is absent. |
+| `SUPABASE_URL` | Alternate server-only URL | Read only by service-role setup after the public URL. `next.config.ts` currently replaces a missing public URL with a placeholder, so do not rely on this fallback. Set `NEXT_PUBLIC_SUPABASE_URL` explicitly. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server mutations, admin auth, cron, webhooks, and dispatch | Server-only service key. Never expose it to browser code. |
 | `REDIS_URL` | Shared or multi-worker hold testing | Redis connection string for the cart-hold engine. Leave empty to use the in-memory engine. |
 | `ADMIN_API_KEY` | Admin API development | Shared server-side admin credential accepted by admin routes and shopper privileged checks. |
