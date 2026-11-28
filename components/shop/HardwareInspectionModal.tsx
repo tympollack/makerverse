@@ -92,7 +92,7 @@ export function HardwareInspectionModal({
       footer={
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-mono text-white/40 uppercase block">Unit Price</span>
+            <span className="text-[10px] font-mono text-white/65 uppercase block">Unit Price</span>
             <PriceTag cents={product.price} className="text-xl font-bold" />
           </div>
 
@@ -104,10 +104,10 @@ export function HardwareInspectionModal({
               className={cn(
                 "flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer select-none",
                 product.stock === 0
-                  ? "bg-white/10 text-white/40 border border-white/10 cursor-not-allowed"
+                  ? "bg-white/10 text-white/65 border border-white/10 cursor-not-allowed"
                   : holdPlaced
                     ? "bg-emerald-600 text-white border border-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
-                    : "bg-[#CC5500] hover:bg-[#E0621A] text-white border border-[#CC5500]/50 shadow-[0_0_20px_rgba(204,85,0,0.3)]",
+                    : "bg-[#B84A00] hover:bg-[#E0621A] text-white border border-[#CC5500]/50 shadow-[0_0_20px_rgba(204,85,0,0.3)]",
               )}
             >
               {holdLoading ? (
@@ -146,7 +146,7 @@ export function HardwareInspectionModal({
             "px-4 py-3 text-xs font-mono font-medium border-b-2 transition-colors cursor-pointer flex items-center gap-2",
             activeTab === "spec"
               ? "border-[#CC5500] text-orange-400"
-              : "border-transparent text-white/50 hover:text-white/80",
+              : "border-transparent text-white/65 hover:text-white/80",
           )}
         >
           <Cpu className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export function HardwareInspectionModal({
             "px-4 py-3 text-xs font-mono font-medium border-b-2 transition-colors cursor-pointer flex items-center gap-2",
             activeTab === "cmac"
               ? "border-cyan-400 text-cyan-300"
-              : "border-transparent text-white/50 hover:text-white/80",
+              : "border-transparent text-white/65 hover:text-white/80",
           )}
         >
           <Zap className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ export function HardwareInspectionModal({
             "px-4 py-3 text-xs font-mono font-medium border-b-2 transition-colors cursor-pointer flex items-center gap-2",
             activeTab === "craft"
               ? "border-amber-400 text-amber-300"
-              : "border-transparent text-white/50 hover:text-white/80",
+              : "border-transparent text-white/65 hover:text-white/80",
           )}
         >
           <Tag className="w-3.5 h-3.5" />
@@ -190,23 +190,23 @@ export function HardwareInspectionModal({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="p-3.5 rounded-xl border border-white/10 bg-white/5 space-y-1">
-                <p className="text-[10px] font-mono text-white/40 uppercase">Hardware Silicon Model</p>
+                <p className="text-[10px] font-mono text-white/65 uppercase">Hardware Silicon Model</p>
                 <p className="text-xs font-mono font-semibold text-white">
                   {product.hardwareSpec.chipModel}
                 </p>
               </div>
               <div className="p-3.5 rounded-xl border border-white/10 bg-white/5 space-y-1">
-                <p className="text-[10px] font-mono text-white/40 uppercase">UID Factory Identifier</p>
+                <p className="text-[10px] font-mono text-white/65 uppercase">UID Factory Identifier</p>
                 <ChipUID uid={product.hardwareSpec.uid} />
               </div>
               <div className="p-3.5 rounded-xl border border-white/10 bg-white/5 space-y-1">
-                <p className="text-[10px] font-mono text-white/40 uppercase">RF Frequency Protocol</p>
+                <p className="text-[10px] font-mono text-white/65 uppercase">RF Frequency Protocol</p>
                 <p className="text-xs font-mono text-white/80">
                   {product.hardwareSpec.frequency}
                 </p>
               </div>
               <div className="p-3.5 rounded-xl border border-white/10 bg-white/5 space-y-1">
-                <p className="text-[10px] font-mono text-white/40 uppercase">Memory Allocation</p>
+                <p className="text-[10px] font-mono text-white/65 uppercase">Memory Allocation</p>
                 <p className="text-xs font-mono text-white/80">
                   {product.hardwareSpec.memoryCapacity}
                 </p>
@@ -218,7 +218,7 @@ export function HardwareInspectionModal({
                 <ShieldCheck className="w-4 h-4 text-cyan-400" />
                 <span>Security Tier: {tierConfig.hardwareLevel}</span>
               </div>
-              <p className="text-xs text-cyan-100/70 leading-relaxed">
+              <p className="text-xs text-cyan-100 leading-relaxed">
                 {tierConfig.description}
               </p>
             </div>
@@ -260,7 +260,7 @@ export function HardwareInspectionModal({
             {/* Interactive CMAC Generator Simulation */}
             <div className="p-4 rounded-xl border border-white/10 bg-black/50 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-white/50">Simulated NFC Tap Signature</span>
+                <span className="text-xs font-mono text-white/65">Simulated NFC Tap Signature</span>
                 <button
                   type="button"
                   onClick={handleTestCMAC}
@@ -299,7 +299,7 @@ export function HardwareInspectionModal({
             </div>
 
             <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-3">
-              <p className="text-xs font-mono text-white/40 uppercase">Materials Breakdown</p>
+              <p className="text-xs font-mono text-white/65 uppercase">Materials Breakdown</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {product.materials.map((mat) => (
                   <div

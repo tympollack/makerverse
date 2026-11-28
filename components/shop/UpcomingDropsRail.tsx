@@ -79,7 +79,7 @@ export function UpcomingDropsRail({
             {teasers.length} QUEUED
           </span>
         </div>
-        <span className="font-mono text-[11px] text-white/45">
+        <span className="font-mono text-[11px] text-white/65">
           Checkout locked until exact goes_live_at timestamp
         </span>
       </div>

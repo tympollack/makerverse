@@ -1,6 +1,6 @@
 // components/__tests__/MakerOnboardingAndGetBent.test.tsx
 import React from "react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { submitPilotApplication } from "@/app/actions/pilotApplication";
@@ -197,6 +197,16 @@ describe("Task 2: Public Maker & Artist Onboarding Page (app/page.tsx)", () => {
 });
 
 describe("Task 3: Live 24-Hour Anti-Black Friday Flagship Drop (/get-bent)", () => {
+  beforeEach(() => {
+    vi.spyOn(Date, "now").mockReturnValue(
+      new Date("2026-11-27T12:00:00-05:00").getTime(),
+    );
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("renders urgency header, pure-typography shirt preview, and dual-track checkout", async () => {
     const user = userEvent.setup();
     render(<GetBentFlagshipDropPage />);

@@ -23,12 +23,12 @@ const VARIANT_STYLES: Record<BadgeVariant, string> = {
   ACTIVE_HOLD:
     "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   PAYMENT_RETRYING:
-    "bg-amber-500/15 text-amber-400 border-amber-500/30 animate-pulse",
+    "bg-amber-500/15 text-amber-300 border-amber-500/30",
   EXPIRED_RELEASE:
     "bg-red-500/15 text-red-400 border-red-500/30",
   // Chip lock states
   UNLOCKED:
-    "bg-white/10 text-white/50 border-white/10",
+    "bg-white/10 text-white/65 border-white/10",
   PASSWORD_PROTECTED:
     "bg-orange-500/15 text-orange-400 border-orange-500/30",
   LOCKED_BITS:
@@ -39,7 +39,7 @@ const VARIANT_STYLES: Record<BadgeVariant, string> = {
   IN_STOCK:
     "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   LOW_STOCK:
-    "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    "bg-amber-500/15 text-amber-300 border-amber-500/30",
   OUT_OF_STOCK:
     "bg-red-500/15 text-red-400 border-red-500/30",
   // POS Tx
@@ -48,7 +48,7 @@ const VARIANT_STYLES: Record<BadgeVariant, string> = {
   MINT_COMPLETE:
     "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   UNCLAIMED:
-    "bg-white/10 text-white/40 border-white/10",
+    "bg-white/10 text-white/65 border-white/10",
   BATCH_QUEUED:
     "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
   // POS Mode
@@ -62,7 +62,7 @@ const VARIANT_STYLES: Record<BadgeVariant, string> = {
   CONNECTED:
     "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   DEGRADED:
-    "bg-amber-500/15 text-amber-400 border-amber-500/30 animate-pulse",
+    "bg-amber-500/15 text-amber-300 border-amber-500/30",
   OFFLINE:
     "bg-red-500/15 text-red-400 border-red-500/30",
   // Misc
@@ -122,7 +122,7 @@ export function StatusBadge({ variant, label, className, dot = false }: StatusBa
 const CHIP_TIER_STYLES: Record<ChipTier, { label: string; style: string }> = {
   QR_REGISTRY: {
     label: "QR Registry",
-    style: "bg-white/8 text-white/50 border-white/15",
+    style: "bg-white/8 text-white/65 border-white/15",
   },
   NTAG213_SERIALIZED: {
     label: "NTAG213 · Serialized",

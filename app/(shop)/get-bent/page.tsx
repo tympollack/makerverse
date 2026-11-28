@@ -122,10 +122,10 @@ export default function GetBentFlagshipDropPage() {
               href="/"
               className="font-mono text-xs sm:text-sm font-bold tracking-widest text-orange-400 hover:text-orange-300 transition-colors flex items-center gap-2"
             >
-              <span className="w-2 h-2 rounded-full bg-[#CC5500] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#B84A00] animate-pulse" />
               <span>MAKERVERSE</span>
             </Link>
-            <span className="text-white/25">/</span>
+            <span className="text-white/65">/</span>
             <span className="font-mono text-xs text-[#F9F9F9] font-semibold">
               @get-bent
             </span>
@@ -188,7 +188,7 @@ export default function GetBentFlagshipDropPage() {
                 </span>
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-mono text-xs text-white/45">24HR WINDOW:</span>
+                <span className="font-mono text-xs text-white/65">24HR WINDOW:</span>
                 <CountdownTimer
                   expiresAt={timerCutoffMs}
                   className="text-xl sm:text-2xl font-bold text-[#22D3EE]"
@@ -269,7 +269,7 @@ export default function GetBentFlagshipDropPage() {
 
           <Link
             href="/#apply"
-            className="px-5 py-3 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all flex items-center gap-2 whitespace-nowrap"
+            className="px-5 py-3 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all flex items-center gap-2 whitespace-nowrap"
           >
             <span>Claim Founding Shop</span>
             <ArrowRight className="w-4 h-4" />

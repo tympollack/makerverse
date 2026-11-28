@@ -271,7 +271,7 @@ export function ProductRegistrationDrawer({
                   <h2 className="text-base font-bold text-white tracking-wide">
                     Register Product & Mint SKU
                   </h2>
-                  <p className="text-xs font-mono text-white/40">
+                  <p className="text-xs font-mono text-white/65">
                     Physical craft anchor · EIP-2981 contract specification
                   </p>
                 </div>
@@ -281,7 +281,7 @@ export function ProductRegistrationDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close registration drawer"
-                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/65 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -317,29 +317,33 @@ export function ProductRegistrationDrawer({
                   <h3 className="text-xs font-mono font-semibold text-orange-400 uppercase tracking-wider">
                     01 // Product & Batch Metadata
                   </h3>
-                  <span className="text-[10px] font-mono text-white/30">Craftsman Catalog</span>
+                  <span className="text-[10px] font-mono text-white/65">Craftsman Catalog</span>
                 </div>
 
                 {/* Title */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-white/70 flex items-center justify-between">
+                  <label
+                    htmlFor="reg-product-title"
+                    className="text-xs font-mono text-white/70 flex items-center justify-between"
+                  >
                     <span>Product Title</span>
-                    <span className="text-[10px] text-white/30">Required</span>
+                    <span className="text-[10px] text-white/65">Required</span>
                   </label>
                   <input
+                    id="reg-product-title"
                     type="text"
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Blackened Copper Keyring — Gen 2"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#CC5500] focus:ring-1 focus:ring-[#CC5500]/50 transition-all font-sans"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[#CC5500] focus:ring-1 focus:ring-[#CC5500]/50 transition-all font-sans"
                   />
                 </div>
 
                 {/* SKU with Auto-Generator */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono text-white/70">
+                    <label htmlFor="reg-sku-code" className="text-xs font-mono text-white/70">
                       SKU Code Identifier
                     </label>
                     <button
@@ -353,12 +357,13 @@ export function ProductRegistrationDrawer({
                   </div>
                   <div className="relative">
                     <input
+                      id="reg-sku-code"
                       type="text"
                       required
                       value={sku}
                       onChange={(e) => setSku(e.target.value.toUpperCase())}
                       placeholder="FC-BLT-K2-009"
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 font-mono text-sm text-cyan-300 tracking-wider placeholder:text-white/20 focus:outline-none focus:border-[#CC5500] focus:ring-1 focus:ring-[#CC5500]/50 transition-all"
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 font-mono text-sm text-cyan-300 tracking-wider placeholder:text-white/55 focus:outline-none focus:border-[#CC5500] focus:ring-1 focus:ring-[#CC5500]/50 transition-all"
                     />
                   </div>
                 </div>
@@ -367,10 +372,11 @@ export function ProductRegistrationDrawer({
                 <div className="grid grid-cols-2 gap-4">
                   {/* Stock Qty */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-white/70">
+                    <label htmlFor="reg-batch-size" className="text-xs font-mono text-white/70">
                       Batch Size (Max Stock)
                     </label>
                     <input
+                      id="reg-batch-size"
                       type="number"
                       min={1}
                       max={500}
@@ -383,14 +389,15 @@ export function ProductRegistrationDrawer({
 
                   {/* Price USD */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-white/70">
+                    <label htmlFor="reg-retail-price" className="text-xs font-mono text-white/70">
                       Retail Price (USD)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-white/35 text-sm">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-white/65 text-sm">
                         $
                       </span>
                       <input
+                        id="reg-retail-price"
                         type="number"
                         step="0.5"
                         min={1}
@@ -437,7 +444,7 @@ export function ProductRegistrationDrawer({
                               "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5",
                               isSelected
                                 ? "bg-[#CC5500]/20 text-orange-300"
-                                : "bg-white/5 text-white/40",
+                                : "bg-white/5 text-white/65",
                             )}
                           >
                             <Icon className="w-4 h-4" />
@@ -453,12 +460,12 @@ export function ProductRegistrationDrawer({
                                 {tier.label}
                               </span>
                               {isSelected && (
-                                <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#CC5500] text-white font-bold uppercase tracking-wider">
+                                <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#B84A00] text-white font-bold uppercase tracking-wider">
                                   Selected
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] text-white/50 mt-0.5">{tier.sublabel}</p>
+                            <p className="text-[11px] text-white/65 mt-0.5">{tier.sublabel}</p>
                             <p className="text-[10px] font-mono text-cyan-300/70 mt-1 truncate">
                               Protocol: {tier.cryptoProtocol}
                             </p>
@@ -481,7 +488,7 @@ export function ProductRegistrationDrawer({
                       03 // EIP-2981 Secondary Royalty
                     </h3>
                   </div>
-                  <span className="text-[10px] font-mono text-white/40">On-Chain Enforced</span>
+                  <span className="text-[10px] font-mono text-white/65">On-Chain Enforced</span>
                 </div>
 
                 {/* Slider Component */}
@@ -491,7 +498,7 @@ export function ProductRegistrationDrawer({
                       Secondary Resale Royalty
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-white/30">
+                      <span className="text-[10px] font-mono text-white/65">
                         {royaltyBps} bps
                       </span>
                       <MonoValue glow="orange" className="text-base font-bold">
@@ -504,6 +511,7 @@ export function ProductRegistrationDrawer({
                   <div className="space-y-1.5">
                     <input
                       type="range"
+                      aria-label="Secondary Resale Royalty basis points"
                       min={500}
                       max={1000}
                       step={50}
@@ -511,7 +519,7 @@ export function ProductRegistrationDrawer({
                       onChange={(e) => setRoyaltyBps(Number(e.target.value))}
                       className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#CC5500]"
                     />
-                    <div className="flex justify-between font-mono text-[9px] text-white/30">
+                    <div className="flex justify-between font-mono text-[9px] text-white/65">
                       <span>5.0% (Min threshold)</span>
                       <span>7.5% (Recommended)</span>
                       <span>10.0% (Cap)</span>
@@ -536,7 +544,7 @@ export function ProductRegistrationDrawer({
                               "px-2 py-0.5 rounded font-mono text-[9px] transition-colors cursor-pointer",
                               simulatedResalePrice === amt
                                 ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                                : "bg-white/5 text-white/40 hover:bg-white/10 hover:text-white",
+                                : "bg-white/5 text-white/65 hover:bg-white/10 hover:text-white",
                             )}
                           >
                             ${amt}
@@ -560,33 +568,33 @@ export function ProductRegistrationDrawer({
                     {/* Split Details Breakdown Table */}
                     <div className="grid grid-cols-3 gap-2 text-center pt-1">
                       <div className="p-2 rounded-lg bg-orange-500/10 border border-orange-500/20">
-                        <p className="text-[9px] font-mono text-orange-300/80 uppercase">
+                        <p className="text-[9px] font-mono text-orange-300 uppercase">
                           Maker Net Payout
                         </p>
                         <MonoValue glow="orange" className="text-xs font-bold mt-0.5">
                           ${makerNetPayout.toFixed(2)}
                         </MonoValue>
-                        <span className="text-[8px] font-mono text-white/30 block">
+                        <span className="text-[8px] font-mono text-white/65 block">
                           {(Number(royaltyPercent) * 0.9).toFixed(1)}% net
                         </span>
                       </div>
 
                       <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
-                        <p className="text-[9px] font-mono text-cyan-300/80 uppercase">
+                        <p className="text-[9px] font-mono text-cyan-300 uppercase">
                           Protocol Fee
                         </p>
                         <MonoValue glow="cyan" className="text-xs font-bold mt-0.5">
                           ${protocolCut.toFixed(2)}
                         </MonoValue>
-                        <span className="text-[8px] font-mono text-white/30 block">10% of cut</span>
+                        <span className="text-[8px] font-mono text-white/65 block">10% of cut</span>
                       </div>
 
                       <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-                        <p className="text-[9px] font-mono text-white/40 uppercase">Reseller Net</p>
+                        <p className="text-[9px] font-mono text-white/65 uppercase">Reseller Net</p>
                         <MonoValue glow="white" className="text-xs font-bold mt-0.5">
                           ${resellerGrossPayout.toFixed(2)}
                         </MonoValue>
-                        <span className="text-[8px] font-mono text-white/30 block">
+                        <span className="text-[8px] font-mono text-white/65 block">
                           {(100 - Number(royaltyPercent)).toFixed(1)}% share
                         </span>
                       </div>
@@ -608,7 +616,7 @@ export function ProductRegistrationDrawer({
                     <p className="text-xs font-semibold text-white/90">
                       Modification Co-Signing Required
                     </p>
-                    <p className="text-[11px] text-white/40">
+                    <p className="text-[11px] text-white/65">
                       Require maker cryptographic signature to validate secondary customizations, repairs, or refurbishments on-chain.
                     </p>
                   </div>
@@ -616,10 +624,13 @@ export function ProductRegistrationDrawer({
                   {/* Switch toggle */}
                   <button
                     type="button"
+                    role="switch"
+                    aria-checked={coSignRequired}
+                    aria-label="Modification Co-Signing Required"
                     onClick={() => setCoSignRequired(!coSignRequired)}
                     className={cn(
                       "relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-                      coSignRequired ? "bg-[#CC5500]" : "bg-white/15",
+                      coSignRequired ? "bg-[#B84A00]" : "bg-white/15",
                     )}
                   >
                     <span

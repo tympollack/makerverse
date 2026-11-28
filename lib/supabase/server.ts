@@ -9,6 +9,10 @@ let serviceRoleClient: SupabaseClient<Database, "makerverse"> | null = null;
  * Server-side Supabase client using anon key.
  */
 export function getSupabaseServerClient(): SupabaseClient<Database, "makerverse"> | null {
+  if (process.env.MAKERVERSE_OFFLINE_MOCKS === "1") {
+    return null;
+  }
+
   if (serverClient) {
     return serverClient;
   }
@@ -36,6 +40,10 @@ export function getSupabaseServerClient(): SupabaseClient<Database, "makerverse"
  * Server-side Supabase client using Service Role key for atomic backend operations.
  */
 export function getSupabaseServiceRoleClient(): SupabaseClient<Database, "makerverse"> | null {
+  if (process.env.MAKERVERSE_OFFLINE_MOCKS === "1") {
+    return null;
+  }
+
   if (serviceRoleClient) {
     return serviceRoleClient;
   }

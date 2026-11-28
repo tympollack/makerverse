@@ -107,7 +107,7 @@ export function BatchSettlementModal({
               key={sz}
               className="p-3 rounded-xl bg-black/50 border border-white/10 text-center"
             >
-              <span className="block font-mono text-[10px] text-white/45">{sz}</span>
+              <span className="block font-mono text-[10px] text-white/65">{sz}</span>
               <span className="block font-mono text-lg font-extrabold text-white mt-0.5">
                 {summary.sizeBreakdown[sz]}
               </span>
@@ -123,7 +123,7 @@ export function BatchSettlementModal({
             <DollarSign className="w-3.5 h-3.5" />
             <span>02 // Financial Settlement Breakdown</span>
           </h3>
-          <span className="font-mono text-[10px] text-white/45">
+          <span className="font-mono text-[10px] text-white/65">
             2% ($0.05 min) + 80/20 Surplus
           </span>
         </div>
@@ -173,7 +173,7 @@ export function BatchSettlementModal({
           type="button"
           onClick={handleDownloadPirateShip}
           disabled={orders.length === 0 || !hasShippingAddresses}
-          className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] disabled:opacity-40 font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(204,85,0,0.3)] cursor-pointer disabled:cursor-not-allowed"
+          className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] disabled:opacity-40 font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(204,85,0,0.3)] cursor-pointer disabled:cursor-not-allowed"
         >
           <Download className="w-4 h-4" />
           <span>Export Pirate Ship CSV</span>

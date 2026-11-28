@@ -209,11 +209,11 @@ export function ProvenanceBadge({
           <p className={cn("font-mono text-xs font-semibold leading-tight truncate", textStyle)}>
             {label}
           </p>
-          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-white/50 flex-shrink-0">
+          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-white/65 flex-shrink-0">
             {securityLevel}
           </span>
         </div>
-        <p className="font-mono text-[10px] text-white/40 leading-tight mt-0.5">
+        <p className="font-mono text-[10px] text-white/65 leading-tight mt-0.5">
           {sublabel}
         </p>
       </div>

@@ -1,7 +1,7 @@
 // components/shop/DropShareBar.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Share2, Copy, Check, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,11 @@ export function DropShareBar({
 }: DropShareBarProps) {
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedRally, setCopiedRally] = useState(false);
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => (typeof window !== "undefined" && window.location?.origin ? window.location.origin : "https://makerverse.sunshade.icu"),
+    () => "https://makerverse.sunshade.icu",
+  );
 
   const normalizedHandle = brandHandle.replace(/^@/, "");
   const path = sharePath || `/${normalizedHandle}`;
@@ -34,7 +39,7 @@ export function DropShareBar({
     if (typeof window !== "undefined" && window.location?.origin) {
       return `${window.location.origin}${path}`;
     }
-    return `https://makerverse.sunshade.icu${path}`;
+    return `${origin}${path}`;
   };
 
   const nextMilestone = mintedCount < 69 ? 69 : mintedCount < 420 ? 420 : mintedCount + 25;
@@ -69,7 +74,7 @@ export function DropShareBar({
   };
 
   const xIntentHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    `${rallyText} ${getShareUrl()}`,
+    `${rallyText} ${origin}${path}`,
   )}`;
 
   return (
@@ -87,7 +92,7 @@ export function DropShareBar({
           <p className="font-mono text-xs font-bold text-white truncate">
             Rally the Pool · {mintedCount} Minted
           </p>
-          <p className="font-mono text-[10px] text-white/50 truncate">{rallyText}</p>
+          <p className="font-mono text-[10px] text-white/65 truncate">{rallyText}</p>
         </div>
       </div>
 
@@ -113,7 +118,7 @@ export function DropShareBar({
         <button
           type="button"
           onClick={handleRallyShare}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#CC5500] hover:bg-[#e0621a] border border-[#CC5500]/60 font-mono text-xs font-bold text-white shadow-[0_0_16px_rgba(204,85,0,0.3)] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#B84A00] hover:bg-[#e0621a] border border-[#CC5500]/60 font-mono text-xs font-bold text-white shadow-[0_0_16px_rgba(204,85,0,0.3)] transition-colors cursor-pointer"
         >
           {copiedRally ? (
             <>

@@ -42,19 +42,19 @@ export function LedgerAuditModal({ brand, onClose }: LedgerAuditModalProps) {
     >
       <div className="p-4 rounded-xl border border-white/10 bg-black/40 space-y-2">
         <div className="flex justify-between gap-4">
-          <span className="text-white/40">Smart Contract Anchor</span>
+          <span className="text-white/65">Smart Contract Anchor</span>
           <span className="text-cyan-300 truncate">{brand.ledgerAddress}</span>
         </div>
         <div className="flex justify-between gap-4">
-          <span className="text-white/40">Registry Verification</span>
+          <span className="text-white/65">Registry Verification</span>
           <span className="text-emerald-400">Active · Cryptographically Bound</span>
         </div>
         <div className="flex justify-between gap-4">
-          <span className="text-white/40">Secondary Royalty Enforcement</span>
+          <span className="text-white/65">Secondary Royalty Enforcement</span>
           <span className="text-orange-400">EIP-2981 Standard Enabled</span>
         </div>
         <div className="flex justify-between gap-4">
-          <span className="text-white/40">Total On-Chain Royalties Disbursed</span>
+          <span className="text-white/65">Total On-Chain Royalties Disbursed</span>
           <span className="text-[#F9F9F9] font-bold">
             {formatCents(brand.totalRoyaltiesEarned)}
           </span>

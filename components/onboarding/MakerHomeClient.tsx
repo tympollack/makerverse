@@ -26,7 +26,7 @@ export function MakerHomeClient() {
               href="/"
               className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#F9F9F9] flex items-center gap-2"
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#CC5500] shadow-[0_0_10px_#CC5500]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#B84A00] shadow-[0_0_10px_#CC5500]" />
               <span>MAKERVERSE</span>
             </Link>
 
@@ -63,7 +63,7 @@ export function MakerHomeClient() {
             <button
               type="button"
               onClick={() => setIsClaimModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#CC5500] hover:bg-[#e0621a] font-mono text-xs font-bold text-white shadow-[0_0_16px_rgba(204,85,0,0.35)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#B84A00] hover:bg-[#e0621a] font-mono text-xs font-bold text-white shadow-[0_0_16px_rgba(204,85,0,0.35)] transition-colors cursor-pointer"
             >
               <span>Claim a Shop</span>
             </button>
@@ -94,7 +94,7 @@ export function MakerHomeClient() {
               <button
                 type="button"
                 onClick={() => setIsClaimModalOpen(true)}
-                className="px-6 py-3.5 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all text-center cursor-pointer"
+                className="px-6 py-3.5 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all text-center cursor-pointer"
               >
                 Claim a Founding Maker Shop
               </button>
@@ -113,19 +113,19 @@ export function MakerHomeClient() {
                 <span className="text-[#22D3EE] font-bold text-sm sm:text-base block">
                   2% Base Fee
                 </span>
-                <span className="text-white/50 text-[11px]">$0.05 min · $0/mo</span>
+                <span className="text-white/65 text-[11px]">$0.05 min · $0/mo</span>
               </div>
               <div className="p-3 rounded-xl bg-white/5 border border-white/10">
                 <span className="text-orange-300 font-bold text-sm sm:text-base block">
                   80 / 20 Split
                 </span>
-                <span className="text-white/50 text-[11px]">Auction &amp; Serial Bonus</span>
+                <span className="text-white/65 text-[11px]">Auction &amp; Serial Bonus</span>
               </div>
               <div className="p-3 rounded-xl bg-white/5 border border-white/10">
                 <span className="text-emerald-300 font-bold text-sm sm:text-base block">
                   5%–10% Resale
                 </span>
-                <span className="text-white/50 text-[11px]">Automatic Creator Royalty</span>
+                <span className="text-white/65 text-[11px]">Automatic Creator Royalty</span>
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export function MakerHomeClient() {
         <FoundingApplicationForm />
 
         {/* Footer */}
-        <footer className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/45">
+        <footer className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/65">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#CC5500]" />
             <span className="text-white/75 font-bold">MAKERVERSE</span>

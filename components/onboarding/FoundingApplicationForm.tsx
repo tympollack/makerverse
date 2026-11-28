@@ -97,7 +97,7 @@ export function FoundingApplicationFields({
             value={artistBrandName}
             onChange={(e) => setArtistBrandName(e.target.value)}
             placeholder="e.g. Get Bent Clothing / Astraea Studio"
-            className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-[#F9F9F9] placeholder:text-white/30 focus:outline-none focus:border-[#CC5500]"
+            className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-[#F9F9F9] placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
           />
         </div>
 
@@ -142,7 +142,7 @@ export function FoundingApplicationFields({
             value={portfolioHandle}
             onChange={(e) => setPortfolioHandle(e.target.value)}
             placeholder="@yourhandle or portfolio.com"
-            className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm font-mono text-[#F9F9F9] placeholder:text-white/30 focus:outline-none focus:border-[#CC5500]"
+            className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm font-mono text-[#F9F9F9] placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
           />
         </div>
 
@@ -160,7 +160,7 @@ export function FoundingApplicationFields({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="artist@studio.com"
-            className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm font-mono text-[#F9F9F9] placeholder:text-white/30 focus:outline-none focus:border-[#CC5500]"
+            className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm font-mono text-[#F9F9F9] placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
           />
         </div>
       </div>
@@ -178,14 +178,14 @@ export function FoundingApplicationFields({
           value={nextShowFestival}
           onChange={(e) => setNextShowFestival(e.target.value)}
           placeholder="e.g. Electric Forest, Renegade Craft Fair, Black Friday Drop"
-          className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-[#F9F9F9] placeholder:text-white/30 focus:outline-none focus:border-[#CC5500]"
+          className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-[#F9F9F9] placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
         />
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 px-6 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+        className="w-full py-3.5 px-6 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
       >
         <Send className="w-4 h-4" />
         <span>

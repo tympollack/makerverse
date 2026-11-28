@@ -93,7 +93,7 @@ export function SkuMatrixTable({
           const isOut = item.stock === 0;
           return (
             <div className="w-full min-w-[128px] space-y-1">
-              <div className="flex items-center justify-between font-mono text-[10px] text-white/50">
+              <div className="flex items-center justify-between font-mono text-[10px] text-white/65">
                 <span>
                   <strong className="text-white">{item.stock}</strong> / {item.maxStock}
                 </span>
@@ -151,7 +151,7 @@ export function SkuMatrixTable({
               Co-Sign Required
             </span>
           ) : (
-            <span className="text-[10px] font-mono text-white/25">—</span>
+            <span className="text-[10px] font-mono text-white/65">—</span>
           ),
       },
       {
@@ -214,13 +214,13 @@ export function SkuMatrixTable({
       <p className="text-sm font-semibold text-white">
         Register your first physical piece or batch
       </p>
-      <p className="text-xs font-mono text-white/40 leading-relaxed">
+      <p className="text-xs font-mono text-white/65 leading-relaxed">
         Bind serialized QR codes, NTAG213 apparel tags, or NTAG424 DNA silicon to your studio inventory.
       </p>
       <button
         type="button"
         onClick={onOpenRegister}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#CC5500] hover:bg-[#e0621a] font-mono text-xs font-bold text-white cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#B84A00] hover:bg-[#e0621a] font-mono text-xs font-bold text-white cursor-pointer"
       >
         <Plus className="w-3.5 h-3.5" />
         <span>Register First Drop</span>
@@ -239,7 +239,7 @@ export function SkuMatrixTable({
             <h2 className="text-sm font-bold text-white uppercase tracking-wider">
               SKU Matrix &amp; Hardware Provenance
             </h2>
-            <p className="text-[11px] font-mono text-white/35">
+            <p className="text-[11px] font-mono text-white/65">
               Active Studio Drop Inventory ({items.length} Total)
             </p>
           </div>
@@ -247,14 +247,14 @@ export function SkuMatrixTable({
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-white/30 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-white/65 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search SKU or title..."
               aria-label="Search SKU or title"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-white placeholder:text-white/25 focus:outline-none focus:border-orange-500/50"
+              className="pl-8 pr-3 py-1.5 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-white placeholder:text-white/65 focus:outline-none focus:border-orange-500/50"
             />
           </div>
 

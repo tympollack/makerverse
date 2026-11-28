@@ -98,7 +98,7 @@ function BrandHero({
           {brand.isVerified && (
             <div
               title="Verified Makerverse Ledger Anchor"
-              className="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-[#CC5500] border-2 border-[#1A1A1A] flex items-center justify-center shadow-lg shadow-orange-500/40 cursor-pointer hover:scale-110 transition-transform"
+              className="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-[#B84A00] border-2 border-[#1A1A1A] flex items-center justify-center shadow-lg shadow-orange-500/40 cursor-pointer hover:scale-110 transition-transform"
               onClick={onOpenLedgerModal}
             >
               <BadgeCheck className="w-5 h-5 text-white" />
@@ -118,7 +118,7 @@ function BrandHero({
                 Verified Ledger
               </span>
             )}
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-white/10 bg-white/5 text-white/50 text-[11px] font-mono">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-white/10 bg-white/5 text-white/65 text-[11px] font-mono">
               <MapPin className="w-3 h-3 text-orange-400" />
               {brand.studioLocation}
             </span>
@@ -131,18 +131,18 @@ function BrandHero({
               className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border border-white/10 bg-black/30 hover:border-white/20 transition-colors group cursor-pointer"
               title="Click to copy ledger address"
             >
-              <span className="text-[11px] font-mono text-cyan-300/80 group-hover:text-cyan-200">
+              <span className="text-[11px] font-mono text-cyan-300 group-hover:text-cyan-200">
                 {brand.ledgerAddress}
               </span>
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-white/40 group-hover:text-white/70" />
+                <Copy className="w-3.5 h-3.5 text-white/65 group-hover:text-white/70" />
               )}
             </button>
             <button
               onClick={onOpenLedgerModal}
-              className="text-[11px] font-mono text-white/40 hover:text-white/80 underline decoration-dotted underline-offset-4 cursor-pointer"
+              className="text-[11px] font-mono text-white/65 hover:text-white/80 underline decoration-dotted underline-offset-4 cursor-pointer"
             >
               Audit Contract
             </button>
@@ -158,7 +158,7 @@ function BrandHero({
             {brand.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded-md bg-white/5 border border-white/8 text-[11px] font-mono text-white/50"
+                className="px-2 py-0.5 rounded-md bg-white/5 border border-white/8 text-[11px] font-mono text-white/65"
               >
                 #{tag}
               </span>
@@ -185,7 +185,7 @@ function BrandHero({
           {/* Telemetry Stats Grid */}
           <div className="flex items-center gap-5 sm:gap-6 text-right">
             <div>
-              <p className="text-[11px] text-white/40 font-mono uppercase tracking-wider">
+              <p className="text-[11px] text-white/65 font-mono uppercase tracking-wider">
                 Followers
               </p>
               <motion.div
@@ -202,7 +202,7 @@ function BrandHero({
             <div className="h-8 w-px bg-white/10" />
 
             <div>
-              <p className="text-[11px] text-white/40 font-mono uppercase tracking-wider">
+              <p className="text-[11px] text-white/65 font-mono uppercase tracking-wider">
                 Products
               </p>
               <p className="font-mono text-lg font-bold tabular leading-tight text-[#F9F9F9]">
@@ -214,7 +214,7 @@ function BrandHero({
 
             <div>
               <div className="flex items-center justify-end gap-1">
-                <p className="text-[11px] text-white/40 font-mono uppercase tracking-wider">
+                <p className="text-[11px] text-white/65 font-mono uppercase tracking-wider">
                   Royalties
                 </p>
                 <span title="Secondary market royalties generated for maker via EIP-2981">
@@ -270,7 +270,7 @@ function ProductCard({
         {/* Stock Progress Status Bar */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-[11px] font-mono">
-            <span className="text-white/40">Inventory State</span>
+            <span className="text-white/65">Inventory State</span>
             <span
               className={cn(
                 "font-medium",
@@ -320,7 +320,7 @@ function ProductCard({
               <span className="font-mono text-[11px] text-cyan-400/80 bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-500/20">
                 SKU: {product.sku}
               </span>
-              <span className="font-mono text-[11px] text-white/30">
+              <span className="font-mono text-[11px] text-white/65">
                 {(product.royaltyBps / 100).toFixed(1)}% EIP-2981
               </span>
             </div>
@@ -335,7 +335,7 @@ function ProductCard({
             {product.materials.map((mat) => (
               <span
                 key={mat}
-                className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-white/50 border border-white/5"
+                className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-white/65 border border-white/5"
               >
                 {mat}
               </span>
@@ -345,7 +345,7 @@ function ProductCard({
           {/* Price & Hardware Tier footer */}
           <div className="flex items-center justify-between pt-3 border-t border-white/8 mt-2">
             <div>
-              <p className="text-[10px] font-mono text-white/40 uppercase">Price</p>
+              <p className="text-[10px] font-mono text-white/65 uppercase">Price</p>
               <PriceTag cents={product.price} className="text-lg font-bold" />
             </div>
 
@@ -578,11 +578,11 @@ export default function BrandShopPage({
             href="/"
             className="font-mono text-xs font-bold text-orange-400 tracking-widest uppercase hover:text-orange-300 transition-colors flex items-center gap-1.5"
           >
-            <span className="w-2 h-2 rounded-full bg-[#CC5500] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#B84A00] animate-pulse" />
             Makerverse
           </Link>
           <span className="text-white/20">/</span>
-          <span className="font-mono text-xs text-white/50 truncate max-w-[150px] sm:max-w-none">
+          <span className="font-mono text-xs text-white/65 truncate max-w-[150px] sm:max-w-none">
             {currentBrand.handle}
           </span>
         </div>
@@ -597,7 +597,7 @@ export default function BrandShopPage({
                 "px-2.5 py-1 rounded-lg text-xs font-mono transition-all whitespace-nowrap",
                 b.handle === currentBrand.handle
                   ? "bg-orange-500/20 text-orange-300 border border-orange-500/40 shadow-sm"
-                  : "bg-white/5 text-white/50 hover:text-white border border-white/10 hover:border-white/20",
+                  : "bg-white/5 text-white/65 hover:text-white border border-white/10 hover:border-white/20",
               )}
             >
               {b.name}
@@ -655,7 +655,7 @@ export default function BrandShopPage({
                   {filteredProducts.length} items
                 </span>
               </div>
-              <p className="text-xs text-white/50 mt-0.5">
+              <p className="text-xs text-white/65 mt-0.5">
                 Object-centric social craft lines with embedded hardware verification.
               </p>
             </div>
@@ -663,7 +663,7 @@ export default function BrandShopPage({
             {/* Search and Stock Filter Bar */}
             <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
               <div className="relative flex-1 sm:w-64">
-                <Search className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-white/65 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Search title, SKU, metal..."
@@ -674,7 +674,7 @@ export default function BrandShopPage({
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/65 hover:text-white text-xs"
                   >
                     ×
                   </button>
@@ -710,7 +710,7 @@ export default function BrandShopPage({
                   "px-3 py-1.5 rounded-xl border whitespace-nowrap transition-all duration-200 cursor-pointer select-none",
                   selectedTier === tier.id
                     ? "border-[#CC5500]/60 bg-[#CC5500]/15 text-orange-200 font-semibold shadow-[0_0_12px_rgba(204,85,0,0.2)]"
-                    : "border-white/10 bg-white/5 text-white/50 hover:border-white/20 hover:text-white/80",
+                    : "border-white/10 bg-white/5 text-white/65 hover:border-white/20 hover:text-white/80",
                 )}
               >
                 {tier.label}
@@ -734,7 +734,7 @@ export default function BrandShopPage({
             <FrostedCard className="text-center py-12 space-y-3">
               <ShoppingBag className="w-10 h-10 text-white/20 mx-auto" />
               <p className="text-sm font-semibold text-white/80">No matching craft items found</p>
-              <p className="text-xs font-mono text-white/40 max-w-sm mx-auto">
+              <p className="text-xs font-mono text-white/65 max-w-sm mx-auto">
                 Try loosening your filter criteria or clearing the search query.
               </p>
               <button
@@ -763,13 +763,13 @@ export default function BrandShopPage({
                   Shoppable Spatial Posts
                 </h2>
                 <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#CC5500]/15 border border-[#CC5500]/30">
-                  <span className="w-2 h-2 rounded-full bg-[#CC5500] pin-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#B84A00] pin-pulse" />
                   <span className="text-[10px] font-mono text-orange-300 font-semibold">
                     Live Spatial Pins
                   </span>
                 </div>
               </div>
-              <p className="text-xs font-mono text-white/40">
+              <p className="text-xs font-mono text-white/65">
                 Interactive real-world craftsman scenes
               </p>
             </div>
@@ -803,7 +803,7 @@ export default function BrandShopPage({
 
                     {/* Pin Count Pill */}
                     <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-orange-500/40 font-mono text-[10px] font-semibold text-orange-300 flex items-center gap-1.5 shadow-lg">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#CC5500] animate-ping" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B84A00] animate-ping" />
                       <span>
                         {post.pins.length} Pin{post.pins.length !== 1 ? "s" : ""}
                       </span>
@@ -811,7 +811,7 @@ export default function BrandShopPage({
 
                     {/* Open prompt overlay */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
-                      <span className="px-3 py-1.5 rounded-lg bg-[#CC5500] text-white font-mono text-xs font-semibold shadow-xl flex items-center gap-1.5">
+                      <span className="px-3 py-1.5 rounded-lg bg-[#B84A00] text-white font-mono text-xs font-semibold shadow-xl flex items-center gap-1.5">
                         <Maximize2 className="w-3.5 h-3.5" />
                         Expand Spatial View
                       </span>
@@ -826,14 +826,14 @@ export default function BrandShopPage({
 
                     <div className="flex items-center gap-1.5 mt-auto pt-2 border-t border-white/5">
                       <MapPin className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
-                      <span className="font-mono text-[11px] text-white/50 truncate">
+                      <span className="font-mono text-[11px] text-white/65 truncate">
                         {post.location}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-white/25 flex-shrink-0" />
-                      <span className="font-mono text-[10px] text-white/40">
+                      <Clock className="w-3.5 h-3.5 text-white/65 flex-shrink-0" />
+                      <span className="font-mono text-[10px] text-white/65">
                         {relativeTime(post.timestamp)}
                       </span>
                     </div>
@@ -845,7 +845,7 @@ export default function BrandShopPage({
         )}
 
         {/* Ecosystem Footer Bar with SDK Version Release Info */}
-        <footer className="pt-8 pb-12 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40 font-mono">
+        <footer className="pt-8 pb-12 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65 font-mono">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white/70">MAKERVERSE ECOSYSTEM</span>
             <span>·</span>

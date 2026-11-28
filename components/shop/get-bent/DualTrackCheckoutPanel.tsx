@@ -287,7 +287,7 @@ export function DualTrackCheckoutPanel({
       <div className="bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl rounded-xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-[10px] text-white/45 uppercase tracking-widest block">
+            <span className="font-mono text-[10px] text-white/65 uppercase tracking-widest block">
               STEP 1 · GARMENT FIT & PASSPORT HANDLE
             </span>
             <h3 className="text-sm font-bold text-[#F9F9F9]">
@@ -304,7 +304,7 @@ export function DualTrackCheckoutPanel({
                 className={cn(
                   "w-10 h-10 rounded-lg font-mono text-xs font-bold border transition-all cursor-pointer",
                   selectedSize === sz
-                    ? "bg-[#CC5500] border-[#CC5500] text-[#F9F9F9] shadow-[0_0_12px_rgba(204,85,0,0.45)]"
+                    ? "bg-[#B84A00] border-[#CC5500] text-[#F9F9F9] shadow-[0_0_12px_rgba(204,85,0,0.45)]"
                     : "bg-black/40 border-white/15 text-white/60 hover:text-white hover:border-white/30",
                 )}
               >
@@ -339,7 +339,7 @@ export function DualTrackCheckoutPanel({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#CC5500] font-mono text-[10px] font-bold text-[#F9F9F9] uppercase">
+            <span className="px-2.5 py-0.5 rounded-md bg-[#B84A00] font-mono text-[10px] font-bold text-[#F9F9F9] uppercase">
               TRACK A
             </span>
             <h3 className="text-base sm:text-lg font-bold text-[#F9F9F9]">
@@ -356,14 +356,14 @@ export function DualTrackCheckoutPanel({
         {/* Top Bid & Proxy Input Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3.5 rounded-xl bg-black/55 border border-white/10">
-            <span className="font-mono text-[10px] text-white/45 uppercase block">
+            <span className="font-mono text-[10px] text-white/65 uppercase block">
               CURRENT TOP BID FOR #069 / {totalMinted}
             </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="font-mono text-2xl font-bold text-[#22D3EE]">
                 ${topBidDollars.toFixed(2)}
               </span>
-              <span className="font-mono text-[10px] text-white/50">
+              <span className="font-mono text-[10px] text-white/65">
                 ($25 base + ${(topBidDollars - 25).toFixed(2)} surplus)
               </span>
             </div>
@@ -372,7 +372,7 @@ export function DualTrackCheckoutPanel({
           <div className="p-3.5 rounded-xl bg-black/55 border border-white/10">
             <label
               htmlFor="proxy-max-bid"
-              className="font-mono text-[10px] text-white/45 uppercase block"
+              className="font-mono text-[10px] text-white/65 uppercase block"
             >
               PROXY MAX BID ($25 BASE + SURPLUS CEILING)
             </label>
@@ -409,7 +409,7 @@ export function DualTrackCheckoutPanel({
         <button
           type="submit"
           disabled={isWindowLocked}
-          className="w-full py-3 px-4 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] disabled:opacity-45 text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
+          className="w-full py-3 px-4 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] disabled:opacity-45 text-[#F9F9F9] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(204,85,0,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
         >
           <Flame className="w-4 h-4" />
           <span>
@@ -471,7 +471,7 @@ export function DualTrackCheckoutPanel({
                   className={cn(
                     "p-3 rounded-xl border font-mono text-left transition-all",
                     !item.available
-                      ? "bg-black/30 border-white/5 text-white/25 cursor-not-allowed"
+                      ? "bg-black/30 border-white/5 text-white/65 cursor-not-allowed"
                       : isSelected
                         ? "bg-[#22D3EE]/15 border-[#22D3EE] text-[#F9F9F9] shadow-[0_0_16px_rgba(34,211,238,0.25)] cursor-pointer"
                         : "bg-black/45 border-white/10 text-white/80 hover:border-white/25 cursor-pointer",
@@ -485,7 +485,7 @@ export function DualTrackCheckoutPanel({
                     className={cn(
                       "text-[9px] uppercase block mt-1",
                       !item.available
-                        ? "text-red-400/70"
+                        ? "text-red-300"
                         : isSelected
                           ? "text-[#22D3EE] font-bold"
                           : "text-emerald-400",
@@ -562,14 +562,14 @@ export function DualTrackCheckoutPanel({
                   {entry.serialTag}
                 </span>
                 <span className="text-white/75 truncate">{entry.handle}</span>
-                <span className="text-[10px] text-white/40">[{entry.size}]</span>
+                <span className="text-[10px] text-white/65">[{entry.size}]</span>
               </div>
 
               <div className="flex items-center gap-3 flex-shrink-0">
                 <span className="font-bold text-[#F9F9F9]">
                   ${entry.amountDollars.toFixed(2)}
                 </span>
-                <span className="text-[10px] text-white/35">{entry.timestamp}</span>
+                <span className="text-[10px] text-white/65">{entry.timestamp}</span>
               </div>
             </div>
           ))}

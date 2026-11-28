@@ -20,7 +20,7 @@ export function FoundingMakerModal({ isOpen, onClose }: FoundingMakerModalProps)
       subtitle="Founding Cohort · Wave 1 — Locked 2% Base Fee & 25 Free Starter Tags"
       icon={<Sparkles className="w-4 h-4 text-[#CC5500]" />}
       footer={
-        <div className="w-full flex items-center justify-between text-[11px] font-mono text-white/45">
+        <div className="w-full flex items-center justify-between text-[11px] font-mono text-white/65">
           <span className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>$0/mo · Zero listing fees</span>
