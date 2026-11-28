@@ -81,7 +81,7 @@ export function VersionReleaseBadge({
       )}
 
       {variant === "subtle" && (
-        <span className={cn("font-mono text-[10px] text-white/40 select-none", className)}>
+        <span className={cn("font-mono text-[10px] text-white/65 select-none", className)}>
           {version}
         </span>
       )}
@@ -104,7 +104,7 @@ export function VersionReleaseBadge({
                   {version} RELEASE
                 </span>
               </div>
-              <p className="text-[10px] font-mono text-white/40 mt-0.5">
+              <p className="text-[10px] font-mono text-white/65 mt-0.5">
                 Central Semantic Versioning & Feature Gating Engine Active
               </p>
             </div>
@@ -129,7 +129,7 @@ export function VersionReleaseBadge({
         subtitle={`makerverse_sdk v${MAKERVERSE_RELEASE_VERSION}`}
         icon={<Layers className="w-4 h-4 text-cyan-400" />}
         footer={
-          <div className="w-full flex items-center justify-between text-[10px] font-mono text-white/40">
+          <div className="w-full flex items-center justify-between text-[10px] font-mono text-white/65">
             <span>Release: v{MAKERVERSE_RELEASE_VERSION} (Initial Release)</span>
             <button
               type="button"
@@ -143,8 +143,13 @@ export function VersionReleaseBadge({
         className="w-full max-w-lg rounded-2xl bg-[#141414] border border-white/12 shadow-[0_0_40px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
         headerClassName="px-5 py-4 border-b border-white/8 bg-[#181818]"
         footerClassName="px-5 py-3 border-t border-white/8 bg-[#181818]"
-        bodyClassName="p-5 space-y-4 max-h-[75vh] overflow-y-auto"
+        bodyClassName="p-0 overflow-hidden flex flex-col"
       >
+        <div
+          tabIndex={0}
+          aria-label="Makerverse SDK version and feature gates"
+          className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
                 {/* Handshake Status Card */}
                 <div className="p-3.5 rounded-xl bg-white/3 border border-white/8 space-y-2">
                   <div className="flex items-center justify-between">
@@ -164,23 +169,23 @@ export function VersionReleaseBadge({
                 {/* Version Contract Matrix */}
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="p-3 rounded-xl bg-white/3 border border-white/8">
-                    <p className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Client SDK Version</p>
+                    <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider">Client SDK Version</p>
                     <p className="text-sm font-mono font-bold text-cyan-300 mt-0.5">{version}</p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/3 border border-white/8">
-                    <p className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Gateway Baseline</p>
+                    <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider">Gateway Baseline</p>
                     <p className="text-sm font-mono font-bold text-orange-400 mt-0.5">
                       {handshakeResult.gatewayVersion.toString()}
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/3 border border-white/8">
-                    <p className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Min Supported Range</p>
+                    <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider">Min Supported Range</p>
                     <p className="text-sm font-mono font-bold text-white/80 mt-0.5">
                       {handshakeResult.minSupportedVersion.toString()}
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/3 border border-white/8">
-                    <p className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Polyrepo Range Lock</p>
+                    <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider">Polyrepo Range Lock</p>
                     <p className="text-sm font-mono font-bold text-emerald-400 mt-0.5">^{MAKERVERSE_RELEASE_VERSION}</p>
                   </div>
                 </div>
@@ -208,10 +213,10 @@ export function VersionReleaseBadge({
                             <p className="font-mono text-[11px] font-semibold text-white/90 truncate">
                               {feat.key}
                             </p>
-                            <p className="text-[10px] text-white/40 truncate">{feat.description}</p>
+                            <p className="text-[10px] text-white/65 truncate">{feat.description}</p>
                           </div>
                           <div className="flex items-center gap-1.5 flex-shrink-0">
-                            <span className="text-[9px] font-mono text-white/30">
+                            <span className="text-[9px] font-mono text-white/65">
                               min: {typeof feat.minVersion === "string" ? feat.minVersion : feat.minVersion?.toString() ?? "0.1.0"}
                             </span>
                             {isSupported ? (
@@ -219,7 +224,7 @@ export function VersionReleaseBadge({
                                 ACTIVE
                               </span>
                             ) : (
-                              <span className="px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-white/30 font-mono text-[9px]">
+                              <span className="px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-white/65 font-mono text-[9px]">
                                 LOCKED
                               </span>
                             )}
@@ -236,13 +241,14 @@ export function VersionReleaseBadge({
                     <ShieldCheck className="w-4 h-4 text-orange-400" />
                     <div>
                       <p className="font-semibold text-white/80">Stream & API Interceptor Guardrails</p>
-                      <p className="text-[10px] font-mono text-white/40">Strict Major Bounds & Payload Header Enforcement</p>
+                      <p className="text-[10px] font-mono text-white/65">Strict Major Bounds & Payload Header Enforcement</p>
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/30 text-orange-400 font-mono text-[10px] font-bold">
                     ENFORCED
                   </span>
                 </div>
+        </div>
       </ModalShell>
     </>
   );

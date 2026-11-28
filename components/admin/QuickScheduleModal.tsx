@@ -264,7 +264,7 @@ export function QuickScheduleModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Batch 003: Midnight Acid-Wash Tee"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#CC5500]"
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
             />
           </div>
 
@@ -438,7 +438,7 @@ export function QuickScheduleModal({
               "inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border font-mono text-xs cursor-pointer transition-all",
               isPublicTeaser
                 ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-200"
-                : "bg-white/5 border-white/10 text-white/50",
+                : "bg-white/5 border-white/10 text-white/65",
             )}
           >
             {isPublicTeaser ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -467,7 +467,7 @@ export function QuickScheduleModal({
           <button
             type="submit"
             disabled={saving || hasNoOwnedBrands}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#CC5500] hover:bg-[#e0621a] disabled:opacity-50 font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(204,85,0,0.35)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#B84A00] hover:bg-[#e0621a] disabled:opacity-50 font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(204,85,0,0.35)] cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{saving ? "Saving..." : editingBatch ? "Update Window" : "Confirm Schedule"}</span>

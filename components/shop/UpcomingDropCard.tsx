@@ -200,7 +200,7 @@ export function UpcomingDropCard({ batch, onUnlock, highlighted = false }: Upcom
             </div>
             <Link
               href={liveDropHref}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-[0_0_20px_rgba(204,85,0,0.35)]"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-[0_0_20px_rgba(204,85,0,0.35)]"
             >
               <span>Enter Live Drop Checkout</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@ export function UpcomingDropCard({ batch, onUnlock, highlighted = false }: Upcom
         ) : (
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2 font-mono text-xs">
-              <span className="inline-flex items-center gap-1.5 text-white/50 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-white/65 text-[11px]">
                 <Clock className="w-3.5 h-3.5 text-[#22D3EE]" />
                 <span>DROPS IN:</span>
               </span>
@@ -230,7 +230,7 @@ export function UpcomingDropCard({ batch, onUnlock, highlighted = false }: Upcom
                 className={
                   notified
                     ? "flex-1 h-8 px-3.5 rounded-xl border border-[#CC5500]/50 bg-[#CC5500]/15 text-orange-200 font-medium text-xs inline-flex items-center justify-center gap-1.5"
-                    : "flex-1 h-8 px-3.5 rounded-xl bg-[#CC5500] hover:bg-[#E0621A] text-[#F9F9F9] border border-[#CC5500]/50 shadow-[0_0_20px_rgba(204,85,0,0.3)] font-medium text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                    : "flex-1 h-8 px-3.5 rounded-xl bg-[#B84A00] hover:bg-[#E0621A] text-[#F9F9F9] border border-[#CC5500]/50 shadow-[0_0_20px_rgba(204,85,0,0.3)] font-medium text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                 }
               >
                 {notified ? (
@@ -246,7 +246,7 @@ export function UpcomingDropCard({ batch, onUnlock, highlighted = false }: Upcom
                 )}
               </button>
               {notifyCount > 0 && (
-                <span className="font-mono text-[10px] text-white/45 whitespace-nowrap">
+                <span className="font-mono text-[10px] text-white/65 whitespace-nowrap">
                   {notifyCount} queued
                 </span>
               )}
@@ -255,7 +255,7 @@ export function UpcomingDropCard({ batch, onUnlock, highlighted = false }: Upcom
             {showEmailPrompt && !notified && (
               <form onSubmit={handleEmailSubmit} className="flex items-center gap-1.5">
                 <div className="relative flex-1">
-                  <Mail className="w-3 h-3 text-white/35 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-3 h-3 text-white/65 absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
@@ -263,7 +263,7 @@ export function UpcomingDropCard({ batch, onUnlock, highlighted = false }: Upcom
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="you@studio.com"
                     aria-label="Drop alert email"
-                    className="w-full pl-7 pr-2 py-1.5 rounded-lg bg-white/5 border border-white/15 font-mono text-[11px] text-white placeholder:text-white/30 focus:outline-none focus:border-[#22D3EE]"
+                    className="w-full pl-7 pr-2 py-1.5 rounded-lg bg-white/5 border border-white/15 font-mono text-[11px] text-white placeholder:text-white/65 focus:outline-none focus:border-[#22D3EE]"
                   />
                 </div>
                 <button

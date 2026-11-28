@@ -77,7 +77,7 @@ export function ArchitectureGridSection() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-white/10 font-mono text-[11px] text-white/45">
+          <div className="pt-3 border-t border-white/10 font-mono text-[11px] text-white/65">
             Shielded tags available for copper, steel, brass, and wood.
           </div>
         </div>
@@ -103,25 +103,25 @@ export function ArchitectureGridSection() {
 
             <div className="rounded-xl bg-black/50 border border-white/10 p-3.5 space-y-2 font-mono text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Serial #007</span>
+                <span className="text-white/65">Serial #007</span>
                 <span className="text-[#22D3EE]">+$5 Vanity Claim</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Serial #042</span>
+                <span className="text-white/65">Serial #042</span>
                 <span className="text-[#22D3EE]">+$5 Vanity Claim</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Edition #069</span>
+                <span className="text-white/65">Edition #069</span>
                 <span className="text-orange-400 font-bold">Anti-Snipe Auction (+2m)</span>
               </div>
               <div className="flex items-center justify-between border-t border-white/10 pt-2">
-                <span className="text-white/50">Outbid Buyers</span>
+                <span className="text-white/65">Outbid Buyers</span>
                 <span className="text-emerald-400">Auto-Convert to Next Serial</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-white/10 font-mono text-[11px] text-white/45">
+          <div className="pt-3 border-t border-white/10 font-mono text-[11px] text-white/65">
             No lost orders: outbid collectors still receive a numbered edition at list price.
           </div>
         </div>
@@ -147,21 +147,21 @@ export function ArchitectureGridSection() {
 
             <div className="rounded-xl bg-black/50 border border-white/10 p-3.5 space-y-2.5 font-mono text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Drop Alerts</span>
+                <span className="text-white/65">Drop Alerts</span>
                 <span className="text-emerald-300">100% Reach · No Algorithm</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Shoppable Photos</span>
+                <span className="text-white/65">Shoppable Photos</span>
                 <span className="text-[#22D3EE]">Booth &amp; Gallery Pins</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Restock Demand</span>
+                <span className="text-white/65">Restock Demand</span>
                 <span className="text-orange-300">Verified Collector Queue</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-white/10 font-mono text-[11px] text-white/45">
+          <div className="pt-3 border-t border-white/10 font-mono text-[11px] text-white/65">
             Every physical scan connects buyers directly to your next drop.
           </div>
         </div>
@@ -203,7 +203,7 @@ export function CreatorEconomicsSection() {
               <h3 className="text-base font-bold text-[#F9F9F9]">
                 Makerverse vs. Traditional Marketplaces
               </h3>
-              <p className="font-mono text-xs text-white/45 mt-0.5">
+              <p className="font-mono text-xs text-white/65 mt-0.5">
                 Locked creator rates for Founding Cohort Wave 1
               </p>
             </div>
@@ -227,7 +227,7 @@ export function CreatorEconomicsSection() {
               </div>
               <div className="font-mono text-xs text-right pl-6 sm:pl-0 flex-shrink-0">
                 <span className="text-[#22D3EE] font-bold block">Makerverse: $0.00</span>
-                <span className="text-white/35 line-through">Etsy/Shopify: $0.20/item – $39/mo</span>
+                <span className="text-white/65 line-through">Etsy/Shopify: $0.20/item – $39/mo</span>
               </div>
             </div>
 
@@ -245,7 +245,7 @@ export function CreatorEconomicsSection() {
               </div>
               <div className="font-mono text-xs text-right pl-6 sm:pl-0 flex-shrink-0">
                 <span className="text-[#22D3EE] font-bold block">2.0% ($0.05 min)</span>
-                <span className="text-red-400/70">Etsy: 6.5% + $0.20 + Ads</span>
+                <span className="text-red-300">Etsy: 6.5% + $0.20 + Ads</span>
               </div>
             </div>
 
@@ -263,7 +263,7 @@ export function CreatorEconomicsSection() {
               </div>
               <div className="font-mono text-xs text-right pl-6 sm:pl-0 flex-shrink-0">
                 <span className="text-orange-300 font-bold block">80% Creator / 20% Platform</span>
-                <span className="text-white/45">On Surplus Above List Only</span>
+                <span className="text-white/65">On Surplus Above List Only</span>
               </div>
             </div>
 
@@ -281,7 +281,7 @@ export function CreatorEconomicsSection() {
               </div>
               <div className="font-mono text-xs text-right pl-6 sm:pl-0 flex-shrink-0">
                 <span className="text-emerald-400 font-bold block">5%–10% Per Resale</span>
-                <span className="text-white/35">Traditional Marketplaces: 0%</span>
+                <span className="text-white/65">Traditional Marketplaces: 0%</span>
               </div>
             </div>
           </div>
@@ -345,7 +345,7 @@ export function CreatorEconomicsSection() {
                 <span>Base Sale Kept (98%):</span>
                 <span className="text-[#F9F9F9] font-semibold">${creatorBaseKeep.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-white/45">
+              <div className="flex justify-between text-white/65">
                 <span>Base 2% Platform Fee ($0.05 min):</span>
                 <span>${basePlatformFee.toFixed(2)}</span>
               </div>
@@ -353,7 +353,7 @@ export function CreatorEconomicsSection() {
                 <span>Your 80% Bonus Share:</span>
                 <span className="font-bold">+${creatorSurplusKeep.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-white/45">
+              <div className="flex justify-between text-white/65">
                 <span>Platform 20% Bonus Share:</span>
                 <span>${platformSurplusCut.toFixed(2)}</span>
               </div>

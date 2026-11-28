@@ -41,7 +41,7 @@ export function EcosystemTelemetryBar({ className, condensed = false }: Ecosyste
       <div className="flex items-center gap-2 flex-shrink-0">
         <AtmosphericBadge label="LIVE TELEMETRY" variant="telemetry" statusDot pulse size="sm" />
         {!condensed && (
-          <span className="hidden md:inline font-mono text-[10px] text-white/30">
+          <span className="hidden md:inline font-mono text-[10px] text-white/65">
             Node: us-west-pdx-01
           </span>
         )}
@@ -51,11 +51,11 @@ export function EcosystemTelemetryBar({ className, condensed = false }: Ecosyste
       <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
         {/* Metric 1: Active Profile Followers */}
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-md bg-white/5 border border-white/8 flex items-center justify-center text-white/40">
+          <div className="w-6 h-6 rounded-md bg-white/5 border border-white/8 flex items-center justify-center text-white/65">
             <Users className="w-3 h-3 text-cyan-400" />
           </div>
           <div>
-            <p className="text-[9px] font-mono text-white/35 uppercase tracking-wider leading-none">
+            <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider leading-none">
               Followers
             </p>
             <div className="flex items-center gap-1 mt-0.5">
@@ -79,7 +79,7 @@ export function EcosystemTelemetryBar({ className, condensed = false }: Ecosyste
           </div>
           <div>
             <div className="flex items-center gap-1">
-              <p className="text-[9px] font-mono text-white/35 uppercase tracking-wider leading-none">
+              <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider leading-none">
                 Secondary Royalties
               </p>
               <span className="text-[8px] font-mono px-1 py-0.2 rounded bg-orange-500/15 text-orange-300 border border-orange-500/20">
@@ -103,7 +103,7 @@ export function EcosystemTelemetryBar({ className, condensed = false }: Ecosyste
             <DollarSign className="w-3 h-3 text-emerald-400" />
           </div>
           <div>
-            <p className="text-[9px] font-mono text-white/35 uppercase tracking-wider leading-none">
+            <p className="text-[9px] font-mono text-white/65 uppercase tracking-wider leading-none">
               MTD Revenue
             </p>
             <div className="flex items-center gap-1 mt-0.5">
@@ -131,7 +131,7 @@ export function EcosystemTelemetryBar({ className, condensed = false }: Ecosyste
             <WifiOff className="w-3.5 h-3.5 text-red-400" />
           )}
           <div className="flex items-center gap-1.5 font-mono text-[10px]">
-            <span className="text-white/40">node_status:</span>
+            <span className="text-white/65">node_status:</span>
             <span className={cn("font-bold", isOnline ? "text-emerald-400" : "text-red-400")}>
               ONLINE
             </span>

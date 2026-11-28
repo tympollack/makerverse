@@ -237,7 +237,7 @@ export function FollowToggle({
           followed
             ? "border border-[#CC5500]/50 bg-[#CC5500]/15 text-orange-200 shadow-[0_0_20px_rgba(204,85,0,0.25)] hover:bg-[#CC5500]/25"
             : variant === "primary"
-              ? "bg-[#CC5500] hover:bg-[#E0621A] text-[#F9F9F9] shadow-[0_0_20px_rgba(204,85,0,0.3)] border border-[#CC5500]/50"
+              ? "bg-[#B84A00] hover:bg-[#E0621A] text-[#F9F9F9] shadow-[0_0_20px_rgba(204,85,0,0.3)] border border-[#CC5500]/50"
               : "border border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:text-white hover:bg-white/10",
         )}
       >
@@ -297,7 +297,7 @@ export function FollowToggle({
           className="flex items-center gap-1.5"
         >
           <div className="relative flex-1 min-w-[160px]">
-            <Mail className="w-3 h-3 text-white/35 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Mail className="w-3 h-3 text-white/65 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="email"
               required
@@ -305,7 +305,7 @@ export function FollowToggle({
               onChange={(e) => setGuestEmail(e.target.value)}
               placeholder="you@studio.com"
               aria-label="Follow alert email"
-              className="w-full pl-7 pr-2 py-1 rounded-lg bg-white/5 border border-white/15 font-mono text-[11px] text-white placeholder:text-white/30 focus:outline-none focus:border-[#CC5500]"
+              className="w-full pl-7 pr-2 py-1 rounded-lg bg-white/5 border border-white/15 font-mono text-[11px] text-white placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
             />
           </div>
           <button

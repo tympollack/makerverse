@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles, Users, Trophy, Cpu, Wifi, Radio, Sliders, CheckCircle2, XCircle, Clock, Search, RefreshCw, Gift, Copy, Check, QrCode, Zap, ShieldCheck, Plus, Play, Pause, MapPin, Flame, Award, Send,
 } from "lucide-react";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, ChipUID } from "@/components/ui/MonoValue";
 import {
@@ -50,7 +51,7 @@ const ATTENDEE_TIER_CONFIG: Record<
   GUEST: {
     label: "Booth Guest",
     bg: "bg-white/5",
-    text: "text-white/50",
+    text: "text-white/65",
     border: "border-white/10",
   },
 };
@@ -294,7 +295,7 @@ export function BoothEngine({
                 ● Live Engine
               </span>
             </div>
-            <p className="text-xs font-mono text-white/40 mt-0.5 truncate">
+            <p className="text-xs font-mono text-white/65 mt-0.5 truncate">
               {activeStation.name} · {activeStation.location} · {activeStation.hardwareUid}
             </p>
           </div>
@@ -305,6 +306,7 @@ export function BoothEngine({
           <div className="relative">
             <select
               value={selectedStationId}
+              aria-label="Select booth station"
               onChange={(e) => setSelectedStationId(e.target.value)}
               className="bg-white/5 border border-white/12 rounded-xl px-3 py-2 font-mono text-xs text-white/80 focus:outline-none focus:border-[#CC5500] cursor-pointer"
             >
@@ -339,7 +341,7 @@ export function BoothEngine({
             </div>
             <button
               onClick={() => setBroadcastNotice(null)}
-              className="text-white/40 hover:text-white transition-colors cursor-pointer"
+              className="text-white/65 hover:text-white transition-colors cursor-pointer"
             >
               ✕
             </button>
@@ -357,7 +359,7 @@ export function BoothEngine({
               onClick={() => setMode(tabMode)}
               className={cn(
                 "relative flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-mono text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer",
-                isActive ? "text-white" : "text-white/40 hover:text-white/70",
+                isActive ? "text-white" : "text-white/65 hover:text-white/70",
               )}
             >
               {isActive && (
@@ -402,7 +404,7 @@ export function BoothEngine({
           {/* Guestbook Telemetry Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Total Check-Ins Today
               </span>
               <MonoValue glow="cyan" className="text-2xl font-bold">
@@ -414,7 +416,7 @@ export function BoothEngine({
             </FrostedCard>
 
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Verified Cozy Members
               </span>
               <MonoValue glow="white" className="text-2xl font-bold">
@@ -426,19 +428,19 @@ export function BoothEngine({
             </FrostedCard>
 
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 NFC Tap Rate
               </span>
               <MonoValue glow="orange" className="text-2xl font-bold">
                 {guestbookEntries.length > 0 ? ((guestbookEntries.filter((g) => g.tapType === "NTAG424_TAP" || g.tapType === "NTAG215_TAP").length / guestbookEntries.length) * 100).toFixed(1) : "0.0"}%
               </MonoValue>
-              <span className="text-[10px] font-mono text-white/30">
+              <span className="text-[10px] font-mono text-white/65">
                 NTAG424 + NTAG215 Induction
               </span>
             </FrostedCard>
 
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Live Feed Generator
               </span>
               <div className="flex items-center gap-2 mt-0.5">
@@ -448,14 +450,14 @@ export function BoothEngine({
                     "px-3 py-1.5 rounded-lg border font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer",
                     isSimulatingFeed
                       ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.3)]"
-                      : "bg-white/5 border-white/10 text-white/50 hover:text-white",
+                      : "bg-white/5 border-white/10 text-white/65 hover:text-white",
                   )}
                 >
                   {isSimulatingFeed ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
                   <span>{isSimulatingFeed ? "Live Feed: ON" : "Auto-Feed: OFF"}</span>
                 </button>
               </div>
-              <span className="text-[9px] font-mono text-white/30">
+              <span className="text-[9px] font-mono text-white/65">
                 {isSimulatingFeed ? "Streaming check-ins every 4.5s" : "Click to stream real-time feed"}
               </span>
             </FrostedCard>
@@ -467,13 +469,13 @@ export function BoothEngine({
               {/* Search & Filter */}
               <div className="flex items-center gap-3 w-full md:w-auto flex-1">
                 <div className="relative flex-1 max-w-xs">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/65" />
                   <input
                     type="text"
                     value={guestSearch}
                     onChange={(e) => setGuestSearch(e.target.value)}
                     placeholder="Search attendee handle or notes..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 font-mono text-xs text-white placeholder:text-white/25 focus:outline-none focus:border-[#CC5500] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 font-mono text-xs text-white placeholder:text-white/65 focus:outline-none focus:border-[#CC5500] transition-colors"
                   />
                 </div>
 
@@ -486,7 +488,7 @@ export function BoothEngine({
                         "px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-semibold transition-colors cursor-pointer",
                         guestFilter === filterOpt
                           ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                          : "bg-white/4 text-white/40 hover:text-white border border-transparent",
+                          : "bg-white/4 text-white/65 hover:text-white border border-transparent",
                       )}
                     >
                       {filterOpt}
@@ -544,7 +546,7 @@ export function BoothEngine({
                           <span className="font-mono text-xs font-bold text-white">
                             {entry.attendeeHandle}
                           </span>
-                          <span className="text-xs text-white/50">({entry.attendeeName})</span>
+                          <span className="text-xs text-white/65">({entry.attendeeName})</span>
 
                           {/* Verification Badge */}
                           <span
@@ -574,7 +576,7 @@ export function BoothEngine({
                         )}
 
                         {/* Bottom Metadata Bar */}
-                        <div className="flex items-center gap-4 mt-2 font-mono text-[10px] text-white/35 flex-wrap">
+                        <div className="flex items-center gap-4 mt-2 font-mono text-[10px] text-white/65 flex-wrap">
                           <div className="flex items-center gap-1">
                             <TapIcon className="w-3 h-3 text-cyan-400" />
                             <span>{tapConfig.label}</span>
@@ -610,31 +612,31 @@ export function BoothEngine({
           {/* Raffle Telemetry Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Configured Win Rate
               </span>
               <MonoValue glow="orange" className="text-2xl font-bold">
                 {winProbability}%
               </MonoValue>
-              <span className="text-[10px] font-mono text-orange-300/80">
+              <span className="text-[10px] font-mono text-orange-300">
                 1 in {(100 / winProbability).toFixed(1)} probability (VR Schedule)
               </span>
             </FrostedCard>
 
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Realized Win Rate
               </span>
               <MonoValue glow="cyan" className="text-2xl font-bold">
                 {realizedWinRate}%
               </MonoValue>
-              <span className="text-[10px] font-mono text-white/30">
+              <span className="text-[10px] font-mono text-white/65">
                 {totalWins} wins / {totalRafflePlays} total plays
               </span>
             </FrostedCard>
 
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Dispatched Rewards
               </span>
               <MonoValue glow="white" className="text-2xl font-bold">
@@ -646,13 +648,13 @@ export function BoothEngine({
             </FrostedCard>
 
             <FrostedCard glowOnHover className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                 Voucher Redemption
               </span>
               <MonoValue glow="white" className="text-2xl font-bold">
                 {raffleAttempts.filter((a) => a.dispatchStatus === "CLAIMED").length} Claimed
               </MonoValue>
-              <span className="text-[10px] font-mono text-white/30">
+              <span className="text-[10px] font-mono text-white/65">
                 POS Terminal & Web Store
               </span>
             </FrostedCard>
@@ -703,7 +705,7 @@ export function BoothEngine({
                           "px-2 py-0.5 rounded font-mono text-[10px] transition-colors cursor-pointer",
                           winProbability === preset
                             ? "bg-orange-500/20 text-orange-300 border border-orange-500/40"
-                            : "bg-white/5 text-white/40 hover:text-white",
+                            : "bg-white/5 text-white/65 hover:text-white",
                         )}
                       >
                         {preset}%
@@ -714,7 +716,7 @@ export function BoothEngine({
 
                 {/* Reward Tiers Config */}
                 <div className="space-y-2.5 pt-2">
-                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
+                  <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider">
                     Configured Reward Tiers
                   </span>
                   <div className="space-y-2">
@@ -725,7 +727,7 @@ export function BoothEngine({
                       >
                         <div className="min-w-0">
                           <p className="font-semibold text-white/90 truncate">{tier.name}</p>
-                          <p className="text-[10px] font-mono text-white/40 truncate mt-0.5">
+                          <p className="text-[10px] font-mono text-white/65 truncate mt-0.5">
                             Prefix: {tier.codePrefix}-* · Weight: {tier.weight}%
                           </p>
                         </div>
@@ -759,7 +761,7 @@ export function BoothEngine({
                     @
                   </div>
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-mono text-white/40 block">Attendee Handle</label>
+                    <label className="text-[10px] font-mono text-white/65 block">Attendee Handle</label>
                     <input
                       type="text"
                       value={activeAttendeeHandle}
@@ -794,7 +796,7 @@ export function BoothEngine({
                         <Trophy className="w-10 h-10 text-orange-400 mx-auto drop-shadow-[0_0_15px_rgba(204,85,0,0.5)]" />
                         <div>
                           <p className="text-sm font-bold text-white">Scratch / Rub To Claim</p>
-                          <p className="text-xs font-mono text-white/40 mt-0.5">
+                          <p className="text-xs font-mono text-white/65 mt-0.5">
                             Tap NFC Tag or trigger simulation to reveal instant reward
                           </p>
                         </div>
@@ -820,12 +822,14 @@ export function BoothEngine({
                         <p className="text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">
                           Evaluating Variable-Ratio Roll ({rubProgress}%)...
                         </p>
-                        <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                          <motion.div
-                            className="h-full bg-gradient-to-r from-orange-500 to-cyan-400"
-                            style={{ width: `${rubProgress}%` }}
-                          />
-                        </div>
+                        <ProgressBar
+                          size="sm"
+                          total={100}
+                          showTooltips={false}
+                          segments={[
+                            { id: "roll", label: "Roll", value: rubProgress, color: "bg-gradient-to-r from-orange-500 to-cyan-400" },
+                          ]}
+                        />
                       </motion.div>
                     )}
 
@@ -869,11 +873,11 @@ export function BoothEngine({
                           </div>
                         ) : (
                           <div className="space-y-2">
-                            <div className="inline-flex p-2 rounded-full bg-white/10 text-white/40">
+                            <div className="inline-flex p-2 rounded-full bg-white/10 text-white/65">
                               <XCircle className="w-8 h-8" />
                             </div>
                             <h4 className="text-sm font-bold text-white/90">No Match This Time</h4>
-                            <p className="text-xs font-mono text-white/40">
+                            <p className="text-xs font-mono text-white/65">
                               Consolation Cozy Spatial POAP badge dispatched to {lastRaffleResult.attendeeHandle}
                             </p>
                           </div>
@@ -905,7 +909,7 @@ export function BoothEngine({
                       Live Reward Dispatch Stream
                     </h4>
                   </div>
-                  <span className="text-[10px] font-mono text-white/40">
+                  <span className="text-[10px] font-mono text-white/65">
                     {raffleAttempts.length} Records
                   </span>
                 </div>
@@ -926,7 +930,7 @@ export function BoothEngine({
                           <p className="font-mono text-xs font-bold text-white truncate">
                             {attempt.attendeeHandle}
                           </p>
-                          <p className="text-[10px] font-mono text-white/40 truncate">
+                          <p className="text-[10px] font-mono text-white/65 truncate">
                             {attempt.outcome === "WIN" ? attempt.prizeWon : "Consolation Badge"}
                           </p>
                         </div>
@@ -943,12 +947,12 @@ export function BoothEngine({
                             "font-mono text-[9px] px-2 py-0.5 rounded font-bold uppercase",
                             attempt.outcome === "WIN"
                               ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                              : "bg-white/5 text-white/30 border border-white/8",
+                              : "bg-white/5 text-white/65 border border-white/8",
                           )}
                         >
                           {attempt.outcome}
                         </span>
-                        <span className="font-mono text-[10px] text-white/30 hidden sm:inline">
+                        <span className="font-mono text-[10px] text-white/65 hidden sm:inline">
                           {relativeTime(attempt.timestamp)}
                         </span>
                       </div>
@@ -982,27 +986,27 @@ export function BoothEngine({
 
               <div className="divide-y divide-white/6 font-mono text-xs">
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-white/40">Hardware Model:</span>
+                  <span className="text-white/65">Hardware Model:</span>
                   <span className="text-white font-semibold">{activeStation.readerModel}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-white/40">Station UID:</span>
+                  <span className="text-white/65">Station UID:</span>
                   <ChipUID uid={activeStation.hardwareUid} />
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-white/40">Operating Frequency:</span>
+                  <span className="text-white/65">Operating Frequency:</span>
                   <span className="text-cyan-300">13.56 MHz (ISO 14443-A)</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-white/40">Cryptographic Protocol:</span>
+                  <span className="text-white/65">Cryptographic Protocol:</span>
                   <span className="text-purple-300">AES-128 SUN-CMAC (NXP AN12196)</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-white/40">Station IP Address:</span>
+                  <span className="text-white/65">Station IP Address:</span>
                   <span className="text-white/80">{activeStation.stationIp}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-white/40">Station Status:</span>
+                  <span className="text-white/65">Station Status:</span>
                   <span className="text-emerald-400 font-bold">{activeStation.status}</span>
                 </div>
               </div>
@@ -1019,17 +1023,17 @@ export function BoothEngine({
               <div className="p-4 rounded-xl bg-white/3 border border-white/8 space-y-3">
                 <div>
                   <p className="text-xs font-bold text-white">{activeStation.name}</p>
-                  <p className="text-xs font-mono text-white/40 mt-0.5">{activeStation.location}</p>
+                  <p className="text-xs font-mono text-white/65 mt-0.5">{activeStation.location}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/6 font-mono text-xs">
                   <div>
-                    <span className="text-white/30 block text-[10px]">CHIP CAPACITY:</span>
+                    <span className="text-white/65 block text-[10px]">CHIP CAPACITY:</span>
                     <MonoValue glow="white" className="text-base font-bold">
                       {activeStation.chipCount} Tags
                     </MonoValue>
                   </div>
                   <div>
-                    <span className="text-white/30 block text-[10px]">TOTAL TRIGGERS:</span>
+                    <span className="text-white/65 block text-[10px]">TOTAL TRIGGERS:</span>
                     <MonoValue glow="cyan" className="text-base font-bold">
                       {activeStation.triggerCount} Taps
                     </MonoValue>

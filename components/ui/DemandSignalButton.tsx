@@ -62,7 +62,7 @@ export function DemandSignalButton({
           sizeClasses[size],
           active
             ? "border-amber-500/50 bg-amber-500/15 text-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.2)]"
-            : "border-white/10 bg-white/5 text-white/50 hover:border-white/25 hover:text-white/80 hover:bg-white/8",
+            : "border-white/10 bg-white/5 text-white/65 hover:border-white/25 hover:text-white/80 hover:bg-white/8",
           className,
         )}
       >
@@ -92,7 +92,7 @@ export function DemandSignalButton({
 
         <span className="tabular font-medium flex items-center gap-1.5">
           <span>{count}</span>
-          <span className="text-[11px] text-white/40 hidden sm:inline">
+          <span className="text-[11px] text-white/65 hidden sm:inline">
             {active ? "signaled" : "signals"}
           </span>
         </span>

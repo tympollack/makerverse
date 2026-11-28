@@ -39,7 +39,7 @@ const LOCK_CONFIG: Record<
   UNLOCKED: {
     label: "UNLOCKED",
     icon: Unlock,
-    color: "text-white/50 border-white/10",
+    color: "text-white/65 border-white/10",
     bg: "bg-white/5 hover:bg-white/10",
   },
   PASSWORD_PROTECTED: {
@@ -99,7 +99,7 @@ function ChipEncoderCard({
       {/* Top Header: Index, UID & Lock Cycle Button */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono text-[10px] text-white/30 px-1.5 py-0.5 rounded bg-white/5 border border-white/8">
+          <span className="font-mono text-[10px] text-white/65 px-1.5 py-0.5 rounded bg-white/5 border border-white/8">
             #{String(index + 1).padStart(2, "0")}
           </span>
           {/* Dynamic UID formatted in JetBrains Mono */}
@@ -156,7 +156,7 @@ function ChipEncoderCard({
               SKU: {chip.assignedSku}
             </span>
           ) : (
-            <span className="font-mono text-[10px] text-white/30 italic">Unassigned Pool</span>
+            <span className="font-mono text-[10px] text-white/65 italic">Unassigned Pool</span>
           )}
           <ChipTierBadge tier={chip.tier} />
         </div>
@@ -167,7 +167,7 @@ function ChipEncoderCard({
             "font-mono text-[10px] px-2 py-0.5 rounded border transition-colors cursor-pointer",
             chip.ferriteBacking
               ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
-              : "bg-white/5 border-white/10 text-white/40 hover:text-white/70",
+              : "bg-white/5 border-white/10 text-white/65 hover:text-white/70",
           )}
           title="Toggle ferrite backing"
         >
@@ -178,7 +178,7 @@ function ChipEncoderCard({
       {/* Bottom: Dynamic CMAC Signature in JetBrains Mono */}
       <div className="p-2.5 rounded-lg bg-black/40 border border-white/6 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-[10px] font-mono text-white/35 uppercase tracking-wider flex-shrink-0">
+          <span className="text-[10px] font-mono text-white/65 uppercase tracking-wider flex-shrink-0">
             CMAC:
           </span>
           {chip.cmac ? (
@@ -186,7 +186,7 @@ function ChipEncoderCard({
               {chip.cmac}
             </span>
           ) : (
-            <span className="font-mono text-[10px] text-white/25 italic">
+            <span className="font-mono text-[10px] text-white/65 italic">
               [Not Encoded — Key Derivation Pending]
             </span>
           )}
@@ -196,7 +196,7 @@ function ChipEncoderCard({
           {chip.cmac ? (
             <button
               onClick={() => copyToClipboard(chip.cmac, "cmac")}
-              className="p-1 rounded hover:bg-white/10 text-white/30 hover:text-cyan-300 transition-colors cursor-pointer"
+              className="p-1 rounded hover:bg-white/10 text-white/65 hover:text-cyan-300 transition-colors cursor-pointer"
               title="Copy CMAC signature"
             >
               {copied === "cmac" ? (
@@ -217,7 +217,7 @@ function ChipEncoderCard({
 
           <button
             onClick={() => setExpanded(!expanded)}
-            className="p-1 rounded hover:bg-white/10 text-white/30 hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded hover:bg-white/10 text-white/65 hover:text-white transition-colors cursor-pointer"
           >
             {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
@@ -236,17 +236,17 @@ function ChipEncoderCard({
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[10px]">
               <div>
-                <span className="text-white/30 block">ENCODED AT:</span>
+                <span className="text-white/65 block">ENCODED AT:</span>
                 <span className="text-white/70">
                   {chip.encodedAt ? new Date(chip.encodedAt).toLocaleTimeString() : "Pending"}
                 </span>
               </div>
               <div>
-                <span className="text-white/30 block">CRYPTO PROTOCOL:</span>
+                <span className="text-white/65 block">CRYPTO PROTOCOL:</span>
                 <span className="text-cyan-300 truncate block">AES-128 SUN-CMAC</span>
               </div>
               <div>
-                <span className="text-white/30 block">LOCK STATE:</span>
+                <span className="text-white/65 block">LOCK STATE:</span>
                 <span className="text-purple-300">{lockConfig.label}</span>
               </div>
             </div>
@@ -524,7 +524,7 @@ export function InventoryManager({
               Studio Admin
             </span>
           </div>
-          <p className="text-xs font-mono text-white/40 mt-1">
+          <p className="text-xs font-mono text-white/65 mt-1">
             Physical-to-digital inventory lifecycle · Dynamic SUN-CMAC encoding · EIP-2981 secondary royalty governance
           </p>
         </div>
@@ -546,7 +546,7 @@ export function InventoryManager({
             <h4 className="text-xs font-bold text-amber-300 font-mono uppercase tracking-wider">
               Substrate Warning: Ferrite shielding layer required for metal surfaces.
             </h4>
-            <p className="text-xs text-amber-200/80 mt-0.5">
+            <p className="text-xs text-amber-200 mt-0.5">
               NFC antennas detune when placed directly on conductive metals (Copper, Cold-Rolled Steel, Brass).
               Ensure a ferrite barrier is applied before cryptographic lock-bit flashing.
             </p>
@@ -580,7 +580,7 @@ export function InventoryManager({
               <h2 className="text-sm font-bold text-white uppercase tracking-wider">
                 Batch NFC Chip Encoder Panel
               </h2>
-              <p className="text-[11px] font-mono text-white/35">
+              <p className="text-[11px] font-mono text-white/65">
                 Dynamic AES-128 CMAC synthesis & soft-lock state cycling
               </p>
             </div>
@@ -611,7 +611,7 @@ export function InventoryManager({
             <p className="text-sm font-semibold text-white/80">
               No NFC chips queued for encoding
             </p>
-            <p className="text-xs font-mono text-white/40 max-w-md mx-auto">
+            <p className="text-xs font-mono text-white/65 max-w-md mx-auto">
               Register your first physical piece or batch above to queue NTAG213 or NTAG424 DNA hardware tags.
             </p>
           </FrostedCard>

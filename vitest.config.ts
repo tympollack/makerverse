@@ -10,7 +10,7 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     testTimeout: 15000,
     include: ["**/*.test.{ts,tsx}"],
-    exclude: ["node_modules", ".next", "dist"],
+    exclude: ["node_modules", ".next", "dist", "tests/**"],
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],

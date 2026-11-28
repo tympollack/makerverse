@@ -105,7 +105,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
       <motion.aside
         animate={{ width: collapsed ? 64 : 230 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="flex-shrink-0 flex flex-col border-r border-white/8 bg-[#141414] overflow-hidden relative z-20"
+        className="hidden md:flex flex-shrink-0 flex-col border-r border-white/8 bg-[#141414] overflow-hidden relative z-20"
       >
         {/* Brand Header */}
         <div className="flex items-center justify-between px-3.5 py-4 border-b border-white/8 min-h-[58px]">
@@ -125,7 +125,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
                   <span className="font-mono text-xs font-bold text-orange-200 tracking-wider">
                     MAKERVERSE
                   </span>
-                  <span className="font-mono text-[9px] text-white/35 uppercase tracking-widest">
+                  <span className="font-mono text-[9px] text-white/65 uppercase tracking-widest">
                     Vendor Admin
                   </span>
                 </motion.div>
@@ -150,18 +150,18 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
                   "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 group relative",
                   active
                     ? "bg-[#CC5500]/15 text-orange-300 border border-[#CC5500]/35 shadow-[0_0_16px_rgba(204,85,0,0.18)]"
-                    : "text-white/45 hover:text-white/80 hover:bg-white/5 border border-transparent",
+                    : "text-white/65 hover:text-white/80 hover:bg-white/5 border border-transparent",
                 )}
                 title={collapsed ? item.label : undefined}
               >
                 {/* Active left indicator bar */}
                 {active && (
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-[#CC5500] rounded-r shadow-[0_0_8px_rgba(204,85,0,0.8)]" />
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-[#B84A00] rounded-r shadow-[0_0_8px_rgba(204,85,0,0.8)]" />
                 )}
                 <item.icon
                   className={cn(
                     "w-4 h-4 flex-shrink-0 transition-colors",
-                    active ? "text-[#CC5500]" : "text-white/40 group-hover:text-white/70",
+                    active ? "text-[#CC5500]" : "text-white/65 group-hover:text-white/70",
                   )}
                 />
                 <AnimatePresence>
@@ -193,7 +193,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
                 <p className="text-[10px] font-semibold text-white/80 truncate">
                   {activeBrand ? activeBrand.name : "Merchant Studio"}
                 </p>
-                <p className="text-[9px] font-mono text-white/35 truncate">
+                <p className="text-[9px] font-mono text-white/65 truncate">
                   {activeBrand ? `@${activeBrand.handle}` : "No studio connected"}
                 </p>
               </div>
@@ -204,7 +204,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
         {/* Collapse toggle */}
         <button
           onClick={() => setCollapsed((c) => !c)}
-          className="flex items-center justify-center h-10 border-t border-white/8 text-white/30 hover:text-white/80 hover:bg-white/5 transition-colors cursor-pointer"
+          className="flex items-center justify-center h-10 border-t border-white/8 text-white/65 hover:text-white/80 hover:bg-white/5 transition-colors cursor-pointer"
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? (
@@ -244,12 +244,39 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center px-2.5 py-1 rounded-lg bg-transparent hover:bg-white/5 border border-white/8 font-mono text-[11px] text-white/50 hover:text-white/80 transition-colors"
+              className="inline-flex items-center px-2.5 py-1 rounded-lg bg-transparent hover:bg-white/5 border border-white/8 font-mono text-[11px] text-white/65 hover:text-white/80 transition-colors"
             >
               Home
             </Link>
           </div>
         </header>
+
+        {/* Mobile Navigation Strip */}
+        <nav
+          aria-label="Vendor mobile navigation"
+          className="md:hidden flex items-center gap-1.5 px-4 py-2 border-b border-white/8 bg-[#141414] overflow-x-auto"
+        >
+          {NAV_ITEMS.map((item) => {
+            const active = item.exact
+              ? pathname === item.href
+              : pathname.startsWith(item.href) && item.href !== "/vendor";
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-mono text-[11px] whitespace-nowrap shrink-0 border transition-colors",
+                  active
+                    ? "bg-[#B84A00]/20 text-orange-200 border-[#CC5500]/45"
+                    : "text-white/70 border-white/10 bg-white/5 hover:text-white",
+                )}
+              >
+                <item.icon className="w-3.5 h-3.5" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
 
         {/* Page Content Viewport */}
         <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">

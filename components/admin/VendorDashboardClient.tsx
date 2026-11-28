@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { motion } from "framer-motion";
 import {
   Package,
@@ -85,14 +86,14 @@ export function VendorDashboardClient({
           <h1 className="text-xl font-bold text-white tracking-tight">
             Merchant Studio Overview
           </h1>
-          <p className="text-xs text-white/50 mt-0.5">
+          <p className="text-xs text-white/65 mt-0.5">
             Track live drops, active cart holds, in-person booth sales, and inventory levels.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/vendor/schedule"
-            className="px-3 py-1.5 rounded-lg bg-[#CC5500] hover:bg-[#e0621a] text-white font-mono text-xs font-semibold transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-[#B84A00] hover:bg-[#e0621a] text-white font-mono text-xs font-semibold transition-colors"
           >
             Schedule Drop
           </Link>
@@ -119,7 +120,7 @@ export function VendorDashboardClient({
                 <stat.icon className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] font-mono text-white/35 uppercase tracking-widest">
+                <p className="text-[10px] font-mono text-white/65 uppercase tracking-widest">
                   {stat.label}
                 </p>
                 <MonoValue glow={stat.glow} className="text-2xl font-bold mt-0.5">
@@ -149,7 +150,7 @@ export function VendorDashboardClient({
             </Link>
           </div>
           {holds.length === 0 ? (
-            <div className="px-4 py-8 text-center font-mono text-xs text-white/40">
+            <div className="px-4 py-8 text-center font-mono text-xs text-white/65">
               No active cart holds right now.
             </div>
           ) : (
@@ -160,7 +161,7 @@ export function VendorDashboardClient({
                     <p className="text-xs font-medium text-white/80 truncate">
                       {hold.productTitle}
                     </p>
-                    <MonoValue className="text-[10px] text-white/30">{hold.buyerHandle}</MonoValue>
+                    <MonoValue className="text-[10px] text-white/65">{hold.buyerHandle}</MonoValue>
                   </div>
                   <StatusBadge variant={hold.state} />
                   <CountdownTimer expiresAt={hold.expiresAt} className="w-12 text-right" />
@@ -184,7 +185,7 @@ export function VendorDashboardClient({
             </Link>
           </div>
           {transactions.length === 0 ? (
-            <div className="px-4 py-8 text-center font-mono text-xs text-white/40">
+            <div className="px-4 py-8 text-center font-mono text-xs text-white/65">
               No POS transactions recorded yet.
             </div>
           ) : (
@@ -193,7 +194,7 @@ export function VendorDashboardClient({
                 <div key={tx.txId} className="flex items-center justify-between px-4 py-2.5 gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-white/80 truncate">{tx.productTitle}</p>
-                    <MonoValue className="text-[10px] text-white/30">
+                    <MonoValue className="text-[10px] text-white/65">
                       {tx.buyerHandle ?? "Unclaimed"}
                     </MonoValue>
                   </div>
@@ -221,7 +222,7 @@ export function VendorDashboardClient({
           </Link>
         </div>
         {inventory.length === 0 ? (
-          <div className="px-4 py-8 text-center font-mono text-xs text-white/40">
+          <div className="px-4 py-8 text-center font-mono text-xs text-white/65">
             No SKUs registered yet. Add your first product in Inventory &amp; NFC.
           </div>
         ) : (
@@ -235,17 +236,23 @@ export function VendorDashboardClient({
                       <p className="text-xs font-medium text-white/80 truncate">{item.title}</p>
                       <ChipTierBadge tier={item.chipTier} />
                     </div>
-                    <MonoValue className="text-[10px] text-white/30 mt-0.5">
+                    <MonoValue className="text-[10px] text-white/65 mt-0.5">
                       {item.sku}
                     </MonoValue>
-                    <div className="h-1 w-32 bg-white/10 rounded-full mt-1.5 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          pct > 50 ? "bg-emerald-500" : pct > 20 ? "bg-amber-500" : "bg-red-500"
-                        }`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
+                    <ProgressBar
+                      size="sm"
+                      total={Math.max(1, item.maxStock)}
+                      showTooltips={false}
+                      className="w-32 mt-1.5"
+                      segments={[
+                        {
+                          id: "stock",
+                          label: "Stock",
+                          value: item.stock,
+                          color: pct > 50 ? "bg-emerald-500" : pct > 20 ? "bg-amber-500" : "bg-red-500",
+                        },
+                      ]}
+                    />
                   </div>
                   <div className="text-right flex-shrink-0">
                     <MonoValue className="text-xs">

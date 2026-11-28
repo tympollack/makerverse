@@ -129,8 +129,8 @@ const EVENT_CONFIG: Record<
     label: "hold_created",
   },
   "commerce.payment_failed": {
-    color: "text-amber-400",
-    badgeClass: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    color: "text-amber-300",
+    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
     label: "payment_failed",
   },
   "commerce.reservation_released": {
@@ -220,7 +220,7 @@ function HoldSummaryBar({ holds, filter, setFilter }: { holds: HoldEntry[]; filt
                   <StatusBadge variant={item.state} className="text-[9px] px-1.5 py-0" />
                 </div>
                 <p className="text-xs font-semibold text-white/80 mt-0.5">{item.label}</p>
-                <p className="text-[10px] font-mono text-white/35 truncate">{item.sublabel}</p>
+                <p className="text-[10px] font-mono text-white/65 truncate">{item.sublabel}</p>
               </div>
             </FrostedCard>
           </button>
@@ -276,7 +276,7 @@ function PayloadModal({ hold, onClose }: { hold: HoldEntry | null; onClose: () =
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <StatusBadge variant={hold.state} />
-          <span className="font-mono text-[10px] text-white/40">{hold.productTitle}</span>
+          <span className="font-mono text-[10px] text-white/65">{hold.productTitle}</span>
         </div>
         <button
           onClick={copyPayload}
@@ -362,20 +362,20 @@ function HoldRow({
 
             {/* Metadata badges */}
             <div className="flex items-center gap-3.5 flex-wrap text-xs">
-              <div className="flex items-center gap-1.5 text-white/50">
-                <User className="w-3.5 h-3.5 text-white/30" />
+              <div className="flex items-center gap-1.5 text-white/65">
+                <User className="w-3.5 h-3.5 text-white/65" />
                 <MonoValue className="text-[11px] text-white/70">{hold.buyerHandle}</MonoValue>
               </div>
 
-              <div className="flex items-center gap-1.5 text-white/50">
-                <Package className="w-3.5 h-3.5 text-white/30" />
-                <MonoValue className="text-[10px] text-white/40">{hold.sku}</MonoValue>
+              <div className="flex items-center gap-1.5 text-white/65">
+                <Package className="w-3.5 h-3.5 text-white/65" />
+                <MonoValue className="text-[10px] text-white/65">{hold.sku}</MonoValue>
               </div>
 
               <button
                 onClick={copyKey}
                 title="Click to copy Redis Key"
-                className="flex items-center gap-1 font-mono text-[10px] text-white/30 hover:text-cyan-300 transition-colors"
+                className="flex items-center gap-1 font-mono text-[10px] text-white/65 hover:text-cyan-300 transition-colors"
               >
                 <Hash className="w-3 h-3 text-white/20" />
                 <span className="truncate max-w-[200px]">{hold.redisKey}</span>
@@ -389,7 +389,7 @@ function HoldRow({
 
             {/* Depleting progress bar */}
             <div className="pt-1 max-w-sm">
-              <div className="flex items-center justify-between text-[10px] font-mono text-white/30 mb-1">
+              <div className="flex items-center justify-between text-[10px] font-mono text-white/65 mb-1">
                 <span>TTL Countdown</span>
                 <span>{hold.ttlSeconds}s Max Window</span>
               </div>
@@ -401,7 +401,7 @@ function HoldRow({
         {/* Right column: Monospaced countdown + action buttons */}
         <div className="flex md:flex-col items-center md:items-end justify-between md:justify-center gap-2 flex-shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/5">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-white/30" />
+            <Clock className="w-4 h-4 text-white/65" />
             <CountdownTimer expiresAt={hold.expiresAt} className="text-base font-bold" />
           </div>
 
@@ -483,7 +483,7 @@ function EventStreamLog({
           />
           <h3 className="text-xs font-semibold text-white/80 uppercase tracking-widest flex items-center gap-2">
             <span>Live Stream Event Log</span>
-            <span className="font-mono text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/40 lowercase">
+            <span className="font-mono text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/65 lowercase">
               makerverse:events:commerce
             </span>
           </h3>
@@ -515,7 +515,7 @@ function EventStreamLog({
 
           <button
             onClick={onClear}
-            className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-mono text-white/40 hover:text-white/70 transition-all"
+            className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-mono text-white/65 hover:text-white/70 transition-all"
           >
             Clear
           </button>
@@ -524,7 +524,7 @@ function EventStreamLog({
 
       {/* Filter sub-bar */}
       <div className="px-4 py-2 border-b border-white/5 bg-white/[0.02] flex items-center gap-2 overflow-x-auto text-[10px] font-mono">
-        <span className="text-white/30 uppercase tracking-wider">Filter:</span>
+        <span className="text-white/65 uppercase tracking-wider">Filter:</span>
         {["ALL", "commerce.hold_created", "commerce.payment_failed", "commerce.reservation_released", "commerce.fulfilled"].map((type) => (
           <button
             key={type}
@@ -533,7 +533,7 @@ function EventStreamLog({
               "px-2 py-1 rounded transition-all whitespace-nowrap",
               selectedEventType === type
                 ? "bg-orange-500/20 text-orange-300 border border-orange-500/40"
-                : "text-white/40 hover:text-white hover:bg-white/5",
+                : "text-white/65 hover:text-white hover:bg-white/5",
             )}
           >
             {type === "ALL" ? "All Events" : type.replace("commerce.", "")}
@@ -544,7 +544,7 @@ function EventStreamLog({
       {/* Stream event list */}
       <div className="divide-y divide-white/5 max-h-72 overflow-y-auto font-mono text-xs">
         {filteredEvents.length === 0 ? (
-          <div className="p-8 text-center text-white/30 text-xs font-mono">
+          <div className="p-8 text-center text-white/65 text-xs font-mono">
             No events logged matching filter
           </div>
         ) : (
@@ -562,7 +562,7 @@ function EventStreamLog({
                   onClick={() => setExpandedEventId(isExpanded ? null : entry.id)}
                   className="flex items-center gap-3 px-4 py-2.5 cursor-pointer select-none"
                 >
-                  <span className="text-[10px] text-white/30 w-16 flex-shrink-0">
+                  <span className="text-[10px] text-white/65 w-16 flex-shrink-0">
                     {entry.time}
                   </span>
 
@@ -575,7 +575,7 @@ function EventStreamLog({
                     {config.label}
                   </span>
 
-                  <span className="text-[10px] text-cyan-300/80 truncate w-32 hidden sm:block">
+                  <span className="text-[10px] text-cyan-300 truncate w-32 hidden sm:block">
                     {entry.hold_id.replace("hold_", "")}
                   </span>
 
@@ -583,7 +583,7 @@ function EventStreamLog({
                     {entry.detail}
                   </span>
 
-                  <div className="flex items-center gap-1.5 flex-shrink-0 text-white/30">
+                  <div className="flex items-center gap-1.5 flex-shrink-0 text-white/65">
                     {isExpanded ? (
                       <ChevronDown className="w-3.5 h-3.5" />
                     ) : (
@@ -603,7 +603,7 @@ function EventStreamLog({
                       className="px-4 pb-3 pt-1 bg-black/40 border-t border-white/5"
                     >
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[10px] font-mono text-white/35">
+                        <span className="text-[10px] font-mono text-white/65">
                           Stream Payload: {entry.event_type}
                         </span>
                         <button
@@ -901,7 +901,7 @@ export function HoldEngineMonitor({
               Redis Live Engine
             </span>
           </div>
-          <p className="text-xs font-mono text-white/40 mt-1">
+          <p className="text-xs font-mono text-white/65 mt-1">
             Distributed 600s TTL State Machine · Atomic Lua Concurrency · Redis Stream Bus
           </p>
         </div>
@@ -926,7 +926,9 @@ export function HoldEngineMonitor({
             className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs text-white/70 font-medium transition-all"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            Sync ({lastSync.toLocaleTimeString()})
+            <span>
+              Sync (<span suppressHydrationWarning>{lastSync.toLocaleTimeString()}</span>)
+            </span>
           </button>
         </div>
       </div>
@@ -936,7 +938,12 @@ export function HoldEngineMonitor({
 
       {/* Filterable tabs & Search bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Hold reservation state filters"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-orange-500/50 rounded-lg"
+        >
           {(["ALL", "ACTIVE_HOLD", "PAYMENT_RETRYING", "EXPIRED_RELEASE"] as const).map((state) => {
             const count =
               state === "ALL"
@@ -952,14 +959,14 @@ export function HoldEngineMonitor({
                   "px-3 py-1.5 rounded-lg font-mono text-xs border transition-all flex items-center gap-2 uppercase tracking-wide",
                   isSelected
                     ? "border-orange-500/50 bg-orange-500/20 text-orange-200 shadow-[0_0_12px_rgba(204,85,0,0.2)]"
-                    : "border-white/8 bg-white/3 text-white/40 hover:text-white/70 hover:bg-white/6",
+                    : "border-white/8 bg-white/3 text-white/65 hover:text-white/70 hover:bg-white/6",
                 )}
               >
                 <span>{state === "ALL" ? "All Reservations" : state.replace("_", " ")}</span>
                 <span
                   className={cn(
                     "px-1.5 py-0.2 rounded text-[10px]",
-                    isSelected ? "bg-orange-500/30 text-white font-bold" : "bg-white/10 text-white/50",
+                    isSelected ? "bg-orange-500/30 text-white font-bold" : "bg-white/10 text-white/65",
                   )}
                 >
                   {count}
@@ -975,7 +982,7 @@ export function HoldEngineMonitor({
             placeholder="Search SKU, buyer, title..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-white placeholder:text-white/25 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-all"
+            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-white placeholder:text-white/65 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-all"
           />
         </div>
       </div>
@@ -989,7 +996,7 @@ export function HoldEngineMonitor({
               Live Hold Reservation Pool
             </h2>
           </div>
-          <span className="font-mono text-[10px] text-white/35">
+          <span className="font-mono text-[10px] text-white/65">
             {filteredHolds.length} item{filteredHolds.length === 1 ? "" : "s"} tracked
           </span>
         </div>
@@ -999,7 +1006,7 @@ export function HoldEngineMonitor({
             <div className="p-10 text-center space-y-1.5">
               <Clock className="w-8 h-8 text-orange-400/40 mx-auto" />
               <p className="text-sm font-semibold text-white/85">No active 10-minute holds</p>
-              <p className="text-xs font-mono text-white/40 max-w-md mx-auto">
+              <p className="text-xs font-mono text-white/65 max-w-md mx-auto">
                 Atomic 600s Redis TTL reservations and live checkout locks will stream here automatically.
               </p>
             </div>

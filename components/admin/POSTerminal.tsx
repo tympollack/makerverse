@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Smartphone, Nfc, QrCode, Package, CheckCircle2, Layers, ArrowRight, RotateCcw, Wifi, ShoppingBag, Plus, Minus, Sparkles, ShieldCheck, Zap, Lock, ExternalLink, Copy, Check, CheckCheck, Tag, Receipt, FileCheck, ChevronRight, Search,
 } from "lucide-react";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, PriceTag, ChipUID } from "@/components/ui/MonoValue";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -123,7 +124,7 @@ function ModeSwitcher({
           onClick={() => setMode(m)}
           className={cn(
             "relative flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-medium text-xs sm:text-sm transition-all duration-200 cursor-pointer",
-            mode === m ? "text-white font-semibold" : "text-white/40 hover:text-white/70",
+            mode === m ? "text-white font-semibold" : "text-white/65 hover:text-white/70",
           )}
         >
           {mode === m && (
@@ -262,7 +263,12 @@ function HighTouchFlow({
       </div>
 
       {/* Step progress pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="POS checkout steps"
+        className="flex items-center gap-1.5 overflow-x-auto pb-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-orange-500/50 rounded-lg"
+      >
         {STEPS.map((s, i) => (
           <div key={s.key} className="flex items-center gap-1.5 flex-1 min-w-[90px]">
             <div
@@ -271,8 +277,8 @@ function HighTouchFlow({
                 i < stepIndex
                   ? "bg-orange-500/15 border-orange-500/40 text-orange-300 font-semibold"
                   : i === stepIndex
-                    ? "bg-orange-500 border-orange-500 text-white font-bold shadow-[0_0_12px_rgba(204,85,0,0.4)]"
-                    : "border-white/8 bg-white/2 text-white/30",
+                    ? "bg-[#B84A00] border-[#B84A00] text-white font-bold shadow-[0_0_12px_rgba(204,85,0,0.4)]"
+                    : "border-white/8 bg-white/2 text-white/65",
               )}
             >
               {i < stepIndex ? (
@@ -325,12 +331,12 @@ function HighTouchFlow({
                       )}
                     >
                       <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                        <Package className="w-5 h-5 text-white/40" />
+                        <Package className="w-5 h-5 text-white/65" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-medium text-white/90 truncate">{item.title}</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <MonoValue className="text-[9px] text-white/40">{item.sku}</MonoValue>
+                          <MonoValue className="text-[9px] text-white/65">{item.sku}</MonoValue>
                           <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-violet-500/10 border border-violet-500/25 text-violet-300">
                             {item.chipTier}
                           </span>
@@ -400,14 +406,14 @@ function HighTouchFlow({
                 <p className="text-sm font-semibold text-white/90">
                   Scan Customer&apos;s Cozy Member QR
                 </p>
-                <p className="text-xs font-mono text-white/40">
+                <p className="text-xs font-mono text-white/65">
                   Point barcode scanner or select demo member identity below
                 </p>
               </div>
 
               {/* Demo Member Identity Selector */}
               <div className="w-full space-y-2">
-                <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest text-left">
+                <p className="text-[10px] font-mono text-white/65 uppercase tracking-widest text-left">
                   Identified Cozy Members Nearby:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -425,7 +431,7 @@ function HighTouchFlow({
                         )}
                       >
                         <p className="text-xs font-semibold text-white/90 truncate">{cust.handle}</p>
-                        <p className="text-[10px] font-mono text-white/40 truncate">{cust.address}</p>
+                        <p className="text-[10px] font-mono text-white/65 truncate">{cust.address}</p>
                         <span
                           className={cn(
                             "inline-block mt-1 text-[9px] font-mono px-1.5 py-0.2 rounded border",
@@ -515,14 +521,14 @@ function HighTouchFlow({
                 <p className="text-sm font-semibold text-white/90">
                   Tap Physical NTAG424 DNA Chip
                 </p>
-                <p className="text-xs font-mono text-white/40">
+                <p className="text-xs font-mono text-white/65">
                   Hold hardware terminal to chip embedded in {selectedItem.title}
                 </p>
               </div>
 
               {/* Cryptographic Stages Real-time Feedback */}
               <div className="w-full p-4 rounded-xl bg-black/50 border border-white/8 space-y-2.5 font-mono text-xs">
-                <div className="flex items-center justify-between text-[10px] text-white/35 uppercase tracking-wider">
+                <div className="flex items-center justify-between text-[10px] text-white/65 uppercase tracking-wider">
                   <span>Cryptographic Handshake Protocol</span>
                   <span>NXP AN12196 / SP 800-38B</span>
                 </div>
@@ -534,7 +540,7 @@ function HighTouchFlow({
                     ) : (
                       <div className="w-3.5 h-3.5 rounded-full border border-white/20" />
                     )}
-                    <span className={cn(nfcHandshakeStage >= 1 ? "text-white/80" : "text-white/30")}>
+                    <span className={cn(nfcHandshakeStage >= 1 ? "text-white/80" : "text-white/65")}>
                       1. Contactless Field Detected: ISO/IEC 14443-4
                     </span>
                   </div>
@@ -545,7 +551,7 @@ function HighTouchFlow({
                     ) : (
                       <div className="w-3.5 h-3.5 rounded-full border border-white/20" />
                     )}
-                    <span className={cn(nfcHandshakeStage >= 2 ? "text-white/80" : "text-white/30")}>
+                    <span className={cn(nfcHandshakeStage >= 2 ? "text-white/80" : "text-white/65")}>
                       2. Read PICCData Vector · UID: {selectedItem.chipUid} · Tap #143
                     </span>
                   </div>
@@ -556,7 +562,7 @@ function HighTouchFlow({
                     ) : (
                       <div className="w-3.5 h-3.5 rounded-full border border-white/20" />
                     )}
-                    <span className={cn(nfcHandshakeStage >= 3 ? "text-white/80" : "text-white/30")}>
+                    <span className={cn(nfcHandshakeStage >= 3 ? "text-white/80" : "text-white/65")}>
                       3. Derive K_SesSDMMAC Session Key via Vector SV2
                     </span>
                   </div>
@@ -567,7 +573,7 @@ function HighTouchFlow({
                     ) : (
                       <div className="w-3.5 h-3.5 rounded-full border border-white/20" />
                     )}
-                    <span className={cn(nfcHandshakeStage >= 4 ? "text-emerald-400 font-bold" : "text-white/30")}>
+                    <span className={cn(nfcHandshakeStage >= 4 ? "text-emerald-400 font-bold" : "text-white/65")}>
                       4. AES-128-CMAC Signature: {selectedItem.cmac} (MATCHED)
                     </span>
                   </div>
@@ -623,7 +629,7 @@ function HighTouchFlow({
                 <h3 className="text-base font-bold text-white mt-2">
                   Confirm Mint & Ownership Transfer
                 </h3>
-                <p className="text-xs font-mono text-white/40">
+                <p className="text-xs font-mono text-white/65">
                   Smart Contract initial owner registration + Automated split distribution
                 </p>
               </div>
@@ -631,35 +637,35 @@ function HighTouchFlow({
               {/* Handshake Details Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-white/3 border border-white/8 space-y-1">
-                  <p className="text-[10px] font-mono text-white/30 uppercase">New Registered Owner</p>
+                  <p className="text-[10px] font-mono text-white/65 uppercase">New Registered Owner</p>
                   <p className="text-xs font-semibold text-white/90">{selectedCustomer.name}</p>
                   <div className="flex items-center gap-2">
                     <MonoValue className="text-[10px] text-cyan-300">{selectedCustomer.handle}</MonoValue>
-                    <MonoValue className="text-[9px] text-white/30">{selectedCustomer.address}</MonoValue>
+                    <MonoValue className="text-[9px] text-white/65">{selectedCustomer.address}</MonoValue>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-white/3 border border-white/8 space-y-1">
-                  <p className="text-[10px] font-mono text-white/30 uppercase">Physical Craft</p>
+                  <p className="text-[10px] font-mono text-white/65 uppercase">Physical Craft</p>
                   <p className="text-xs font-semibold text-white/90 truncate">{selectedItem.title}</p>
                   <div className="flex items-center gap-2">
-                    <MonoValue className="text-[9px] text-white/40">{selectedItem.sku}</MonoValue>
+                    <MonoValue className="text-[9px] text-white/65">{selectedItem.sku}</MonoValue>
                     <PriceTag cents={selectedItem.price} className="text-xs font-bold" />
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-white/3 border border-white/8 space-y-1">
-                  <p className="text-[10px] font-mono text-white/30 uppercase">Hardware Chip UID</p>
+                  <p className="text-[10px] font-mono text-white/65 uppercase">Hardware Chip UID</p>
                   <ChipUID uid={selectedItem.chipUid} className="text-[11px]" />
-                  <p className="text-[9px] font-mono text-white/30">NXP NTAG424 DNA (24-bit SDM)</p>
+                  <p className="text-[9px] font-mono text-white/65">NXP NTAG424 DNA (24-bit SDM)</p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-white/3 border border-white/8 space-y-1">
-                  <p className="text-[10px] font-mono text-white/30 uppercase">CMAC Signature</p>
+                  <p className="text-[10px] font-mono text-white/65 uppercase">CMAC Signature</p>
                   <MonoValue glow="cyan" className="text-[11px]">
                     {selectedItem.cmac}
                   </MonoValue>
-                  <p className="text-[9px] font-mono text-emerald-400/70">Verified Valid Signature</p>
+                  <p className="text-[9px] font-mono text-emerald-300">Verified Valid Signature</p>
                 </div>
               </div>
 
@@ -673,23 +679,17 @@ function HighTouchFlow({
                 </div>
 
                 {/* Split Bars */}
-                <div className="h-2 rounded-full bg-white/10 flex overflow-hidden gap-0.5">
-                  <div
-                    style={{ width: `${selectedItem.makerSharePct}%` }}
-                    className="bg-orange-500 rounded-l-full shadow-[0_0_8px_rgba(204,85,0,0.5)]"
-                    title={`Maker: ${selectedItem.makerSharePct}%`}
-                  />
-                  <div
-                    style={{ width: `${selectedItem.platformSharePct}%` }}
-                    className="bg-cyan-500"
-                    title={`Platform: ${selectedItem.platformSharePct}%`}
-                  />
-                  <div
-                    style={{ width: `${selectedItem.stakingSharePct}%` }}
-                    className="bg-violet-500 rounded-r-full"
-                    title={`Staking Pool: ${selectedItem.stakingSharePct}%`}
-                  />
-                </div>
+                <ProgressBar
+                  size="sm"
+                  total={100}
+                  showTooltips
+                  testID="pos-royalty-split-bar"
+                  segments={[
+                    { id: "maker", label: "Maker", value: selectedItem.makerSharePct, color: "bg-orange-500" },
+                    { id: "platform", label: "Platform", value: selectedItem.platformSharePct, color: "bg-cyan-500" },
+                    { id: "staking", label: "Staking Pool", value: selectedItem.stakingSharePct, color: "bg-violet-500" },
+                  ]}
+                />
 
                 {/* Breakdown items */}
                 <div className="grid grid-cols-3 gap-2 font-mono text-xs pt-1">
@@ -777,19 +777,19 @@ function HighTouchFlow({
 
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                   <div>
-                    <span className="text-[10px] text-white/30 uppercase block">Registered Owner</span>
+                    <span className="text-[10px] text-white/65 uppercase block">Registered Owner</span>
                     <span className="text-cyan-300 font-medium">{selectedCustomer.handle}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30 uppercase block">Craft Item</span>
+                    <span className="text-[10px] text-white/65 uppercase block">Craft Item</span>
                     <span className="text-white/80 font-medium truncate block">{selectedItem.title}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30 uppercase block">Physical Chip UID</span>
+                    <span className="text-[10px] text-white/65 uppercase block">Physical Chip UID</span>
                     <ChipUID uid={selectedItem.chipUid} className="text-[10px]" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30 uppercase block">Transaction Hash</span>
+                    <span className="text-[10px] text-white/65 uppercase block">Transaction Hash</span>
                     <div className="flex items-center gap-1">
                       <span className="text-orange-300 text-[10px] truncate">{generatedTxHash}</span>
                       <button
@@ -798,7 +798,7 @@ function HighTouchFlow({
                           setCopiedTx(true);
                           setTimeout(() => setCopiedTx(false), 2000);
                         }}
-                        className="text-white/40 hover:text-white"
+                        className="text-white/65 hover:text-white"
                       >
                         {copiedTx ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                       </button>
@@ -922,14 +922,14 @@ function LowTouchFlow({
           {batchItems.map((item) => (
             <div key={item.id} className="flex items-center gap-3 px-4 py-3">
               <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0">
-                <Package className="w-4 h-4 text-white/30" />
+                <Package className="w-4 h-4 text-white/65" />
               </div>
 
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-white/90 truncate">{item.title}</p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <MonoValue className="text-[9px] text-white/35">{item.sku}</MonoValue>
-                  <span className="text-[10px] font-mono text-white/30">
+                  <MonoValue className="text-[9px] text-white/65">{item.sku}</MonoValue>
+                  <span className="text-[10px] font-mono text-white/65">
                     ${(item.price / 100).toFixed(2)}/ea
                   </span>
                 </div>
@@ -940,7 +940,7 @@ function LowTouchFlow({
                 <div className="flex items-center border border-white/10 rounded-lg bg-white/3 overflow-hidden">
                   <button
                     onClick={() => handleQtyChange(item.id, -1)}
-                    className="p-1.5 text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-1.5 text-white/65 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <Minus className="w-3 h-3" />
                   </button>
@@ -949,7 +949,7 @@ function LowTouchFlow({
                   </span>
                   <button
                     onClick={() => handleQtyChange(item.id, 1)}
-                    className="p-1.5 text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-1.5 text-white/65 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <Plus className="w-3 h-3" />
                   </button>
@@ -964,7 +964,7 @@ function LowTouchFlow({
         {/* Batch Queue Subtotal & Total */}
         <div className="p-4 border-t border-white/8 bg-white/[0.01] flex items-center justify-between">
           <div>
-            <span className="text-xs font-mono text-white/40 uppercase">
+            <span className="text-xs font-mono text-white/65 uppercase">
               Total ({totalItemCount} unit{totalItemCount === 1 ? "" : "s"})
             </span>
           </div>
@@ -1088,7 +1088,7 @@ function TransactionLedger({ transactions }: { transactions: POSTransaction[] })
                   "px-2 py-1 rounded transition-all",
                   ledgerFilter === m
                     ? "bg-white/15 text-white font-bold"
-                    : "text-white/40 hover:text-white/70",
+                    : "text-white/65 hover:text-white/70",
                 )}
               >
                 {m === "ALL" ? "All Sales" : m === "HIGH_TOUCH" ? "High-Touch" : "Low-Touch"}
@@ -1101,7 +1101,7 @@ function TransactionLedger({ transactions }: { transactions: POSTransaction[] })
             placeholder="Search UID, SKU..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-white placeholder:text-white/25 focus:outline-none focus:border-orange-500/50"
+            className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-white placeholder:text-white/65 focus:outline-none focus:border-orange-500/50"
           />
         </div>
       </div>
@@ -1114,7 +1114,7 @@ function TransactionLedger({ transactions }: { transactions: POSTransaction[] })
             <p className="text-sm font-semibold text-white/85 font-sans">
               No POS transactions recorded yet
             </p>
-            <p className="text-xs font-mono text-white/40 max-w-md mx-auto">
+            <p className="text-xs font-mono text-white/65 max-w-md mx-auto">
               Register your first physical piece or batch and complete a High-Touch NFC handshake or Low-Touch batch checkout to log sales.
             </p>
           </div>
@@ -1142,10 +1142,10 @@ function TransactionLedger({ transactions }: { transactions: POSTransaction[] })
                   {tx.productTitle}
                 </p>
                 <div className="flex items-center gap-2.5 mt-0.5 flex-wrap">
-                  <span className="text-[10px] text-white/35">{tx.sku}</span>
+                  <span className="text-[10px] text-white/65">{tx.sku}</span>
                   <ChipUID uid={tx.chipUid} className="text-[9px]" />
                   {tx.buyerHandle && (
-                    <span className="text-[10px] text-cyan-300/80">{tx.buyerHandle}</span>
+                    <span className="text-[10px] text-cyan-300">{tx.buyerHandle}</span>
                   )}
                 </div>
               </div>
@@ -1200,7 +1200,7 @@ export function POSTerminal({
             Vendor Admin Suite
           </span>
         </div>
-        <p className="text-xs font-mono text-white/40 mt-1">
+        <p className="text-xs font-mono text-white/65 mt-1">
           High-Touch NFC Cryptographic Handshake ($100+) · Low-Touch Volume Batch Checkout
         </p>
       </div>

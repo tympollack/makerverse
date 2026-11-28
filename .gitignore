@@ -30,6 +30,9 @@
 # Testing & Coverage
 /coverage
 .nyc_output
+/playwright-report
+/test-results
+/playwright/.cache
 
 # Logs & Debugging
 *.log

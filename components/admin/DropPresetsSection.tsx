@@ -97,7 +97,7 @@ export function DropPresetsSection({
             <Sparkles className="w-3.5 h-3.5" />
             <span>Quick-Start Drop Presets</span>
           </span>
-          <span className="text-[10px] font-mono text-white/40">1-Click Template</span>
+          <span className="text-[10px] font-mono text-white/65">1-Click Template</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -142,7 +142,7 @@ export function DropPresetsSection({
             onChange={(e) => onArtistAttributionChange(e.target.value)}
             placeholder="Co-Signed Artist Attribution (e.g. Co-Signed x Studio Kestrel)"
             aria-label="Co-Signed Artist Attribution"
-            className="w-full bg-black/40 border border-purple-500/30 rounded-lg px-3 py-2 font-mono text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-purple-400"
+            className="w-full bg-black/40 border border-purple-500/30 rounded-lg px-3 py-2 font-mono text-xs text-white placeholder:text-white/65 focus:outline-none focus:border-purple-400"
           />
         </div>
       )}
@@ -154,7 +154,7 @@ export function DropPresetsSection({
             <Type className="w-3.5 h-3.5" />
             <span>Pure-Type Graphic Generator</span>
           </span>
-          <span className="font-mono text-[9px] text-white/40">Typography Apparel Preview</span>
+          <span className="font-mono text-[9px] text-white/65">Typography Apparel Preview</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -164,7 +164,7 @@ export function DropPresetsSection({
             onChange={(e) => onFrontChestStampChange(e.target.value)}
             placeholder="Front Chest Stamp (e.g. GET BENT)"
             aria-label="Front Chest Stamp"
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-mono text-xs text-white placeholder:text-white/25 focus:outline-none focus:border-[#CC5500]"
+            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-mono text-xs text-white placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
           />
           <input
             type="text"
@@ -172,20 +172,20 @@ export function DropPresetsSection({
             onChange={(e) => onBackStatementChange(e.target.value)}
             placeholder="Back Statement (e.g. NOT ON SALE.)"
             aria-label="Back Statement"
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-mono text-xs text-white placeholder:text-white/25 focus:outline-none focus:border-[#CC5500]"
+            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-mono text-xs text-white placeholder:text-white/65 focus:outline-none focus:border-[#CC5500]"
           />
         </div>
 
         {(frontChestStamp || backStatement) && (
           <div className="p-3 rounded-lg bg-[#1A1A1A] border border-white/10 grid grid-cols-2 gap-2 font-mono text-center">
             <div className="p-2 rounded bg-black/50 border border-white/5">
-              <span className="block text-[9px] text-white/35 uppercase">Front Chest</span>
+              <span className="block text-[9px] text-white/65 uppercase">Front Chest</span>
               <span className="block text-xs font-extrabold tracking-widest text-[#F9F9F9] mt-1">
                 {frontChestStamp || "—"}
               </span>
             </div>
             <div className="p-2 rounded bg-black/50 border border-white/5">
-              <span className="block text-[9px] text-white/35 uppercase">Back Statement</span>
+              <span className="block text-[9px] text-white/65 uppercase">Back Statement</span>
               <span className="block text-xs font-extrabold tracking-wider text-[#CC5500] mt-1">
                 {backStatement || "—"}
               </span>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../node_modules/@digitalcanopy/ui/src";
 
 /* ─── Craftsman-Tech Design System ─────────────────────────────────────────── */
 @theme {
@@ -102,12 +103,12 @@ body {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.6;
-  color: rgba(249, 249, 249, 0.6);
+  color: rgba(249, 249, 249, 0.72);
 }
 
 /* ─── CTA Button ─────────────────────────────────────────────────────────────── */
 .btn-cta {
-  background-color: #cc5500;
+  background-color: #b84a00;
   color: #f9f9f9;
   font-weight: 600;
   border-radius: 0.5rem;
@@ -117,7 +118,7 @@ body {
   border: none;
 }
 .btn-cta:hover {
-  background-color: #e0621a;
+  background-color: #cc5500;
   box-shadow: 0 0 20px rgba(204, 85, 0, 0.4);
 }
 

@@ -132,8 +132,8 @@ export function NfcPassportSimulator() {
                 className={cn(
                   "px-2 py-1.5 rounded-lg font-mono text-[10px] font-semibold truncate transition-all cursor-pointer",
                   active
-                    ? "bg-[#CC5500] text-white shadow-[0_0_12px_rgba(204,85,0,0.4)]"
-                    : "text-white/45 hover:text-white/80",
+                    ? "bg-[#B84A00] text-white shadow-[0_0_12px_rgba(204,85,0,0.4)]"
+                    : "text-white/65 hover:text-white/80",
                 )}
               >
                 {item.stepLabel}
@@ -161,7 +161,7 @@ export function NfcPassportSimulator() {
               >
                 {current.badge}
               </span>
-              <span className="font-mono text-[10px] text-white/45 flex items-center gap-1">
+              <span className="font-mono text-[10px] text-white/65 flex items-center gap-1">
                 <Radio className="w-3 h-3 text-[#22D3EE]" />
                 Scan #{String(current.tapCount).padStart(2, "0")}
               </span>
@@ -185,13 +185,13 @@ export function NfcPassportSimulator() {
             {/* Plain-Language Provenance Summary */}
             <div className="rounded-xl bg-black/50 border border-white/10 p-3 space-y-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-white/45">{current.ownerLabel}</span>
+                <span className="text-white/65">{current.ownerLabel}</span>
                 <span className="text-white/95 font-medium text-right">
                   {current.ownerValue}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-white/8 pt-2">
-                <span className="text-white/45">Verification</span>
+                <span className="text-white/65">Verification</span>
                 <span className="text-[#22D3EE] font-mono text-[11px] text-right">
                   {current.proofMethod}
                 </span>
@@ -224,7 +224,7 @@ export function NfcPassportSimulator() {
             onClick={handleSimulateTap}
             className={cn(
               "w-full py-3 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all cursor-pointer",
-              "bg-[#CC5500] hover:bg-[#e0621a] text-[#F9F9F9] shadow-[0_0_24px_rgba(204,85,0,0.4)]",
+              "bg-[#B84A00] hover:bg-[#e0621a] text-[#F9F9F9] shadow-[0_0_24px_rgba(204,85,0,0.4)]",
               isTapping && "scale-[0.98] ring-2 ring-[#22D3EE]",
             )}
           >
@@ -232,7 +232,7 @@ export function NfcPassportSimulator() {
             <span>Simulate NFC Tap</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
-          <p className="text-center font-mono text-[10px] text-white/45">
+          <p className="text-center font-mono text-[10px] text-white/65">
             Tap to preview: At Booth → Collector Claimed → Secondary Resale
           </p>
         </div>

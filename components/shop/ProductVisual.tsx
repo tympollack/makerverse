@@ -101,7 +101,7 @@ export function ProductVisual({ product }: { product: Product }) {
       </div>
 
       <div className="absolute bottom-2.5 left-2.5 z-10">
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/50 border border-white/10 text-[10px] font-mono text-white/50">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/50 border border-white/10 text-[10px] font-mono text-white/65">
           <Tag className="w-2.5 h-2.5 text-orange-400" />
           {product.materials[0]}
         </span>

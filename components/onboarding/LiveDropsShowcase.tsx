@@ -176,7 +176,7 @@ export function LiveDropsShowcase({
           <div className="pt-1">
             <Link
               href="/get-bent"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#CC5500] hover:bg-[#e0621a] text-white font-mono text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#B84A00] hover:bg-[#e0621a] text-white font-mono text-xs font-semibold transition-colors"
             >
               <span>Preview Flagship Drop</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export function LiveDropsShowcase({
                   <div className="flex items-center justify-between gap-2">
                     {isLive ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#CC5500]/20 border border-[#CC5500]/50 font-mono text-[10px] font-bold text-orange-200">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#CC5500] animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B84A00] animate-pulse" />
                         LIVE NOW
                       </span>
                     ) : (
@@ -218,7 +218,7 @@ export function LiveDropsShowcase({
                   </div>
 
                   <div>
-                    <p className="font-mono text-[11px] text-white/45">
+                    <p className="font-mono text-[11px] text-white/65">
                       @{batch.brandHandle}
                     </p>
                     <h3 className="text-base font-bold text-[#F9F9F9] mt-0.5 leading-snug">
@@ -234,7 +234,7 @@ export function LiveDropsShowcase({
 
                 <div className="space-y-3 pt-3 border-t border-white/10">
                   <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="text-white/50">
+                    <span className="text-white/65">
                       {isLive
                         ? `${batch.mintedCount} minted${batch.maxCap ? ` / ${batch.maxCap}` : ""}`
                         : batch.maxCap
@@ -243,7 +243,7 @@ export function LiveDropsShowcase({
                     </span>
                     {targetTimestamp && Number.isFinite(targetTimestamp) ? (
                       <span className="flex items-center gap-1.5 text-[#22D3EE]">
-                        <span className="text-[10px] text-white/40">
+                        <span className="text-[10px] text-white/65">
                           {isLive ? "CLOSES" : "OPENS"}
                         </span>
                         <CountdownTimer
@@ -262,7 +262,7 @@ export function LiveDropsShowcase({
                     href={getDropHref(batch, kind)}
                     className={
                       isLive
-                        ? "w-full py-2.5 px-4 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] text-white font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                        ? "w-full py-2.5 px-4 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] text-white font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                         : "w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white/90 font-mono text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                     }
                   >

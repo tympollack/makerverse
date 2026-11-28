@@ -51,7 +51,7 @@ const STATUS_STYLE: Record<BatchReleaseStatus, { label: string; pill: string; do
   LIVE: {
     label: "LIVE",
     pill: "bg-[#CC5500]/20 border-[#CC5500]/60 text-orange-200",
-    dot: "bg-[#CC5500] animate-pulse",
+    dot: "bg-[#B84A00] animate-pulse",
   },
   RETIRED: {
     label: "RETIRED",
@@ -342,7 +342,7 @@ export function DropScheduleCalendar({
               {batches.length} BATCHES
             </span>
           </div>
-          <p className="font-mono text-xs text-white/45 mt-1">
+          <p className="font-mono text-xs text-white/65 mt-1">
             Schedule goes_live_at launch windows, auto-retire cutoffs, and public storefront teasers.
           </p>
         </div>
@@ -356,7 +356,7 @@ export function DropScheduleCalendar({
               className={cn(
                 "px-3 py-1 rounded-lg transition-colors cursor-pointer",
                 viewMode === "month"
-                  ? "bg-[#CC5500] text-white font-bold"
+                  ? "bg-[#B84A00] text-white font-bold"
                   : "text-white/55 hover:text-white",
               )}
             >
@@ -368,7 +368,7 @@ export function DropScheduleCalendar({
               className={cn(
                 "px-3 py-1 rounded-lg transition-colors cursor-pointer",
                 viewMode === "2week"
-                  ? "bg-[#CC5500] text-white font-bold"
+                  ? "bg-[#B84A00] text-white font-bold"
                   : "text-white/55 hover:text-white",
               )}
             >
@@ -379,7 +379,7 @@ export function DropScheduleCalendar({
           <button
             type="button"
             onClick={() => openNewForDay(new Date())}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#CC5500] hover:bg-[#e0621a] font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(204,85,0,0.35)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B84A00] hover:bg-[#e0621a] font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(204,85,0,0.35)] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Schedule Drop</span>
@@ -477,7 +477,7 @@ export function DropScheduleCalendar({
           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((dayName) => (
             <div
               key={dayName}
-              className="py-1.5 text-center font-mono text-[10px] uppercase tracking-wider text-white/40"
+              className="py-1.5 text-center font-mono text-[10px] uppercase tracking-wider text-white/65"
             >
               {dayName}
             </div>
@@ -515,7 +515,7 @@ export function DropScheduleCalendar({
                   <span
                     className={cn(
                       "font-mono text-[11px] font-bold",
-                      isToday ? "text-[#CC5500]" : "text-white/70",
+                      isToday ? "text-orange-400" : "text-white/70",
                     )}
                   >
                     {day.getDate()}
@@ -552,7 +552,7 @@ export function DropScheduleCalendar({
                     );
                   })}
                   {dayBatches.length > 2 && (
-                    <span className="block font-mono text-[9px] text-white/45 px-1">
+                    <span className="block font-mono text-[9px] text-white/65 px-1">
                       +{dayBatches.length - 2} more
                     </span>
                   )}
@@ -570,7 +570,7 @@ export function DropScheduleCalendar({
             <Clock className="w-4 h-4 text-[#22D3EE]" />
             <span>Drop Launch Queue &amp; Countdown Telemetry</span>
           </h2>
-          <span className="font-mono text-[10px] text-white/40">
+          <span className="font-mono text-[10px] text-white/65">
             Click any batch to reschedule release window
           </span>
         </div>
@@ -579,7 +579,7 @@ export function DropScheduleCalendar({
           <FrostedCard className="p-8 text-center space-y-2">
             <CalendarDays className="w-8 h-8 text-orange-400/50 mx-auto" />
             <p className="text-sm font-semibold text-white">No drops scheduled yet</p>
-            <p className="font-mono text-xs text-white/45">
+            <p className="font-mono text-xs text-white/65">
               Click any date on the calendar above to queue your next 24hr or 7-day release.
             </p>
           </FrostedCard>
@@ -624,7 +624,7 @@ export function DropScheduleCalendar({
                         )}
                       </div>
                       <h3 className="text-sm font-bold text-white truncate">{batch.title}</h3>
-                      <p className="font-mono text-[10px] text-white/45">
+                      <p className="font-mono text-[10px] text-white/65">
                         @{batch.brandHandle} · {batch.sku} · {formatCents(batch.basePriceCents)}
                       </p>
                     </div>
@@ -653,7 +653,7 @@ export function DropScheduleCalendar({
                     <div className="flex items-center gap-2">
                       {targetMs ? (
                         <>
-                          <span className="text-white/45">
+                          <span className="text-white/65">
                             {status === "SCHEDULED" ? "LAUNCHES IN:" : "CLOSES IN:"}
                           </span>
                           <CountdownTimer
@@ -663,7 +663,7 @@ export function DropScheduleCalendar({
                           />
                         </>
                       ) : (
-                        <span className="text-white/40">
+                        <span className="text-white/65">
                           {status === "RETIRED"
                             ? `Locked permanently at N=${batch.mintedCount}`
                             : "Unpublished Draft"}
@@ -678,7 +678,7 @@ export function DropScheduleCalendar({
                         "inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] cursor-pointer",
                         batch.isPublicTeaser
                           ? "bg-cyan-500/10 border-cyan-500/30 text-cyan-300"
-                          : "bg-white/5 border-white/10 text-white/40",
+                          : "bg-white/5 border-white/10 text-white/65",
                       )}
                     >
                       {batch.isPublicTeaser ? (
