@@ -14,6 +14,7 @@ import {
   RefreshCw,
   Layers,
 } from "lucide-react";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { MonoValue } from "@/components/ui/MonoValue";
 import {
   DropPresetsSection,
@@ -224,10 +225,24 @@ export function ProductRegistrationDrawer({
     onClose();
   };
 
+  useEffect(() => {
+    if (!isOpen || typeof window === "undefined") return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Register Product & Mint SKU"
+          className="fixed inset-0 z-50 overflow-hidden flex justify-end"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -263,7 +278,9 @@ export function ProductRegistrationDrawer({
               </div>
 
               <button
+                type="button"
                 onClick={onClose}
+                aria-label="Close registration drawer"
                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -529,17 +546,16 @@ export function ProductRegistrationDrawer({
                     </div>
 
                     {/* Proportional Split Bar */}
-                    <div className="h-3 w-full bg-white/10 rounded-full overflow-hidden flex">
-                      <div
-                        className="bg-[#CC5500] h-full transition-all duration-200"
-                        style={{ width: `${royaltyBps / 100}%` }}
-                        title={`Maker Royalty: ${royaltyPercent}%`}
-                      />
-                      <div
-                        className="bg-slate-700 h-full flex-1 transition-all duration-200"
-                        title={`Reseller Share: ${(100 - royaltyBps / 100).toFixed(1)}%`}
-                      />
-                    </div>
+                    <ProgressBar
+                      size="md"
+                      total={100}
+                      showTooltips
+                      testID="royalty-split-progress-bar"
+                      segments={[
+                        { id: "maker-royalty", label: "Maker Royalty", value: royaltyBps / 100, color: "#CC5500" },
+                        { id: "reseller-share", label: "Reseller Share", value: 100 - royaltyBps / 100, color: "bg-slate-700" },
+                      ]}
+                    />
 
                     {/* Split Details Breakdown Table */}
                     <div className="grid grid-cols-3 gap-2 text-center pt-1">

@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { motion } from "framer-motion";
 import {
   Package,
@@ -238,14 +239,20 @@ export function VendorDashboardClient({
                     <MonoValue className="text-[10px] text-white/30 mt-0.5">
                       {item.sku}
                     </MonoValue>
-                    <div className="h-1 w-32 bg-white/10 rounded-full mt-1.5 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          pct > 50 ? "bg-emerald-500" : pct > 20 ? "bg-amber-500" : "bg-red-500"
-                        }`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
+                    <ProgressBar
+                      size="sm"
+                      total={Math.max(1, item.maxStock)}
+                      showTooltips={false}
+                      className="w-32 mt-1.5"
+                      segments={[
+                        {
+                          id: "stock",
+                          label: "Stock",
+                          value: item.stock,
+                          color: pct > 50 ? "bg-emerald-500" : pct > 20 ? "bg-amber-500" : "bg-red-500",
+                        },
+                      ]}
+                    />
                   </div>
                   <div className="text-right flex-shrink-0">
                     <MonoValue className="text-xs">

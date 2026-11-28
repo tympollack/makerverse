@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles, Users, Trophy, Cpu, Wifi, Radio, Sliders, CheckCircle2, XCircle, Clock, Search, RefreshCw, Gift, Copy, Check, QrCode, Zap, ShieldCheck, Plus, Play, Pause, MapPin, Flame, Award, Send,
 } from "lucide-react";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, ChipUID } from "@/components/ui/MonoValue";
 import {
@@ -820,12 +821,14 @@ export function BoothEngine({
                         <p className="text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">
                           Evaluating Variable-Ratio Roll ({rubProgress}%)...
                         </p>
-                        <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                          <motion.div
-                            className="h-full bg-gradient-to-r from-orange-500 to-cyan-400"
-                            style={{ width: `${rubProgress}%` }}
-                          />
-                        </div>
+                        <ProgressBar
+                          size="sm"
+                          total={100}
+                          showTooltips={false}
+                          segments={[
+                            { id: "roll", label: "Roll", value: rubProgress, color: "bg-gradient-to-r from-orange-500 to-cyan-400" },
+                          ]}
+                        />
                       </motion.div>
                     )}
 

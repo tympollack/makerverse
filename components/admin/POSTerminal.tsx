@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Smartphone, Nfc, QrCode, Package, CheckCircle2, Layers, ArrowRight, RotateCcw, Wifi, ShoppingBag, Plus, Minus, Sparkles, ShieldCheck, Zap, Lock, ExternalLink, Copy, Check, CheckCheck, Tag, Receipt, FileCheck, ChevronRight, Search,
 } from "lucide-react";
+import { ProgressBar } from "@digitalcanopy/ui";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, PriceTag, ChipUID } from "@/components/ui/MonoValue";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -673,23 +674,17 @@ function HighTouchFlow({
                 </div>
 
                 {/* Split Bars */}
-                <div className="h-2 rounded-full bg-white/10 flex overflow-hidden gap-0.5">
-                  <div
-                    style={{ width: `${selectedItem.makerSharePct}%` }}
-                    className="bg-orange-500 rounded-l-full shadow-[0_0_8px_rgba(204,85,0,0.5)]"
-                    title={`Maker: ${selectedItem.makerSharePct}%`}
-                  />
-                  <div
-                    style={{ width: `${selectedItem.platformSharePct}%` }}
-                    className="bg-cyan-500"
-                    title={`Platform: ${selectedItem.platformSharePct}%`}
-                  />
-                  <div
-                    style={{ width: `${selectedItem.stakingSharePct}%` }}
-                    className="bg-violet-500 rounded-r-full"
-                    title={`Staking Pool: ${selectedItem.stakingSharePct}%`}
-                  />
-                </div>
+                <ProgressBar
+                  size="sm"
+                  total={100}
+                  showTooltips
+                  testID="pos-royalty-split-bar"
+                  segments={[
+                    { id: "maker", label: "Maker", value: selectedItem.makerSharePct, color: "bg-orange-500" },
+                    { id: "platform", label: "Platform", value: selectedItem.platformSharePct, color: "bg-cyan-500" },
+                    { id: "staking", label: "Staking Pool", value: selectedItem.stakingSharePct, color: "bg-violet-500" },
+                  ]}
+                />
 
                 {/* Breakdown items */}
                 <div className="grid grid-cols-3 gap-2 font-mono text-xs pt-1">

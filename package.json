@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@digitalcanopy/email": "^0.1.1",
-    "@digitalcanopy/ui": "^0.1.2",
+    "@digitalcanopy/ui": "^0.1.3",
     "@supabase/supabase-js": "^2.112.4",
     "clsx": "^2.1.1",
     "framer-motion": "^13.1.1",
