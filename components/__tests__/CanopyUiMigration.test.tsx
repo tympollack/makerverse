@@ -1,11 +1,12 @@
 import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HardwareInspectionModal } from "@/components/shop/HardwareInspectionModal";
 import { SpatialModal } from "@/components/shop/SpatialModal";
 import { LedgerAuditModal } from "@/components/shop/LedgerAuditModal";
 import { SkuMatrixTable } from "@/components/admin/SkuMatrixTable";
+import { ProductRegistrationDrawer } from "@/components/admin/ProductRegistrationDrawer";
 import { BRAND_PASSPORT, PRODUCTS, SHOPPABLE_POSTS } from "@/lib/mock/shopData";
 import type { InventoryItem } from "@/lib/mock/adminData";
 
@@ -62,20 +63,6 @@ describe("TASK-MKR-ADOPT-CANOPY-UI: Migrated Modals, DataTable & ProgressBar", (
     const user = userEvent.setup();
     const items: InventoryItem[] = [
       {
-        id: "inv-b",
-        sku: "SKU-B",
-        title: "Zeta Copper Ring",
-        stock: 2,
-        maxStock: 10,
-        priceCents: 4500,
-        royaltyBps: 500,
-        chipTier: "NTAG424_DNA",
-        coSignRequired: true,
-        status: "LOW_STOCK",
-        lastUpdated: new Date().toISOString(),
-        versionTag: "v2.0",
-      },
-      {
         id: "inv-a",
         sku: "SKU-A",
         title: "Alpha Leather Sleeve",
@@ -88,6 +75,20 @@ describe("TASK-MKR-ADOPT-CANOPY-UI: Migrated Modals, DataTable & ProgressBar", (
         status: "IN_STOCK",
         lastUpdated: new Date().toISOString(),
         versionTag: "v1.0",
+      },
+      {
+        id: "inv-b",
+        sku: "SKU-B",
+        title: "Zeta Copper Ring",
+        stock: 2,
+        maxStock: 10,
+        priceCents: 4500,
+        royaltyBps: 500,
+        chipTier: "NTAG424_DNA",
+        coSignRequired: true,
+        status: "LOW_STOCK",
+        lastUpdated: new Date().toISOString(),
+        versionTag: "v2.0",
       },
     ];
 
@@ -106,10 +107,50 @@ describe("TASK-MKR-ADOPT-CANOPY-UI: Migrated Modals, DataTable & ProgressBar", (
     expect(screen.getByTestId("sku-stock-bar-inv-b")).toBeInTheDocument();
     expect(screen.getByTestId("sku-stock-bar-inv-a")).toBeInTheDocument();
 
-    // Sort by Stock ascending -> inv-b (2) first
-    await user.click(screen.getByTestId("sku-matrix-table-header-stock"));
-    const rows = screen.getAllByRole("row");
-    expect(rows[1].textContent).toContain("SKU-B");
-    expect(rows[2].textContent).toContain("SKU-A");
+    // Initial order has SKU-A (stock 9) first; keyboard Enter on Stock sort button sorts ascending -> SKU-B first
+    const initialRows = screen.getAllByRole("row");
+    expect(initialRows[1].textContent).toContain("SKU-A");
+
+    const stockSortBtn = screen.getByRole("button", { name: /Sort by Stock \/ Batch/i });
+    stockSortBtn.focus();
+    expect(stockSortBtn).toHaveFocus();
+    await user.keyboard("{Enter}");
+
+    const ascRows = screen.getAllByRole("row");
+    expect(ascRows[1].textContent).toContain("SKU-B");
+    expect(ascRows[2].textContent).toContain("SKU-A");
+
+    // Second keyboard Enter switches to descending -> SKU-A returns first
+    await user.keyboard("{Enter}");
+    const descRows = screen.getAllByRole("row");
+    expect(descRows[1].textContent).toContain("SKU-A");
+    expect(descRows[2].textContent).toContain("SKU-B");
+  });
+
+  it("moves focus inside and traps Tab within ProductRegistrationDrawer, closing on Escape", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+
+    render(
+      <ProductRegistrationDrawer
+        isOpen
+        onClose={onClose}
+        onRegisterProduct={vi.fn()}
+      />,
+    );
+
+    const dialog = screen.getByRole("dialog", { name: /Register Product & Mint SKU/i });
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+
+    await waitFor(() => {
+      expect(dialog.contains(document.activeElement)).toBe(true);
+    });
+
+    await user.tab();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+
+    // Verify Escape closes drawer
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

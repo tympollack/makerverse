@@ -78,6 +78,15 @@ async function assertDialogContainedAndDismissible(page: Page, label: string) {
   }
 
   await page.waitForTimeout(300);
+  await expect
+    .poll(
+      () =>
+        dialog.evaluate(
+          (el) => el === document.activeElement || el.contains(document.activeElement),
+        ),
+      { message: `${label}: focus must move inside open dialog` },
+    )
+    .toBe(true);
   await assertAxeClean(page, `${label} (open dialog)`);
 
   await page.keyboard.press("Escape");
@@ -108,39 +117,45 @@ test.describe("Makerverse UI DoD Audit Suite (dod:ui)", () => {
     });
   }
 
-  test("Canopy UI modals & drawers enforce dialog semantics, containment, and Escape dismissal", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+  for (const vp of VIEWPORTS) {
+    test(`Canopy UI modals & drawers enforce dialog semantics, containment, and Escape dismissal (${vp.name})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
 
-    // 1. FoundingMakerModal on /
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: /Claim a Founding Maker Shop/i }).click();
-    await assertDialogContainedAndDismissible(page, "FoundingMakerModal");
+      // 1. FoundingMakerModal on /
+      await page.goto("/", { waitUntil: "load" });
+      await page.waitForTimeout(250);
+      await page.getByRole("button", { name: /Claim a Founding Maker Shop/i }).click();
+      await assertDialogContainedAndDismissible(page, `FoundingMakerModal [${vp.name}]`);
 
-    // 2. LedgerAuditModal, VersionReleaseBadge Modal & HardwareInspectionModal on /forge-collective
-    await page.goto("/forge-collective", { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: /Audit Contract/i }).click();
-    await assertDialogContainedAndDismissible(page, "LedgerAuditModal");
+      // 2. LedgerAuditModal, VersionReleaseBadge Modal & HardwareInspectionModal on /forge-collective
+      await page.goto("/forge-collective", { waitUntil: "load" });
+      await page.waitForTimeout(250);
+      await page.getByRole("button", { name: /Audit Contract/i }).click();
+      await assertDialogContainedAndDismissible(page, `LedgerAuditModal [${vp.name}]`);
 
-    await page.getByRole("button", { name: /SDK v0\.1\.0/i }).click();
-    await assertDialogContainedAndDismissible(page, "VersionReleaseBadgeModal");
+      await page.getByRole("button", { name: /SDK v0\.1\.0/i }).first().click();
+      await assertDialogContainedAndDismissible(page, `VersionReleaseBadgeModal [${vp.name}]`);
 
-    const inspectBtn = page.getByRole("button", { name: /Inspect DNA/i }).first();
-    if ((await inspectBtn.count()) > 0) {
-      await inspectBtn.click();
-      await assertDialogContainedAndDismissible(page, "HardwareInspectionModal");
-    }
+      const inspectBtn = page.getByRole("button", { name: /Inspect DNA/i }).first();
+      if ((await inspectBtn.count()) > 0) {
+        await inspectBtn.click();
+        await assertDialogContainedAndDismissible(page, `HardwareInspectionModal [${vp.name}]`);
+      }
 
-    // 3. ProductRegistrationDrawer & DataTable on /vendor/inventory
-    await page.goto("/vendor/inventory", { waitUntil: "domcontentloaded" });
-    await expect(page.getByTestId("sku-matrix-table")).toBeVisible();
-    await page.getByRole("button", { name: /Register Product/i }).click();
-    await assertDialogContainedAndDismissible(page, "ProductRegistrationDrawer");
+      // 3. ProductRegistrationDrawer & DataTable on /vendor/inventory
+      await page.goto("/vendor/inventory", { waitUntil: "load" });
+      await page.waitForTimeout(250);
+      await expect(page.getByTestId("sku-matrix-table")).toBeVisible();
+      await page.getByRole("button", { name: /Register Product/i }).click();
+      await assertDialogContainedAndDismissible(page, `ProductRegistrationDrawer [${vp.name}]`);
 
-    // 4. QuickScheduleModal on /vendor/schedule
-    await page.goto("/vendor/schedule", { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: /Schedule Drop/i }).click();
-    await assertDialogContainedAndDismissible(page, "QuickScheduleModal");
-  });
+      // 4. QuickScheduleModal on /vendor/schedule
+      await page.goto("/vendor/schedule", { waitUntil: "load" });
+      await page.waitForTimeout(250);
+      await page.getByRole("button", { name: /Schedule Drop/i }).click();
+      await assertDialogContainedAndDismissible(page, `QuickScheduleModal [${vp.name}]`);
+    });
+  }
 });

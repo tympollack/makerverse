@@ -55,7 +55,15 @@ export function SkuMatrixTable({
     () => [
       {
         key: "title",
-        header: "SKU / Drop Title",
+        header: (
+          <button
+            type="button"
+            aria-label="Sort by SKU / Drop Title"
+            className="inline-flex items-center gap-1 uppercase tracking-wider cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 rounded px-0.5"
+          >
+            SKU / Drop Title
+          </button>
+        ),
         sortable: true,
         minWidth: 220,
         accessor: (item) => `${item.sku} ${item.title}`,
@@ -83,7 +91,15 @@ export function SkuMatrixTable({
       },
       {
         key: "stock",
-        header: "Stock / Batch",
+        header: (
+          <button
+            type="button"
+            aria-label="Sort by Stock / Batch"
+            className="inline-flex items-center gap-1 uppercase tracking-wider cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 rounded px-0.5"
+          >
+            Stock / Batch
+          </button>
+        ),
         sortable: true,
         minWidth: 150,
         accessor: (item) => item.stock,
@@ -119,7 +135,15 @@ export function SkuMatrixTable({
       },
       {
         key: "royaltyBps",
-        header: "Royalty",
+        header: (
+          <button
+            type="button"
+            aria-label="Sort by Royalty"
+            className="inline-flex items-center gap-1 uppercase tracking-wider cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 rounded px-0.5"
+          >
+            Royalty
+          </button>
+        ),
         sortable: true,
         minWidth: 120,
         accessor: (item) => item.royaltyBps,
@@ -158,7 +182,7 @@ export function SkuMatrixTable({
         key: "actions",
         header: "Actions & Fulfillment",
         align: "right",
-        minWidth: 290,
+        minWidth: 340,
         render: (_val, item) => (
           <div className="w-full flex flex-wrap items-center justify-end gap-1.5">
             <button
@@ -277,8 +301,9 @@ export function SkuMatrixTable({
         columns={columns}
         data={filteredItems}
         getRowId={(row) => row.id}
-        rowHeight={84}
+        rowHeight={88}
         maxHeight={560}
+        virtualized={false}
         emptyState={emptyState}
         testID="sku-matrix-table"
         className="border-0 rounded-none bg-transparent shadow-none"

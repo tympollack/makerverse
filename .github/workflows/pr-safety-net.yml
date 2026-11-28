@@ -17,8 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_USE_MOCKS: "true"
-      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: local-anon-key-placeholder
+      MAKERVERSE_OFFLINE_MOCKS: "1"
+      NEXT_PUBLIC_OFFLINE_MOCKS: "1"
 
     steps:
       - name: Checkout repository

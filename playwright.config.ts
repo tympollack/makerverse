@@ -42,8 +42,9 @@ export default defineConfig({
           ...process.env,
           NEXT_PUBLIC_USE_MOCKS: "true",
           MAKERVERSE_OFFLINE_MOCKS: "1",
-          NEXT_PUBLIC_SUPABASE_URL: "disabled",
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: "disabled",
+          NEXT_PUBLIC_OFFLINE_MOCKS: "1",
+          NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-anon-key-placeholder",
         },
       },
 });

@@ -1,7 +1,7 @@
 // components/admin/ProductRegistrationDrawer.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -111,21 +111,6 @@ export function ProductRegistrationDrawer({
     }
   };
 
-  // Close on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    if (isOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen, onClose]);
-
   // Generate randomized craftsman SKU
   const handleGenerateSku = () => {
     const prefixes = ["FC-BLT", "FC-LTH", "FC-MTL", "FC-CPR", "FC-BRS"];
@@ -225,23 +210,91 @@ export function ProductRegistrationDrawer({
     onClose();
   };
 
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!isOpen || typeof window === "undefined") return;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const rafId = window.requestAnimationFrame(() => {
+      const container = drawerRef.current;
+      if (!container) return;
+      if (!container.contains(document.activeElement)) {
+        container.focus();
+      }
+    });
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const container = drawerRef.current;
+      if (!container) return;
+
+      const selector = [
+        'a[href]',
+        'button:not([disabled])',
+        'input:not([disabled])',
+        'select:not([disabled])',
+        'textarea:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+      ].join(", ");
+      const focusable = Array.from(container.querySelectorAll<HTMLElement>(selector)).filter(
+        (el) =>
+          !el.hasAttribute("disabled") &&
+          el.getAttribute("aria-hidden") !== "true" &&
+          (el.offsetParent !== null ||
+            (typeof navigator !== "undefined" && navigator.userAgent?.includes("jsdom"))),
+      );
+
+      if (focusable.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || document.activeElement === container) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
+        try {
+          previousFocusRef.current.focus();
+        } catch {
+          // Ignore focus restore failures if trigger unmounted
+        }
+      }
+    };
   }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <div
+          ref={drawerRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Register Product & Mint SKU"
-          className="fixed inset-0 z-50 overflow-hidden flex justify-end"
+          className="fixed inset-0 z-50 overflow-hidden flex justify-end focus:outline-none"
         >
           {/* Backdrop */}
           <motion.div
