@@ -19,8 +19,9 @@ describe("calculatePlatformFeeCents", () => {
     expect(calculatePlatformFeeCents(249)).toBe(5);
   });
 
-  it("rounds fractional cents up to avoid undercharging", () => {
-    expect(calculatePlatformFeeCents(251)).toBe(6);
+  it("rounds fractional cents to the nearest integer cent", () => {
+    expect(calculatePlatformFeeCents(251)).toBe(5);
+    expect(calculatePlatformFeeCents(275)).toBe(6);
   });
 
   it("returns zero for non-positive or invalid gross amounts", () => {

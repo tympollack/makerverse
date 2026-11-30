@@ -5,7 +5,7 @@ export const PLATFORM_FEE_MINIMUM_CENTS = 5;
  * Calculates the Makerverse platform fee for a gross sale amount.
  *
  * The commercial rule is 2% with a five-cent minimum. Fractional cents are
- * rounded up because the ledger records integer cents and must never undercharge.
+ * rounded to the nearest cent because the ledger records integer cents.
  */
 export function calculatePlatformFeeCents(grossCents: number): number {
   if (!Number.isFinite(grossCents) || grossCents <= 0) {
@@ -13,7 +13,7 @@ export function calculatePlatformFeeCents(grossCents: number): number {
   }
 
   const normalizedGrossCents = Math.ceil(grossCents);
-  const percentageFeeCents = Math.ceil(
+  const percentageFeeCents = Math.round(
     (normalizedGrossCents * PLATFORM_FEE_RATE_BPS) / 10_000,
   );
 
