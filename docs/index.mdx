@@ -1,0 +1,53 @@
+---
+title: Makerverse overview
+description: Plain-language overview of the Makerverse phygital commerce service, its environments, capabilities, and neighboring systems.
+---
+
+# Makerverse overview
+
+Makerverse is the SunShade Systems phygital commerce service. It helps makers sell limited physical goods, run timed drops, reserve stock, operate a vendor booth console, and send drop alert email.
+
+The service is a Next.js application. It uses Supabase for persistent data, Redis for fast cart holds, and Resend for email delivery. It can run locally with zero secrets by using the offline mock mode described in [Local setup](./setup.mdx).
+
+## Environments
+
+| Environment | URL | Notes |
+| --- | --- | --- |
+| Production | `https://makerverse.sunshade.icu` | This host is the verified production fallback in the application source. |
+| Staging | `https://makerverse-stag.sunshade.icu` | This is the SunShade staging hostname for this service. Set `MAKERVERSE_BASE_URL` explicitly for staging jobs and email links. |
+
+## Core capabilities
+
+- Recruit founding makers through the public onboarding landing page.
+- Present maker brand passports, product catalogs, and spatial shoppable posts.
+- Run scheduled, live, and retired product batch drops.
+- Let shoppers follow brands, product lines, and batches with email alert preferences.
+- Reserve inventory for a short checkout window without reducing physical stock at hold creation.
+- Give vendors an authenticated console for inventory, scheduling, cart holds, point of sale, booth installations, guestbook entries, raffles, and email telemetry.
+- Send drop launch alerts and ingest delivery, open, click, bounce, complaint, and suppression events.
+- Inspect physical provenance metadata for tagged product hardware.
+
+## System neighbors
+
+| Neighbor | Direction | Verified relationship |
+| --- | --- | --- |
+| `sunshade-db-platform` | Upstream owner | Owns the canonical Supabase schema, migrations, database functions, and Row-Level Security policies. Makerverse only consumes the `makerverse` schema. |
+| Supabase Postgres and Supabase Auth | Upstream service | Stores commerce data and verifies user access tokens. The server clients are pinned to the `makerverse` schema. |
+| Redis-compatible server | Optional upstream service | Executes atomic cart-hold Lua scripts through `REDIS_URL`. Local and test runs use an in-memory compatible implementation when Redis is absent. |
+| Resend | Upstream service | Delivers drop alert email through `@digitalcanopy/email` and returns signed telemetry webhooks. |
+| `@digitalcanopy/email` | Upstream package | Provides the batch notification client used by the drop alert dispatcher. |
+| `@digitalcanopy/ui` | Upstream package | Provides shared canopy UI primitives used by shop and vendor screens. |
+| Shopper browsers | Downstream consumers | Use public storefront pages, product demand signals, cart holds, drop alerts, and unsubscribe links. |
+| Vendor browsers | Downstream consumers | Use Supabase session access tokens to call authenticated vendor APIs and server actions. |
+| Vercel and GitHub Actions cron callers | Downstream machine consumers | Call `/api/cron/dispatch-drop-alerts` with a shared bearer secret. |
+| Resend webhook delivery | Downstream machine consumer | Posts signed email telemetry events to `/api/webhooks/resend`. |
+| `sunshade-docs` | Documentation consumer | Mounts this `docs/` directory and reads `meta.json` for the sidebar catalog. |
+
+## What this repository does not do
+
+- It does not own database migrations or Row-Level Security policy definitions.
+- It does not contain a blockchain RPC client. It records ledger addresses and provenance metadata supplied by the data layer.
+- It does not use a shared `.sunshade.icu` cookie for authentication in the current source. Browser sessions send Supabase access tokens as bearer tokens.
+- It does not need production secrets for a local mock-mode development server.
+
+Continue with [Architecture](./architecture.mdx) for system boundaries and exact contracts, or [Local setup](./setup.mdx) for a copy-pasteable developer setup.
