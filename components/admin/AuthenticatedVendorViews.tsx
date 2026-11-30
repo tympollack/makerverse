@@ -20,6 +20,7 @@ import type {
   RaffleAttempt,
 } from "@/lib/mock/adminData";
 import type { ProductBatch } from "@/lib/drops/lifecycle";
+import { loadPOSCatalog, type LoadedPOSCatalog } from "@/lib/pwa/offlineCatalog";
 
 async function getSessionToken(): Promise<string | null> {
   const sb = getSupabaseBrowserClient();
@@ -128,6 +129,7 @@ export function AuthenticatedHoldMonitor() {
 
 export function AuthenticatedPosTerminal() {
   const [transactions, setTransactions] = useState<POSTransaction[]>([]);
+  const [catalog, setCatalog] = useState<LoadedPOSCatalog | null>(null);
   const [revision, setRevision] = useState(0);
 
   useEffect(() => {
@@ -138,15 +140,22 @@ export function AuthenticatedPosTerminal() {
       const token = await getSessionToken();
       if (!token || !active) return;
       try {
-        const res = await fetch("/api/admin/pos", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!res.ok || !active) return;
-        const data = await res.json();
-        if (Array.isArray(data?.transactions)) {
-          setTransactions(data.transactions);
-          setRevision((r) => r + 1);
+        const [posRes, loadedCatalog] = await Promise.all([
+          fetch("/api/admin/pos", {
+            headers: { Authorization: `Bearer ${token}` },
+          }).catch(() => null),
+          loadPOSCatalog(token),
+        ]);
+
+        if (!active) return;
+        if (posRes?.ok) {
+          const data = await posRes.json();
+          if (Array.isArray(data?.transactions)) {
+            setTransactions(data.transactions);
+          }
         }
+        setCatalog(loadedCatalog);
+        setRevision((r) => r + 1);
       } catch {
         // Keep empty state on failure
       }
@@ -158,7 +167,17 @@ export function AuthenticatedPosTerminal() {
     };
   }, []);
 
-  return <POSTerminal key={revision} initialTransactions={transactions} />;
+  return (
+    <POSTerminal
+      key={revision}
+      initialTransactions={transactions}
+      catalogItems={catalog?.items ?? []}
+      catalogLoaded={catalog !== null}
+      catalogOffline={catalog?.offline ?? false}
+      catalogStoredAt={catalog?.storedAt}
+      catalogError={catalog?.error}
+    />
+  );
 }
 
 export function AuthenticatedBoothEngine() {

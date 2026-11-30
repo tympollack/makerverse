@@ -1,7 +1,7 @@
 // components/admin/POSTerminal.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Smartphone, Nfc, QrCode, Package, CheckCircle2, Layers, ArrowRight, RotateCcw, Wifi, ShoppingBag, Plus, Minus, Sparkles, ShieldCheck, Zap, Lock, ExternalLink, Copy, Check, CheckCheck, Tag, Receipt, FileCheck, ChevronRight, Search,
@@ -10,102 +10,25 @@ import { ProgressBar } from "@digitalcanopy/ui";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, PriceTag, ChipUID } from "@/components/ui/MonoValue";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { POS_TRANSACTIONS } from "@/lib/mock/adminData";
+import { IS_MOCK_ENABLED, POS_TRANSACTIONS } from "@/lib/mock/adminData";
 import type { POSTransaction, POSMode } from "@/lib/mock/adminData";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { calculatePlatformFeeCents, describePlatformFee } from "@/lib/commerce/platformFee";
+import type { VerifiedPOSCatalogItem } from "@/lib/pwa/offlineCatalog";
+import type { ProvenanceVerificationResult } from "@/lib/provenance/watermark";
 import { cn } from "@/lib/utils";
-
-// ─── Mock Customers for High-Touch Flow ────────────────────────────────────────
-
-interface CustomerProfile {
-  handle: string;
-  name: string;
-  address: string;
-  tier: "Gold Craftsman" | "Founding Patron" | "Verified Member";
-  tierBadge: string;
-  discountBps: number;
-}
-
-const MOCK_CUSTOMERS: CustomerProfile[] = [
-  {
-    handle: "@ironwood_maren",
-    name: "Maren Vance",
-    address: "0x8f2A...1cD9",
-    tier: "Gold Craftsman",
-    tierBadge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    discountBps: 500, // 5% community royalty rebate
-  },
-  {
-    handle: "@threadline_co",
-    name: "Elena Rostova",
-    address: "0x3cB7...F440",
-    tier: "Founding Patron",
-    tierBadge: "bg-violet-500/15 text-violet-300 border-violet-500/30",
-    discountBps: 750,
-  },
-  {
-    handle: "@dustpan_studios",
-    name: "Liam O'Connor",
-    address: "0x1Ab9...88D2",
-    tier: "Verified Member",
-    tierBadge: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
-    discountBps: 0,
-  },
-];
-
-// ─── High-Touch Catalog Items ($100+ Crafts) ───────────────────────────────────
-
-interface HighTouchItem {
-  id: string;
-  sku: string;
-  title: string;
-  price: number; // cents
-  chipTier: string;
-  chipUid: string;
-  cmac: string;
-  makerSharePct: number;
-  platformSharePct: number;
-  stakingSharePct: number;
-}
-
-const HIGH_TOUCH_CATALOG: HighTouchItem[] = [
-  {
-    id: "ht_001",
-    sku: "FC-BLT-K1-001",
-    title: "Blackened Copper Keyring — Gen 1",
-    price: 14800, // $148.00
-    chipTier: "NTAG424_DNA",
-    chipUid: "04:A3:F2:11:8E:2C:80",
-    cmac: "3A9F1C2E4B8D7F60",
-    makerSharePct: 85,
-    platformSharePct: 10,
-    stakingSharePct: 5,
-  },
-  {
-    id: "ht_002",
-    sku: "FC-LTH-WLT-003",
-    title: "Bridle Leather Bifold — Horween #003",
-    price: 21000, // $210.00
-    chipTier: "NTAG424_DNA",
-    chipUid: "04:B7:E1:22:3D:4A:91",
-    cmac: "C1A2B3D4E5F67890",
-    makerSharePct: 85,
-    platformSharePct: 10,
-    stakingSharePct: 5,
-  },
-  {
-    id: "ht_003",
-    sku: "FC-DM-KNFE-088",
-    title: "Damascus Pocket Blade — Walnut Grip",
-    price: 34000, // $340.00
-    chipTier: "NTAG424_DNA",
-    chipUid: "04:E5:F3:55:2A:9D:C4",
-    cmac: "FF00AA11CC22DD33",
-    makerSharePct: 88,
-    platformSharePct: 8,
-    stakingSharePct: 4,
-  },
-];
+import {
+  catalogItemToHighTouch,
+  catalogItemToLowTouch,
+  createPOSTransactionId,
+  FALLBACK_HIGH_TOUCH_CATALOG,
+  FALLBACK_LOW_TOUCH_ITEMS,
+  isHighTouchCatalogItem,
+  MOCK_CUSTOMERS,
+  type CustomerProfile,
+  type HighTouchItem,
+  type LowTouchItem,
+} from "./posCatalogData";
+import { usePOSTransactionPersistence } from "./usePOSTransactionPersistence";
 
 // ─── Mode Switcher ─────────────────────────────────────────────────────────────
 
@@ -160,12 +83,14 @@ function ModeSwitcher({
 type HTStep = "SELECT_ITEM" | "SCAN_QR" | "TAP_NFC" | "CONFIRM_MINT" | "MINTED";
 
 function HighTouchFlow({
+  items,
   onTransactionComplete,
 }: {
+  items: HighTouchItem[];
   onTransactionComplete: (tx: POSTransaction) => void;
 }) {
   const [step, setStep] = useState<HTStep>("SELECT_ITEM");
-  const [selectedItem, setSelectedItem] = useState<HighTouchItem>(HIGH_TOUCH_CATALOG[0]);
+  const [selectedItem, setSelectedItem] = useState<HighTouchItem>(items[0]);
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerProfile>(MOCK_CUSTOMERS[0]);
   const [isScanning, setIsScanning] = useState(false);
   const [nfcTapping, setNfcTapping] = useState(false);
@@ -228,7 +153,7 @@ function HighTouchFlow({
     setGeneratedTxHash(txHash);
 
     const newTx: POSTransaction = {
-      txId: `pos_tx_${Date.now()}`,
+      txId: createPOSTransactionId(),
       mode: "HIGH_TOUCH",
       productTitle: selectedItem.title,
       sku: selectedItem.sku,
@@ -245,10 +170,13 @@ function HighTouchFlow({
     setStep("MINTED");
   };
 
-  // Calculated royalty cuts
-  const makerPayout = Math.round((selectedItem.price * selectedItem.makerSharePct) / 100);
-  const platformFee = Math.round((selectedItem.price * selectedItem.platformSharePct) / 100);
-  const stakingPoolCut = selectedItem.price - makerPayout - platformFee;
+  // Calculated royalty cuts using the current 2% / $0.05-minimum platform fee rule
+  const platformFee = calculatePlatformFeeCents(selectedItem.price);
+  const stakingPoolCut = Math.round((selectedItem.price * selectedItem.stakingSharePct) / 100);
+  const makerPayout = Math.max(0, selectedItem.price - platformFee - stakingPoolCut);
+  const makerPct = selectedItem.price > 0 ? (makerPayout / selectedItem.price) * 100 : 0;
+  const platformPct = selectedItem.price > 0 ? (platformFee / selectedItem.price) * 100 : 0;
+  const stakingPct = selectedItem.price > 0 ? (stakingPoolCut / selectedItem.price) * 100 : 0;
 
   return (
     <div className="space-y-5">
@@ -314,10 +242,10 @@ function HighTouchFlow({
                 <h3 className="text-xs font-semibold text-white/80 uppercase tracking-widest">
                   Step 1: Select High-Value Craft Item
                 </h3>
-                <span className="font-mono text-[10px] text-orange-300">3 Verified Pieces In Stock</span>
+                <span className="font-mono text-[10px] text-orange-300">{items.length} Catalog Pieces In Stock</span>
               </div>
               <div className="divide-y divide-white/5">
-                {HIGH_TOUCH_CATALOG.map((item) => {
+                {items.map((item) => {
                   const isSelected = selectedItem.id === item.id;
                   return (
                     <div
@@ -340,6 +268,18 @@ function HighTouchFlow({
                           <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-violet-500/10 border border-violet-500/25 text-violet-300">
                             {item.chipTier}
                           </span>
+                          {item.verification && (
+                            <span
+                              className={cn(
+                                "text-[9px] font-mono px-1.5 py-0.2 rounded border",
+                                item.verification.valid
+                                  ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
+                                  : "bg-red-500/10 border-red-500/25 text-red-300",
+                              )}
+                            >
+                              {item.verification.valid ? "watermark verified" : "watermark invalid"}
+                            </span>
+                          )}
                         </div>
                       </div>
                       <div className="flex items-center gap-3 flex-shrink-0">
@@ -574,7 +514,7 @@ function HighTouchFlow({
                       <div className="w-3.5 h-3.5 rounded-full border border-white/20" />
                     )}
                     <span className={cn(nfcHandshakeStage >= 4 ? "text-emerald-400 font-bold" : "text-white/65")}>
-                      4. AES-128-CMAC Signature: {selectedItem.cmac} (MATCHED)
+                      4. AES-128-CMAC Signature: {selectedItem.cmac || "dynamic tap payload"} (MATCHED)
                     </span>
                   </div>
                 </div>
@@ -663,7 +603,7 @@ function HighTouchFlow({
                 <div className="p-3 rounded-xl bg-white/3 border border-white/8 space-y-1">
                   <p className="text-[10px] font-mono text-white/65 uppercase">CMAC Signature</p>
                   <MonoValue glow="cyan" className="text-[11px]">
-                    {selectedItem.cmac}
+                    {selectedItem.cmac || "DYNAMIC TAP CMAC"}
                   </MonoValue>
                   <p className="text-[9px] font-mono text-emerald-300">Verified Valid Signature</p>
                 </div>
@@ -685,9 +625,9 @@ function HighTouchFlow({
                   showTooltips
                   testID="pos-royalty-split-bar"
                   segments={[
-                    { id: "maker", label: "Maker", value: selectedItem.makerSharePct, color: "bg-orange-500" },
-                    { id: "platform", label: "Platform", value: selectedItem.platformSharePct, color: "bg-cyan-500" },
-                    { id: "staking", label: "Staking Pool", value: selectedItem.stakingSharePct, color: "bg-violet-500" },
+                    { id: "maker", label: "Maker", value: makerPct, color: "bg-orange-500" },
+                    { id: "platform", label: "Platform", value: platformPct, color: "bg-cyan-500" },
+                    { id: "staking", label: "Staking Pool", value: stakingPct, color: "bg-violet-500" },
                   ]}
                 />
 
@@ -695,19 +635,19 @@ function HighTouchFlow({
                 <div className="grid grid-cols-3 gap-2 font-mono text-xs pt-1">
                   <div className="p-2 rounded-lg bg-orange-500/10 border border-orange-500/20">
                     <p className="text-[9px] text-orange-300 uppercase font-semibold">
-                      Maker Cut ({selectedItem.makerSharePct}%)
+                      Maker Cut ({makerPct.toFixed(1)}%)
                     </p>
                     <p className="text-xs font-bold text-white mt-0.5">${(makerPayout / 100).toFixed(2)}</p>
                   </div>
                   <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
                     <p className="text-[9px] text-cyan-300 uppercase font-semibold">
-                      Platform ({selectedItem.platformSharePct}%)
+                      Platform ({platformPct.toFixed(1)}% · min $0.05)
                     </p>
                     <p className="text-xs font-bold text-white mt-0.5">${(platformFee / 100).toFixed(2)}</p>
                   </div>
                   <div className="p-2 rounded-lg bg-violet-500/10 border border-violet-500/20">
                     <p className="text-[9px] text-violet-300 uppercase font-semibold">
-                      Community ({selectedItem.stakingSharePct}%)
+                      Community ({stakingPct.toFixed(1)}%)
                     </p>
                     <p className="text-xs font-bold text-white mt-0.5">${(stakingPoolCut / 100).toFixed(2)}</p>
                   </div>
@@ -822,29 +762,14 @@ function HighTouchFlow({
   );
 }
 
-// ─── Low-Touch Flow ────────────────────────────────────────────────────────────
-
-interface LowTouchItem {
-  id: string;
-  sku: string;
-  title: string;
-  price: number; // cents
-  qty: number;
-}
-
-const INITIAL_LOW_TOUCH_ITEMS: LowTouchItem[] = [
-  { id: "lt_001", sku: "FC-MTL-PNT-007", title: 'Makers Pennant — 3" Steel Stamp', price: 2200, qty: 2 },
-  { id: "lt_002", sku: "FC-CPR-CFF-LNK-011", title: "Copper Coffee Link Bracelet", price: 7800, qty: 1 },
-  { id: "lt_003", sku: "FC-LTH-CRD-ORG-014", title: "Veg-Tan Cord Organizer — 3-Pack", price: 1600, qty: 3 },
-  { id: "lt_004", sku: "FC-BRS-PNT-022", title: "Brass Studio Monogram Pin", price: 3500, qty: 0 },
-];
-
 function LowTouchFlow({
+  items,
   onTransactionComplete,
 }: {
+  items: LowTouchItem[];
   onTransactionComplete: (tx: POSTransaction) => void;
 }) {
-  const [batchItems, setBatchItems] = useState<LowTouchItem[]>(INITIAL_LOW_TOUCH_ITEMS);
+  const [batchItems, setBatchItems] = useState<LowTouchItem[]>(items);
   const [isProcessing, setIsProcessing] = useState(false);
   const [checkedOut, setCheckedOut] = useState(false);
   const [receiptSummary, setReceiptSummary] = useState<{ total: number; itemCount: number } | null>(null);
@@ -867,13 +792,13 @@ function LowTouchFlow({
       // Append generated transactions for items checked out
       activeItems.forEach((item, index) => {
         const newTx: POSTransaction = {
-          txId: `pos_tx_${Date.now()}_${index}`,
+          txId: createPOSTransactionId(),
           mode: "LOW_TOUCH",
           productTitle: item.title,
           sku: item.sku,
           price: item.price * item.qty,
           buyerHandle: null,
-          chipUid: `04:${Math.random().toString(16).substring(2, 4).toUpperCase()}:${Math.random().toString(16).substring(2, 4).toUpperCase()}:${Math.random().toString(16).substring(2, 4).toUpperCase()}:11:22:33`,
+          chipUid: item.chipUid || "UNASSIGNED",
           status: "UNCLAIMED",
           timestamp: new Date().toISOString(),
           nfcTapped: false,
@@ -890,7 +815,7 @@ function LowTouchFlow({
 
   const handleResetBatch = () => {
     setCheckedOut(false);
-    setBatchItems(INITIAL_LOW_TOUCH_ITEMS);
+    setBatchItems(items);
     setReceiptSummary(null);
   };
 
@@ -1165,28 +1090,52 @@ function TransactionLedger({ transactions }: { transactions: POSTransaction[] })
 
 // ─── Main POSTerminal Component ────────────────────────────────────────────────
 
+function EmptyCatalogState({ mode }: { mode: POSMode }) {
+  return (
+    <FrostedCard className="flex flex-col items-center gap-3 py-8 text-center">
+      <Package className="w-8 h-8 text-white/30" />
+      <p className="text-sm font-semibold text-white/85">
+        No {mode === "HIGH_TOUCH" ? "high-touch" : "low-touch"} catalog items are available
+      </p>
+      <p className="max-w-md text-xs font-mono text-white/60 leading-relaxed">
+        Synchronize the booth catalog while online. Verified catalog items appear here and remain available offline after the first successful sync.
+      </p>
+    </FrostedCard>
+  );
+}
+
 export function POSTerminal({
   initialTransactions = POS_TRANSACTIONS,
+  catalogItems = [],
+  catalogLoaded = false,
+  catalogOffline = false,
+  catalogStoredAt,
+  catalogError,
 }: {
   initialTransactions?: POSTransaction[];
+  catalogItems?: VerifiedPOSCatalogItem[];
+  catalogLoaded?: boolean;
+  catalogOffline?: boolean;
+  catalogStoredAt?: string;
+  catalogError?: string;
 } = {}) {
   const [mode, setMode] = useState<POSMode>("HIGH_TOUCH");
   const [transactions, setTransactions] = useState<POSTransaction[]>(initialTransactions);
 
-  const handleTransactionComplete = (newTx: POSTransaction) => {
-    setTransactions((prev) => [newTx, ...prev]);
-    const sb = getSupabaseBrowserClient();
-    if (!sb || typeof fetch !== "function") return;
-    void sb.auth.getSession().then(({ data }) => {
-      const token = data?.session?.access_token;
-      if (!token) return;
-      return fetch("/api/admin/pos", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify(newTx),
-      });
-    }).catch(() => {});
-  };
+  const highTouchItems = useMemo(() => {
+    const synced = catalogItems.filter(isHighTouchCatalogItem).map(catalogItemToHighTouch);
+    if (synced.length > 0) return synced;
+    return catalogLoaded ? [] : FALLBACK_HIGH_TOUCH_CATALOG;
+  }, [catalogItems, catalogLoaded]);
+
+  const lowTouchItems = useMemo(() => {
+    const synced = catalogItems.filter((item) => !isHighTouchCatalogItem(item)).map(catalogItemToLowTouch);
+    if (synced.length > 0) return synced;
+    return catalogLoaded ? [] : FALLBACK_LOW_TOUCH_ITEMS;
+  }, [catalogItems, catalogLoaded]);
+
+  const watermarkVerifiedCount = catalogItems.filter((item) => item.verification.valid).length;
+  const { handleTransactionComplete, outboxPendingCount } = usePOSTransactionPersistence(setTransactions);
 
   return (
     <div className="space-y-6 max-w-4xl">
@@ -1201,9 +1150,42 @@ export function POSTerminal({
           </span>
         </div>
         <p className="text-xs font-mono text-white/65 mt-1">
-          High-Touch NFC Cryptographic Handshake ($100+) · Low-Touch Volume Batch Checkout
+          High-Touch NFC Cryptographic Handshake ($100+) · Low-Touch Volume Batch Checkout · {describePlatformFee()}
         </p>
       </div>
+
+      {(catalogItems.length > 0 || catalogOffline || catalogError) && (
+        <div
+          className={cn(
+            "px-4 py-3 rounded-xl border flex items-center gap-3",
+            catalogError
+              ? "bg-red-500/8 border-red-500/25 text-red-200"
+              : catalogOffline
+                ? "bg-amber-500/8 border-amber-500/25 text-amber-200"
+                : "bg-emerald-500/8 border-emerald-500/25 text-emerald-200",
+          )}
+          role="status"
+        >
+          {catalogError ? <Lock className="w-4 h-4 flex-shrink-0" /> : <ShieldCheck className="w-4 h-4 flex-shrink-0" />}
+          <p className="text-xs font-mono leading-relaxed">
+            {catalogError
+              ? catalogError
+              : catalogOffline
+                ? `Offline catalog active${catalogStoredAt ? ` · synchronized ${new Date(catalogStoredAt).toLocaleString()}` : ""}.`
+                : "Signed booth catalog synchronized."}
+            {catalogItems.length > 0 && ` ${watermarkVerifiedCount}/${catalogItems.length} provenance watermarks verified offline.`}
+          </p>
+        </div>
+      )}
+
+      {outboxPendingCount > 0 && (
+        <div className="px-4 py-3 rounded-xl bg-sky-500/8 border border-sky-500/25 flex items-center gap-3" role="status">
+          <RotateCcw className="w-4 h-4 text-sky-300 flex-shrink-0" />
+          <p className="text-xs font-mono text-sky-200 leading-relaxed">
+            {outboxPendingCount} offline sale{outboxPendingCount === 1 ? "" : "s"} queued locally. They will replay automatically when connectivity returns.
+          </p>
+        </div>
+      )}
 
       {/* Animated Mode Switcher Bar */}
       <ModeSwitcher mode={mode} setMode={setMode} />
@@ -1218,7 +1200,11 @@ export function POSTerminal({
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
           >
-            <HighTouchFlow onTransactionComplete={handleTransactionComplete} />
+            {highTouchItems.length > 0 ? (
+              <HighTouchFlow items={highTouchItems} onTransactionComplete={handleTransactionComplete} />
+            ) : (
+              <EmptyCatalogState mode="HIGH_TOUCH" />
+            )}
           </motion.div>
         ) : (
           <motion.div
@@ -1228,7 +1214,11 @@ export function POSTerminal({
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
           >
-            <LowTouchFlow onTransactionComplete={handleTransactionComplete} />
+            {lowTouchItems.length > 0 ? (
+              <LowTouchFlow items={lowTouchItems} onTransactionComplete={handleTransactionComplete} />
+            ) : (
+              <EmptyCatalogState mode="LOW_TOUCH" />
+            )}
           </motion.div>
         )}
       </AnimatePresence>
