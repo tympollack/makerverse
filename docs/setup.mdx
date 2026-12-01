@@ -1,0 +1,100 @@
+---
+title: Makerverse local setup
+description: Copy-pasteable zero-secret setup, environment variable reference, and pre-PR verification commands for Makerverse.
+---
+
+# Makerverse local setup
+
+This setup runs Makerverse without Supabase, Redis, Resend, or admin secrets. It uses the repository's offline mock mode for local development.
+
+## Prerequisites
+
+- Node.js 22, matching the repository CI workflow.
+- npm, included with Node.js.
+- PowerShell on Windows. The commands below also work as separate lines in most POSIX shells, except the `Test-Path` copy guard.
+
+## Zero-secret quick start
+
+Run these commands from the repository root:
+
+```powershell
+npm ci
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+npm run dev
+```
+
+Open `http://localhost:3000` after the server starts.
+
+Verify the health endpoint in another terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:3000/api/health
+```
+
+The zero-secret path uses these local values from `.env.example`:
+
+| Variable | Local value | Effect |
+| --- | --- | --- |
+| `MAKERVERSE_OFFLINE_MOCKS` | `1` | Forces server Supabase factory methods to return no live client. |
+| `NEXT_PUBLIC_OFFLINE_MOCKS` | `1` | Forces browser Supabase factory methods and health configuration checks to report no live client. |
+| `NEXT_PUBLIC_USE_MOCKS` | `true` | Allows local mock storefront and vendor data outside production. |
+
+Do not copy real production secrets into `.env.local` for ordinary local development.
+
+## Environment variable reference
+
+Blank values in `.env.example` mean the optional service is disabled locally. Fill them only when you need that live service.
+
+| Variable | Required for | Purpose |
+| --- | --- | --- |
+| `MAKERVERSE_OFFLINE_MOCKS` | Zero-secret local mode | Set to `1` to prevent server-side Supabase clients from connecting. |
+| `NEXT_PUBLIC_OFFLINE_MOCKS` | Zero-secret local mode | Set to `1` to prevent browser Supabase clients from connecting and to make health checks report offline mode. |
+| `NEXT_PUBLIC_USE_MOCKS` | Zero-secret local mode | Set to `true` to enable mock data outside production. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Live Supabase mode | Public Supabase project URL used by browser and server clients. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Live Supabase mode | Public anon key used by browser and server clients. |
+| `SUPABASE_URL` | Alternate server-only URL | Read only by service-role setup after the public URL. `next.config.ts` currently replaces a missing public URL with a placeholder, so do not rely on this fallback. Set `NEXT_PUBLIC_SUPABASE_URL` explicitly. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server mutations, admin auth, cron, webhooks, and dispatch | Server-only service key. Never expose it to browser code. |
+| `REDIS_URL` | Shared or multi-worker hold testing | Redis connection string for the cart-hold engine. Leave empty to use the in-memory engine. |
+| `ADMIN_API_KEY` | Admin API development | Shared server-side admin credential accepted by admin routes and shopper privileged checks. |
+| `CRON_SECRET` | Cron dispatch | Bearer or `x-cron-secret` credential for `/api/cron/dispatch-drop-alerts`. |
+| `INTERNAL_WEBHOOK_TOKEN` | Alternate cron dispatch credential | Accepted as another cron secret when configured. |
+| `RESEND_API_KEY` | Live email sending | API key used by `@digitalcanopy/email`. When absent, the email client runs in dry-run mode. |
+| `RESEND_WEBHOOK_SECRET` | Resend webhook ingestion | Signing secret for `/api/webhooks/resend`. The endpoint returns `503` when it is missing. |
+| `MAKERVERSE_BASE_URL` | Correct email and cron links | Canonical external base URL. It overrides the production default. Use the staging host for staging jobs. |
+| `NEXT_PUBLIC_APP_URL` | Alternate application base URL | Fallback base URL when `MAKERVERSE_BASE_URL` is absent. |
+| `MAKERVERSE_ALERTS_FROM_EMAIL` | Live drop alerts | Overrides the default drop alert sender. |
+| `MAKERVERSE_DEFAULT_FROM_EMAIL` | Live transactional email | Overrides the default transactional sender. |
+| `DROP_ALERT_MAX_AGE_HOURS` | Cron dispatch tuning | Maximum age of newly live batches included in unscoped dispatch. The application default is `24`. |
+
+`NFC_AES_MASTER_KEY` and `NEXT_PUBLIC_ENVIRONMENT` are not read by the current runtime source. Do not treat them as active configuration until code references them.
+
+## Optional live-service setup
+
+Use this path only when you need real Supabase, Redis, or Resend behavior.
+
+1. Keep `MAKERVERSE_OFFLINE_MOCKS` and `NEXT_PUBLIC_OFFLINE_MOCKS` unset or change them to `0`.
+2. Remove `NEXT_PUBLIC_USE_MOCKS=true` or set it to `false` when testing live empty-database behavior.
+3. Fill the Supabase URL and key values supplied by the SunShade platform secret store.
+4. Fill `REDIS_URL` only when a Redis-compatible service is available.
+5. Fill Resend values only when testing live delivery or signed webhook ingestion.
+6. Keep service-role and webhook secrets out of Git, screenshots, logs, and browser-visible variables.
+
+## Verification before a pull request
+
+Run these commands from the repository root:
+
+```powershell
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
+
+The CI safety net also runs the UI audit suite. Run it locally when changing UI behavior or accessibility-sensitive components:
+
+```powershell
+npx playwright install chromium
+npm run dod:ui
+```
+
+Target pull requests at `staging`. Confirm that no `.sql` migration files were added in this repository before opening the pull request.
