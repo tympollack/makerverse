@@ -58,6 +58,12 @@ Blank values in `.env.example` mean the optional service is disabled locally. Fi
 | `ADMIN_API_KEY` | Admin API development | Shared server-side admin credential accepted by admin routes and shopper privileged checks. |
 | `CRON_SECRET` | Cron dispatch | Bearer or `x-cron-secret` credential for `/api/cron/dispatch-drop-alerts`. |
 | `INTERNAL_WEBHOOK_TOKEN` | Alternate cron dispatch credential | Accepted as another cron secret when configured. |
+| `SUNSHADE_HUB_BASE_URL` | Hub ledger accrual | Base URL for the SunShade Hub. HTTPS is required outside local development. |
+| `SUNSHADE_HUB_LEDGER_BEARER_TOKEN` | Hub ledger accrual | Server-only credential for `POST /api/ledger/transaction`. |
+| `SUNSHADE_HUB_LEDGER_PROFILE_ID` | Hub ledger accrual | Platform ledger profile that receives positive `hub_points` entries. |
+| `MAKERVERSE_PROVENANCE_PRIVATE_KEY` | Signed POS catalogs | Server-only PKCS8 ECDSA P-256 private key used to sign catalog entries. Required for stable production signatures. |
+| `MAKERVERSE_PROVENANCE_PUBLIC_KEY` | Signed POS catalogs | SPKI public key returned with signed catalog entries. It must correspond to the configured private key. |
+| `NEXT_PUBLIC_MAKERVERSE_PROVENANCE_PUBLIC_KEY` | Browser provenance pinning | Optional public key used by booth clients to verify catalog signatures. Do not put private keys in `NEXT_PUBLIC_*` variables. |
 | `RESEND_API_KEY` | Live email sending | API key used by `@digitalcanopy/email`. When absent, the email client runs in dry-run mode. |
 | `RESEND_WEBHOOK_SECRET` | Resend webhook ingestion | Signing secret for `/api/webhooks/resend`. The endpoint returns `503` when it is missing. |
 | `MAKERVERSE_BASE_URL` | Correct email and cron links | Canonical external base URL. It overrides the production default. Use the staging host for staging jobs. |

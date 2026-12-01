@@ -18,7 +18,8 @@ Makerverse is a Next.js 16.3.2 and React 19.2.8 application. It combines a publi
 | Data access | `lib/db/**`, `lib/supabase/**` | Typed access to the Supabase `makerverse` schema with controlled mock fallback. |
 | Reservation engine | `lib/redis/**` | Atomic cart-hold creation, refresh, release, fulfillment, expiry, and stream events. |
 | Email automation | `lib/email/**` | Drop alert dispatch, unsubscribe content, and signed Resend telemetry ingestion. |
-| Provenance library | `lib/nfc/cmac.ts` | Internal NFC verification primitives. It is currently exercised by tests and is not wired to a public API route. |
+| Provenance libraries | `lib/nfc/cmac.ts`, `lib/provenance/**` | Internal NFC verification primitives plus ECDSA P-256 catalog signing and browser-side watermark verification for offline POS provenance. |
+| Offline booth runtime | `public/sw.js`, `lib/pwa/**` | Service-worker app-shell and static caching, network-first signed catalog synchronization, IndexedDB catalog fallback, and queued POS replay. |
 | Version guardrails | `lib/version/**` | Semantic version parsing, handshakes, stream interceptors, and API response guards. |
 
 The declared package integrations are `@digitalcanopy/ui` 0.1.3, `@digitalcanopy/email` 0.1.1, and `@supabase/supabase-js` 2.112.4. `@digitalcanopy/supabase` 0.1.0 is installed transitively through `@digitalcanopy/ui`, but this application does not import it directly.
@@ -78,8 +79,9 @@ Makerverse connects to Supabase with `db.schema` set to `makerverse`. The canoni
 | `GET /api/admin/inventory` | Admin | Returns inventory items. `includeOrders=1` also returns batch order rows grouped by SKU. |
 | `POST /api/admin/inventory` | Admin | Creates a product row. Required input fields are `title` and `sku`. |
 | `GET /api/admin/installations` | Admin | Returns booth installations. |
+| `GET /api/pos/catalog` | Admin | Returns the booth POS catalog with per-item provenance signatures and the catalog public key for offline verification. |
 | `GET /api/admin/pos` | Admin | Returns POS transactions. |
-| `POST /api/admin/pos` | Admin | Creates a POS transaction. Required input fields are `sku` and `productTitle`. |
+| `POST /api/admin/pos` | Admin | Creates a POS transaction. Required input fields are `sku` and `productTitle`. Stable UUID `txId` values are idempotent transaction IDs for offline replay. |
 | `GET /api/admin/raffle` | Admin | Returns raffle attempts. |
 | `POST /api/admin/raffle` | Admin | Creates a raffle attempt. Required input fields are `attendeeHandle` and `outcome`. |
 | `GET /api/admin/guestbook` | Admin | Returns guestbook entries. |
@@ -160,6 +162,10 @@ Admin API authentication accepts `Authorization: Bearer <token>` or `x-admin-key
 `lib/nfc/cmac.ts` implements internal primitives for NTAG424 DNA Secure Unique NFC verification. These include AES-128-CMAC, PICC data decryption, session key derivation, monotonic tap-counter checks, and constant-time comparison. The file also contains static NTAG and QR registry verification helpers.
 
 This library is currently referenced by its unit tests rather than a public route. Treat it as an internal security component until a route wires it to live traffic. Never commit chip master keys, log decrypted chip payloads, or place cryptographic secrets in client-side environment variables.
+
+`lib/provenance/serverWatermark.ts` signs canonical catalog payloads with ECDSA P-256/SHA-256 for `GET /api/pos/catalog`; production requires `MAKERVERSE_PROVENANCE_PRIVATE_KEY` and the corresponding `MAKERVERSE_PROVENANCE_PUBLIC_KEY`. Browser verification in `lib/provenance/watermark.ts` verifies the same canonical payload and can pin `NEXT_PUBLIC_MAKERVERSE_PROVENANCE_PUBLIC_KEY`. The catalog data layer never returns `physical_chips.cmac_secret_key`.
+
+Offline POS transactions use client-generated UUID `txId` values for idempotent replay through `POST /api/admin/pos`. The server applies the shared `max(5¢, 2%)` platform fee and posts the resulting fee cents as a positive `hub_points` accrual to SunShade Hub when `SUNSHADE_HUB_BASE_URL`, `SUNSHADE_HUB_LEDGER_BEARER_TOKEN`, and `SUNSHADE_HUB_LEDGER_PROFILE_ID` are configured. Hub delivery failure does not roll back an already recorded booth sale; the response reports `hubLedger.status`.
 
 ## Do Not Touch / Off-Limits Boundaries
 

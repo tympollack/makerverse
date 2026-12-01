@@ -492,34 +492,27 @@ export function DropScheduleCalendar({
             return (
               <div
                 key={key}
-                onClick={() => openNewForDay(day)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.target !== e.currentTarget) return;
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openNewForDay(day);
-                  }
-                }}
                 className={cn(
-                  "min-h-[96px] rounded-xl p-2 border transition-all cursor-pointer flex flex-col gap-1.5 text-left",
+                  "min-h-[96px] rounded-xl p-2 border transition-all flex flex-col gap-1.5 text-left",
                   isToday
                     ? "bg-[#CC5500]/10 border-[#CC5500]/50"
                     : inCurrentMonth || viewMode === "2week"
                       ? "bg-[#161616] border-white/8 hover:border-white/20"
-                      : "bg-[#121212]/60 border-white/5 opacity-55 hover:opacity-85",
+                      : "bg-[#121212]/60 border-white/5 hover:border-white/15",
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <span
+                  <button
+                    type="button"
+                    onClick={() => openNewForDay(day)}
                     className={cn(
-                      "font-mono text-[11px] font-bold",
+                      "font-mono text-[11px] font-bold cursor-pointer",
                       isToday ? "text-orange-400" : "text-white/70",
                     )}
+                    aria-label={`Add drop for ${day.toLocaleDateString()}`}
                   >
                     {day.getDate()}
-                  </span>
+                  </button>
                   {dayBatches.some((b) => overlappingIds.has(b.id)) && (
                     <AlertTriangle
                       className="w-3 h-3 text-amber-400"

@@ -1,5 +1,6 @@
 // lib/utils/exportBatchManifest.ts
 import { IS_MOCK_ENABLED, type InventoryItem, type NfcChipEntry } from "@/lib/mock/adminData";
+import { calculatePlatformFeeCents } from "@/lib/commerce/platformFee";
 
 export type GarmentSize = "S" | "M" | "L" | "XL" | "XXL";
 
@@ -103,8 +104,8 @@ export function calculateBatchSettlement(
   const basePriceDollars = (item.priceCents ?? 2500) / 100;
   const unitsSold = orders.length;
   const grossBaseSales = Number((unitsSold * basePriceDollars).toFixed(2));
-  const perUnitFee = Math.max(0.05, Number((basePriceDollars * 0.02).toFixed(4)));
-  const basePlatformFee = Number((unitsSold * perUnitFee).toFixed(2));
+  const perUnitPlatformFee = calculatePlatformFeeCents(Math.round(basePriceDollars * 100)) / 100;
+  const basePlatformFee = Number((unitsSold * perUnitPlatformFee).toFixed(2));
 
   const totalCollected = orders.reduce((acc, o) => acc + o.paidDollars, 0);
   const surplusDelta = Number(Math.max(0, totalCollected - grossBaseSales).toFixed(2));

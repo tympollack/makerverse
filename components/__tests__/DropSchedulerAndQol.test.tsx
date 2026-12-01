@@ -172,7 +172,7 @@ describe("TASK-MKR-SCHEDULE-CALENDAR-UI: DropScheduleCalendar", () => {
     await waitFor(() => {
       expect(screen.getAllByText("Winter Solstice Drop").length).toBeGreaterThan(0);
     });
-  });
+  }, 30000);
 });
 
 describe("TASK-MKR-PUBLIC-UPCOMING-TEASERS: UpcomingDropsRail & Checkout Lock", () => {

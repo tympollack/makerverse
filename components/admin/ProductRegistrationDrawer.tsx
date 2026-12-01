@@ -23,6 +23,7 @@ import {
 import { IS_MOCK_ENABLED, type InventoryItem } from "@/lib/mock/adminData";
 import type { ChipTier } from "@/lib/mock/shopData";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { calculatePlatformFeeCents, describePlatformFee } from "@/lib/commerce/platformFee";
 import { cn } from "@/lib/utils";
 
 interface ProductRegistrationDrawerProps {
@@ -124,9 +125,12 @@ export function ProductRegistrationDrawer({
   // EIP-2981 Royalty Payout Calculation Breakdown
   const royaltyPercent = (royaltyBps / 100).toFixed(1);
   const creatorRoyaltyAmount = (simulatedResalePrice * royaltyBps) / 10000;
-  const protocolCut = creatorRoyaltyAmount * 0.1; // 10% platform fee
-  const makerNetPayout = creatorRoyaltyAmount - protocolCut;
-  const resellerGrossPayout = simulatedResalePrice - creatorRoyaltyAmount;
+  const resalePriceCents = Math.max(0, Math.round(simulatedResalePrice * 100));
+  const protocolCut = calculatePlatformFeeCents(resalePriceCents) / 100;
+  const protocolCutPct = simulatedResalePrice > 0 ? (protocolCut / simulatedResalePrice) * 100 : 0;
+  const makerNetPayout = creatorRoyaltyAmount;
+  const resellerNetPayout = Math.max(0, simulatedResalePrice - creatorRoyaltyAmount - protocolCut);
+  const resellerNetPct = simulatedResalePrice > 0 ? (resellerNetPayout / simulatedResalePrice) * 100 : 0;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -614,7 +618,8 @@ export function ProductRegistrationDrawer({
                       testID="royalty-split-progress-bar"
                       segments={[
                         { id: "maker-royalty", label: "Maker Royalty", value: royaltyBps / 100, color: "#CC5500" },
-                        { id: "reseller-share", label: "Reseller Share", value: 100 - royaltyBps / 100, color: "bg-slate-700" },
+                        { id: "protocol-fee", label: "Protocol Fee", value: protocolCutPct, color: "#22D3EE" },
+                        { id: "reseller-share", label: "Reseller Net", value: resellerNetPct, color: "bg-slate-700" },
                       ]}
                     />
 
@@ -628,7 +633,7 @@ export function ProductRegistrationDrawer({
                           ${makerNetPayout.toFixed(2)}
                         </MonoValue>
                         <span className="text-[8px] font-mono text-white/65 block">
-                          {(Number(royaltyPercent) * 0.9).toFixed(1)}% net
+                          {royaltyPercent}% royalty
                         </span>
                       </div>
 
@@ -639,16 +644,16 @@ export function ProductRegistrationDrawer({
                         <MonoValue glow="cyan" className="text-xs font-bold mt-0.5">
                           ${protocolCut.toFixed(2)}
                         </MonoValue>
-                        <span className="text-[8px] font-mono text-white/65 block">10% of cut</span>
+                        <span className="text-[8px] font-mono text-white/65 block">{describePlatformFee()}</span>
                       </div>
 
                       <div className="p-2 rounded-lg bg-white/5 border border-white/10">
                         <p className="text-[9px] font-mono text-white/65 uppercase">Reseller Net</p>
                         <MonoValue glow="white" className="text-xs font-bold mt-0.5">
-                          ${resellerGrossPayout.toFixed(2)}
+                          ${resellerNetPayout.toFixed(2)}
                         </MonoValue>
                         <span className="text-[8px] font-mono text-white/65 block">
-                          {(100 - Number(royaltyPercent)).toFixed(1)}% share
+                          {resellerNetPct.toFixed(1)}% net
                         </span>
                       </div>
                     </div>
