@@ -1,0 +1,175 @@
+---
+title: Makerverse architecture
+description: System boundaries, data flows, database contracts, API endpoints, authentication rules, and off-limits boundaries for Makerverse.
+---
+
+# Makerverse architecture
+
+Makerverse is a Next.js 16.3.2 and React 19.2.8 application. It combines a public shopper storefront, a vendor operations console, API routes, server actions, a Redis-backed reservation engine, and email automation.
+
+## Runtime boundaries
+
+| Layer | Location | Responsibility |
+| --- | --- | --- |
+| Public web routes | `app/page.tsx`, `app/(shop)/[brandId]/page.tsx`, `app/(shop)/get-bent/page.tsx` | Maker onboarding, brand storefronts, drop pages, follows, demand signals, and cart-hold checkout entry points. |
+| Vendor web routes | `app/(admin)/vendor/**` | Authenticated vendor dashboard, inventory, schedule, holds, POS, and installations. |
+| API routes | `app/api/**/route.ts` | Public read APIs, shopper mutations, admin APIs, cron dispatch, unsubscribe handling, and Resend webhook ingestion. |
+| Server actions | `app/actions/**`, `app/(shop)/actions/**`, `app/(admin)/vendor/schedule/actions.ts` | Founding maker applications, follow preferences, and vendor drop scheduling. |
+| Data access | `lib/db/**`, `lib/supabase/**` | Typed access to the Supabase `makerverse` schema with controlled mock fallback. |
+| Reservation engine | `lib/redis/**` | Atomic cart-hold creation, refresh, release, fulfillment, expiry, and stream events. |
+| Email automation | `lib/email/**` | Drop alert dispatch, unsubscribe content, and signed Resend telemetry ingestion. |
+| Provenance library | `lib/nfc/cmac.ts` | Internal NFC verification primitives. It is currently exercised by tests and is not wired to a public API route. |
+| Version guardrails | `lib/version/**` | Semantic version parsing, handshakes, stream interceptors, and API response guards. |
+
+The declared package integrations are `@digitalcanopy/ui` 0.1.3, `@digitalcanopy/email` 0.1.1, and `@supabase/supabase-js` 2.112.4. `@digitalcanopy/supabase` 0.1.0 is installed transitively through `@digitalcanopy/ui`, but this application does not import it directly.
+
+## Database ownership and schema surface
+
+Makerverse connects to Supabase with `db.schema` set to `makerverse`. The canonical schema owner is `sunshade-db-platform`. This repository must not add SQL migrations, alter database functions, or change Row-Level Security policies. The local `supabase/tests` files are contract tests only.
+
+### Tables and views consumed by Makerverse
+
+| Object | Kind | How Makerverse uses it |
+| --- | --- | --- |
+| `brands` | Table | Reads brand passports, joins batch ownership, checks vendor ownership, counts health rows, seeds staging data, and resolves alert brand metadata. |
+| `product_lines` | Table | Seeds product lines and joins products back to their parent brand. |
+| `products` | Table | Reads storefront catalog and stock, creates admin inventory rows, counts health rows, joins NFC chips and holds, and seeds staging data. |
+| `physical_chips` | Table | Reads the vendor NFC batch queue and joins chip records to product hardware tiers. |
+| `cart_holds` | Table | Persists service-side reservation ledger rows, preflights active quantity, supports release fallback, and drives the admin active-holds view. |
+| `demand_signals` | Table | Upserts or deletes authenticated shopper interest signals and counts demand per product. |
+| `shoppable_posts` | Table | Reads spatial storefront scenes. |
+| `shoppable_pins` | Table | Reads pinned product coordinates through the embedded `shoppable_posts` select. It is not queried as a direct top-level table in current runtime code. |
+| `booth_installations` | Table | Reads vendor booth installation status and seeds staging installations. |
+| `guestbook_entries` | Table | Reads and inserts verified booth guestbook entries. |
+| `raffle_attempts` | Table | Reads and inserts booth raffle outcomes. |
+| `pos_transactions` | Table | Reads and inserts point-of-sale transactions and batch order export rows. |
+| `pilot_applications` | Table | Inserts founding maker applications from the public onboarding server action. |
+| `product_batches` | Table | Schedules vendor drops, validates alert signup windows, claims alert dispatch leases, records alert completion, and reads batch metadata. |
+| `drop_notify_subscriptions` | Table | Records batch launch notification signups while hiding duplicate membership behind uniform responses. |
+| `drop_subscriptions` | Table | Stores durable brand, product-line, and batch email subscriptions. It also powers unsubscribe links, dispatch recipient resolution, and reach metrics. |
+| `email_telemetry_events` | Table | Stores idempotent Resend webhook events and feeds vendor email telemetry aggregation. |
+| `v_batch_lifecycle` | View | Reads batch rows with the database-derived `DRAFT`, `SCHEDULED`, `LIVE`, or `RETIRED` release status. |
+
+### Database functions
+
+| Function | Current runtime relationship |
+| --- | --- |
+| `signal_product_interest` | Called by `POST /api/products/signal`. The route falls back to a service-side `demand_signals` upsert when the function is unavailable. |
+| `unsubscribe_drop_subscription` | Used as a fallback by `POST /api/unsubscribe` when the direct token update path cannot complete. |
+| `create_cart_hold` | Declared in the TypeScript database contract. The current hold route uses the Redis Lua engine plus a service-role `cart_holds` insert instead of calling this function. |
+| `execute_hold_release` | Declared in the TypeScript database contract and exercised by contract tests. The current release route uses Redis release logic plus a service-role status update instead of calling this function. |
+
+## API endpoint contracts
+
+| Endpoint | Access | Contract summary |
+| --- | --- | --- |
+| `GET /api/health` | Public | Returns service status, timestamp, database mode, schema name, brand count, product count, and version `0.1.0`. |
+| `GET /api/brands/[handle]` | Public | Returns `brand`, `products`, and `posts`, or `404` when the brand handle does not exist. |
+| `GET /api/products?brand=<handle>` | Public | Returns a `products` array. The `brand` query is optional. |
+| `POST /api/products/signal` | Verified shopper or privileged caller | Accepts `productId` and optional `active`. Returns `success`, `productId`, `active`, and `demandSignals`. Anonymous callers without a session identifier receive `401`. |
+| `GET /api/drops?brand=<handle>&mode=<mode>` | Public for `teasers` and `live`; admin for `all` | Default mode returns `teasers`. Mode `live` returns `batches`. Mode `all` requires admin authentication and returns `batches`. |
+| `POST /api/drops/notify` | Guest email or verified bearer user | Accepts `batchId` and optional `email`. It accepts only published public teaser batches that have not launched. It writes notification and durable subscription rows when configured. |
+| `POST /api/holds` | Shopper session or verified caller | Accepts `productId`, `qty` from 1 to 10, and `ttlSeconds` from 30 to 1800. Creates an atomic Redis hold and a service-side `cart_holds` row. Returns `201` on success. |
+| `GET /api/holds?holdId=<id>` | Hold owner or privileged caller | Returns the current Redis hold record or `404`. Verified-user holds require an authenticated caller. |
+| `POST /api/holds/release` | Hold owner or privileged caller | Accepts `holdId` and optional `reason`. Releases the Redis reservation and marks active database rows as `EXPIRED_RELEASE` without mutating physical stock. |
+| `GET /api/unsubscribe?token=<uuid>` | Public email link | Renders a read-only confirmation page. It never deactivates a subscription during mail scanner prefetch. |
+| `POST /api/unsubscribe?token=<uuid>` | Public email link | Deactivates the matching subscription and returns HTML or JSON based on the `Accept` header. |
+| `GET /api/admin/holds` | Admin | Returns active holds for the vendor console. |
+| `GET /api/admin/inventory` | Admin | Returns inventory items. `includeOrders=1` also returns batch order rows grouped by SKU. |
+| `POST /api/admin/inventory` | Admin | Creates a product row. Required input fields are `title` and `sku`. |
+| `GET /api/admin/installations` | Admin | Returns booth installations. |
+| `GET /api/admin/pos` | Admin | Returns POS transactions. |
+| `POST /api/admin/pos` | Admin | Creates a POS transaction. Required input fields are `sku` and `productTitle`. |
+| `GET /api/admin/raffle` | Admin | Returns raffle attempts. |
+| `POST /api/admin/raffle` | Admin | Creates a raffle attempt. Required input fields are `attendeeHandle` and `outcome`. |
+| `GET /api/admin/guestbook` | Admin | Returns guestbook entries. |
+| `POST /api/admin/guestbook` | Admin | Creates a guestbook entry. Required input fields are `attendeeHandle` and `comment`. |
+| `GET /api/admin/email-telemetry?brand=<handle>` | Admin | Returns aggregated reach, totals, per-batch engagement, and recent batch telemetry. |
+| `GET /api/cron/dispatch-drop-alerts` | Cron secret | Dispatches due drop alerts. Optional `batchId` query narrows the run. |
+| `POST /api/cron/dispatch-drop-alerts` | Cron secret | Same dispatcher with optional JSON body containing `batchId`. |
+| `POST /api/webhooks/resend` | Signed Resend webhook | Verifies Svix-compatible headers, stores idempotent telemetry, and auto-unsubscribes complaints, suppressions, and non-transient bounces. |
+
+Admin API authentication accepts `Authorization: Bearer <token>` or `x-admin-key`. Cron authentication accepts a bearer token or `x-cron-secret` matching `CRON_SECRET` or `INTERNAL_WEBHOOK_TOKEN`.
+
+## Main data flows
+
+### Storefront catalog flow
+
+1. Browser pages call the public API routes or data-access modules.
+2. Data-access modules query Supabase first when a live client is configured.
+3. Successful empty database results normally stay empty.
+4. In mock-enabled development, `getVendorBatches` is the current exception and substitutes sample batches after a successful empty schedule query.
+5. Mock rows are enabled only by `NEXT_PUBLIC_USE_MOCKS=true` outside production. `MAKERVERSE_OFFLINE_MOCKS=1` prevents live server clients, and `NEXT_PUBLIC_OFFLINE_MOCKS=1` prevents live browser clients. The offline flags do not enable mock rows by themselves.
+6. Production must not resurrect mock rows after an empty authoritative database query.
+
+### Vendor authentication flow
+
+1. The browser reads the current Supabase session.
+2. Vendor components send the access token as `Authorization: Bearer <token>`.
+3. Admin routes first accept a configured service key or admin key.
+4. Otherwise the server asks Supabase Auth to resolve the token.
+5. The server trusts only `app_metadata.role` values `admin` or `service_role` for administrative authorization.
+6. Drop scheduling also verifies brand ownership unless the caller is an admin.
+
+### Shopper identity flow
+
+1. Shopper routes prefer a verified bearer token.
+2. A configured admin key is privileged.
+3. `x-user-id` and `x-shopper-session` are treated as unverified guest identifiers.
+4. Client-supplied UUIDs are never accepted as authenticated identities without a verified token.
+5. Demand signals require a verified or privileged identity when Supabase persistence is active.
+
+### Cart hold flow
+
+1. `POST /api/holds` validates the product, quantity, and TTL.
+2. The service preflights unexpired database hold rows to account for cross-worker reservations.
+3. Redis executes the atomic creation script and records stream events.
+4. Supabase stores the corresponding `cart_holds` ledger row.
+5. If the database insert fails, the service releases the Redis hold as compensation.
+6. Release requires the owner or a privileged caller.
+7. Hold creation and release do not decrement or restore `products.stock_quantity` in the current application path. Active holds represent reserved availability.
+
+### Drop alert flow
+
+1. Vendor scheduling writes rows to `product_batches`.
+2. `v_batch_lifecycle` exposes the current release state.
+3. The cron endpoint queries unsent live batches.
+4. The dispatcher claims a batch with `drop_alert_claimed_at` to prevent duplicate concurrent sends.
+5. It deduplicates active brand, product-line, and batch subscriptions by email address.
+6. `@digitalcanopy/email` sends the batch notification through Resend.
+7. The dispatcher writes `drop_alert_sent_at` after non-dry-run processing, even when the batch has no subscribers. Treat it as a completion marker rather than proof that an email was delivered. Dry runs clear the claim lease instead.
+8. Resend webhooks write telemetry events with `svix_id` idempotency.
+9. Complaints, suppressions, and non-transient bounces deactivate matching active subscriptions.
+
+## Authentication, SSO, and security invariants
+
+- There is no shared `.sunshade.icu` cookie SSO implementation in this repository. Do not invent or depend on one here.
+- Supabase browser sessions are persisted in the browser client. Server authorization uses the bearer access token explicitly sent by the caller.
+- Never trust `user_metadata` for authorization. Administrative checks use `app_metadata.role` only.
+- Never expose `SUPABASE_SERVICE_ROLE_KEY` to browser code.
+- Every Supabase query or mutation must check the returned `{ error }` before using returned data or reporting success.
+- Direct client mutation of `cart_holds` is off-limits. Only the server-side reservation path may write hold ledger rows.
+- Unsubscribe tokens are secrets in practice. Do not return them in subscription creation responses or log them.
+- `GET /api/unsubscribe` must remain read-only so mail scanners cannot unsubscribe users.
+- Cron secrets are compared in constant time.
+- Resend webhook signatures use the signed content form `<id>.<timestamp>.<rawBody>`, a five-minute replay tolerance, and constant-time signature comparison.
+- Mock datasets are development and test tools only. They must not appear in production. New data-access paths must not resurrect mocks after a successful empty database result; the existing vendor-schedule exception is documented above.
+
+## Provenance cryptography notes
+
+`lib/nfc/cmac.ts` implements internal primitives for NTAG424 DNA Secure Unique NFC verification. These include AES-128-CMAC, PICC data decryption, session key derivation, monotonic tap-counter checks, and constant-time comparison. The file also contains static NTAG and QR registry verification helpers.
+
+This library is currently referenced by its unit tests rather than a public route. Treat it as an internal security component until a route wires it to live traffic. Never commit chip master keys, log decrypted chip payloads, or place cryptographic secrets in client-side environment variables.
+
+## Do Not Touch / Off-Limits Boundaries
+
+1. Do not create or edit `.sql` migrations in this repository. Schema migrations belong only in `sunshade-db-platform`.
+2. Do not edit database functions, views, triggers, or Row-Level Security policies from this repository.
+3. Do not weaken bearer-token, role, brand-ownership, shopper-identity, cron-secret, or webhook-signature checks.
+4. Do not trust client-supplied user IDs, email ownership, or roles without server verification.
+5. Do not commit secrets, service keys, webhook secrets, NFC keys, or real personal data.
+6. Do not add fake runtime metrics or hardcoded machine-specific paths.
+7. Do not re-enable mock data when `NEXT_PUBLIC_USE_MOCKS` is unset or when running in production.
+8. Do not bypass the Redis reservation path with direct shopper-side `cart_holds` writes.
+9. Documentation-only agent passes may write only `docs/**`, root Markdown files, and `.env.example`.
+10. Pull requests for this repository should target `staging` unless a SunShade platform maintainer explicitly requests another base.
