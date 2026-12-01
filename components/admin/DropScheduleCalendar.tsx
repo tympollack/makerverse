@@ -509,7 +509,7 @@ export function DropScheduleCalendar({
                       "font-mono text-[11px] font-bold cursor-pointer",
                       isToday ? "text-orange-400" : "text-white/70",
                     )}
-                    aria-label={`Schedule drop for ${day.toLocaleDateString()}`}
+                    aria-label={`Add drop for ${day.toLocaleDateString()}`}
                   >
                     {day.getDate()}
                   </button>
