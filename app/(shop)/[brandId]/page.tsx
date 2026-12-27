@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   BadgeCheck, ExternalLink, ShoppingBag, MapPin, Clock, Layers, Search, Copy, Check, ShieldCheck, Info, Maximize2, Key,
 } from "lucide-react";
-import { ProgressBar } from "@digitalcanopy/ui";
+import { ProgressBar } from "@digitalcanopy/ui/web";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { FollowToggle } from "@/components/ui/FollowToggle";
 import { DemandSignalButton } from "@/components/ui/DemandSignalButton";
@@ -844,8 +844,8 @@ export default function BrandShopPage({
           </section>
         )}
 
-        {/* Ecosystem Footer Bar with SDK Version Release Info */}
-        <footer className="pt-8 pb-12 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65 font-mono">
+        {/* Ecosystem SDK Version Release Info Bar */}
+        <div className="pt-8 pb-4 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65 font-mono">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white/70">MAKERVERSE ECOSYSTEM</span>
             <span>·</span>
@@ -855,7 +855,7 @@ export default function BrandShopPage({
             <VersionReleaseBadge variant="badge" />
             <span className="text-[11px]">Strict SemVer & Payload Envelope Guardrails Active</span>
           </div>
-        </footer>
+        </div>
       </div>
 
       {/* Spatial Modal Container */}

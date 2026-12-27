@@ -12,7 +12,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { CountdownTimer, TTLBar, formatTTL } from "@/components/ui/CountdownTimer";
 import { ACTIVE_HOLDS, IS_MOCK_ENABLED, type HoldEntry, type HoldState } from "@/lib/mock/adminData";
 import { cn } from "@/lib/utils";
-import { ModalShell } from "@digitalcanopy/ui";
+import { ModalShell } from "@digitalcanopy/ui/web";
 
 // ─── Stream Event Types ────────────────────────────────────────────────────────
 
@@ -542,7 +542,7 @@ function EventStreamLog({
       </div>
 
       {/* Stream event list */}
-      <div className="divide-y divide-white/5 max-h-72 overflow-y-auto font-mono text-xs">
+      <div className="divide-y divide-white/5 max-h-72 overflow-y-auto scrollbar-thin font-mono text-xs">
         {filteredEvents.length === 0 ? (
           <div className="p-8 text-center text-white/65 text-xs font-mono">
             No events logged matching filter

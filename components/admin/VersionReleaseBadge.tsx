@@ -17,7 +17,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { sdk, MAKERVERSE_RELEASE_VERSION } from "@/lib/version";
-import { ModalShell } from "@digitalcanopy/ui";
+import { ModalShell } from "@digitalcanopy/ui/web";
 import { cn } from "@/lib/utils";
 
 interface VersionReleaseBadgeProps {
@@ -143,12 +143,12 @@ export function VersionReleaseBadge({
         className="w-full max-w-lg rounded-2xl bg-[#141414] border border-white/12 shadow-[0_0_40px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
         headerClassName="px-5 py-4 border-b border-white/8 bg-[#181818]"
         footerClassName="px-5 py-3 border-t border-white/8 bg-[#181818]"
-        bodyClassName="p-0 overflow-hidden flex flex-col"
+        bodyClassName="p-0 overflow-hidden overscroll-auto flex flex-col"
       >
         <div
           tabIndex={0}
           aria-label="Makerverse SDK version and feature gates"
-          className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin p-5 space-y-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
                 {/* Handshake Status Card */}
                 <div className="p-3.5 rounded-xl bg-white/3 border border-white/8 space-y-2">

@@ -1,7 +1,8 @@
 // components/admin/ProductRegistrationDrawer.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -14,7 +15,15 @@ import {
   RefreshCw,
   Layers,
 } from "lucide-react";
-import { ProgressBar } from "@digitalcanopy/ui";
+import { ProgressBar } from "@digitalcanopy/ui/web";
+import {
+  registerModal,
+  unregisterModal,
+  isTopmostModal,
+  hasActiveFloatingOverlay,
+  trapTabFocus,
+  handleScrollContainment,
+} from "@digitalcanopy/ui/modal-manager";
 import { MonoValue } from "@/components/ui/MonoValue";
 import {
   DropPresetsSection,
@@ -214,15 +223,21 @@ export function ProductRegistrationDrawer({
     onClose();
   };
 
+  const drawerId = useId();
   const drawerRef = useRef<HTMLDivElement | null>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const formScrollRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
-    if (!isOpen || typeof window === "undefined") return;
-    previousFocusRef.current =
+    if (!isOpen || typeof window === "undefined" || typeof document === "undefined") return;
+    const previousFocus =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    registerModal({
+      id: drawerId,
+      onClose,
+      dialogRef: drawerRef,
+      previousFocusedElement: previousFocus,
+    });
 
     const rafId = window.requestAnimationFrame(() => {
       const container = drawerRef.current;
@@ -234,62 +249,54 @@ export function ProductRegistrationDrawer({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab") return;
-      const container = drawerRef.current;
-      if (!container) return;
-
-      const selector = [
-        'a[href]',
-        'button:not([disabled])',
-        'input:not([disabled])',
-        'select:not([disabled])',
-        'textarea:not([disabled])',
-        '[tabindex]:not([tabindex="-1"])',
-      ].join(", ");
-      const focusable = Array.from(container.querySelectorAll<HTMLElement>(selector)).filter(
-        (el) =>
-          !el.hasAttribute("disabled") &&
-          el.getAttribute("aria-hidden") !== "true" &&
-          (el.offsetParent !== null ||
-            (typeof navigator !== "undefined" && navigator.userAgent?.includes("jsdom"))),
-      );
-
-      if (focusable.length === 0) {
-        e.preventDefault();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first || document.activeElement === container) {
+        if (isTopmostModal(drawerId) && !hasActiveFloatingOverlay()) {
+          e.stopPropagation();
           e.preventDefault();
-          last.focus();
+          onClose();
         }
-      } else if (document.activeElement === last || !container.contains(document.activeElement)) {
-        e.preventDefault();
-        first.focus();
+        return;
+      }
+      if (e.key === "Tab" && drawerRef.current && isTopmostModal(drawerId)) {
+        trapTabFocus(drawerRef.current, e);
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, true);
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
-        try {
-          previousFocusRef.current.focus();
-        } catch {
-          // Ignore focus restore failures if trigger unmounted
-        }
-      }
+      window.removeEventListener("keydown", handleKeyDown, true);
+      unregisterModal(drawerId);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, drawerId]);
 
-  return (
+  useEffect(() => {
+    if (!isOpen) return;
+    const el = formScrollRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      // Preserve browser zoom (Ctrl+wheel / trackpad pinch) and macOS Cmd+wheel gestures
+      if (e.ctrlKey || e.metaKey) return;
+      handleScrollContainment(
+        el,
+        e.deltaY,
+        () => e.preventDefault(),
+        () => e.stopPropagation(),
+        e.target,
+      );
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+    };
+  }, [isOpen]);
+
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <div
@@ -345,7 +352,11 @@ export function ProductRegistrationDrawer({
             </div>
 
             {/* Scrollable Form Body */}
-            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6">
+            <form
+              ref={formScrollRef}
+              onSubmit={handleSubmit}
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin p-6 space-y-6"
+            >
               {saveError && (
                 <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/35 font-mono text-xs text-red-300">
                   {saveError}
@@ -724,6 +735,7 @@ export function ProductRegistrationDrawer({
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

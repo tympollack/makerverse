@@ -7,7 +7,6 @@ import { MonoValue } from "@/components/ui/MonoValue";
 import { VersionReleaseBadge } from "@/components/admin/VersionReleaseBadge";
 import { TELEMETRY } from "@/lib/mock/adminData";
 import { cn } from "@/lib/utils";
-import { AtmosphericBadge } from "@digitalcanopy/ui";
 
 interface EcosystemTelemetryBarProps {
   className?: string;
@@ -39,7 +38,10 @@ export function EcosystemTelemetryBar({ className, condensed = false }: Ecosyste
     >
       {/* Left: Section label & Live Pulse */}
       <div className="flex items-center gap-2 flex-shrink-0">
-        <AtmosphericBadge label="LIVE TELEMETRY" variant="telemetry" statusDot pulse size="sm" />
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-[11px] font-semibold text-cyan-300 backdrop-blur-sm">
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" aria-hidden="true" />
+          LIVE TELEMETRY
+        </span>
         {!condensed && (
           <span className="hidden md:inline font-mono text-[10px] text-white/65">
             Node: us-west-pdx-01

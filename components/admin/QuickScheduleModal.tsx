@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { CalendarDays, Clock, Sparkles, Eye, EyeOff } from "lucide-react";
-import { ModalShell } from "@digitalcanopy/ui";
+import { ModalShell } from "@digitalcanopy/ui/web";
 import type { ProductBatch } from "@/lib/drops/lifecycle";
 import type { ChipTier } from "@/lib/mock/shopData";
 import { cn } from "@/lib/utils";

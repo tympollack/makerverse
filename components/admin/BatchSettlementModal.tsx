@@ -3,7 +3,7 @@
 
 import { useMemo } from "react";
 import { Download, PackageCheck, DollarSign, Cpu, AlertTriangle } from "lucide-react";
-import { ModalShell } from "@digitalcanopy/ui";
+import { ModalShell } from "@digitalcanopy/ui/web";
 import type { InventoryItem, NfcChipEntry } from "@/lib/mock/adminData";
 import {
   buildBatchManifestOrders,

@@ -11,7 +11,7 @@ import {
   FileSpreadsheet,
   Plus,
 } from "lucide-react";
-import { DataTable, ProgressBar, type ColumnDef } from "@digitalcanopy/ui";
+import { DataTable, ProgressBar, type ColumnDef } from "@digitalcanopy/ui/web";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue } from "@/components/ui/MonoValue";
 import { StatusBadge, ChipTierBadge } from "@/components/ui/StatusBadge";

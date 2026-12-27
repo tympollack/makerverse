@@ -542,7 +542,7 @@ export function DualTrackCheckoutPanel({
           </span>
         </div>
 
-        <div className="divide-y divide-white/8 font-mono text-xs max-h-56 overflow-y-auto">
+        <div className="divide-y divide-white/8 font-mono text-xs max-h-56 overflow-y-auto scrollbar-thin">
           {ledger.map((entry) => (
             <div
               key={entry.id}
