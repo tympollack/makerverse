@@ -22,12 +22,12 @@
     "framer-motion": "^13.1.1",
     "ioredis": "^6.0.0",
     "lucide-react": "^1.33.0",
-    "next": "16.3.2",
+    "next": "16.4.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-native-web": "^0.21.2",
     "tailwind-merge": "^3.6.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
