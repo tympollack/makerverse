@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShieldCheck, Sparkles, Flame, Store } from "lucide-react";
+import { Sparkles, Flame, Store } from "lucide-react";
 import { NfcPassportSimulator } from "@/components/onboarding/NfcPassportSimulator";
 import { LiveDropsShowcase } from "@/components/onboarding/LiveDropsShowcase";
 import {
@@ -146,24 +146,6 @@ export function MakerHomeClient() {
 
         {/* Founding Cohort Application Form */}
         <FoundingApplicationForm />
-
-        {/* Footer */}
-        <footer className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/65">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#CC5500]" />
-            <span className="text-white/75 font-bold">MAKERVERSE</span>
-            <span>·</span>
-            <span>Creator-First Physical Proof &amp; Timed Drops</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link href="/get-bent" className="hover:text-[#22D3EE] transition-colors">
-              /get-bent Flagship Drop
-            </Link>
-            <Link href="/vendor" className="hover:text-orange-300 transition-colors">
-              /vendor Studio Admin
-            </Link>
-          </div>
-        </footer>
       </div>
 
       <FoundingMakerModal

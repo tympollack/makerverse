@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@digitalcanopy/ui/styles/scrollbar.css";
 @source "../node_modules/@digitalcanopy/ui/src";
 
 /* ─── Craftsman-Tech Design System ─────────────────────────────────────────── */
@@ -45,20 +46,15 @@ body {
   min-height: 100vh;
 }
 
-/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(204, 85, 0, 0.5);
+/* ─── Scoped Scrollbar Theme (opt-in .scrollbar-thin containers only) ────────── */
+@layer components {
+  .scrollbar-thin {
+    --dc-scrollbar-thumb: rgba(255, 255, 255, 0.14);
+    --dc-scrollbar-thumb-hover: rgba(204, 85, 0, 0.55);
+    --dc-scrollbar-track: transparent;
+    --dc-scrollbar-size: 6px;
+    --dc-scrollbar-radius: 3px;
+  }
 }
 
 /* ─── Selection ──────────────────────────────────────────────────────────────── */

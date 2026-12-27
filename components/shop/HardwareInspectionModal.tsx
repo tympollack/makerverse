@@ -10,7 +10,7 @@ import {
   Tag,
   Check,
 } from "lucide-react";
-import { Modal } from "@digitalcanopy/ui";
+import { Modal } from "@digitalcanopy/ui/web";
 import { ProvenanceBadge, TIER_CONFIG } from "@/components/ui/ProvenanceBadge";
 import { PriceTag, ChipUID } from "@/components/ui/MonoValue";
 import { type Product } from "@/lib/mock/shopData";
@@ -87,7 +87,7 @@ export function HardwareInspectionModal({
       testID="hardware-inspection-modal"
       className="max-w-3xl rounded-2xl border border-white/15 bg-[#181818] shadow-2xl"
       headerClassName="px-6 py-4 border-b border-white/10 bg-[#1E1E1E]"
-      bodyClassName="p-0 flex flex-col overflow-hidden"
+      bodyClassName="p-0 flex flex-col overflow-hidden overscroll-auto"
       footerClassName="px-6 py-4 border-t border-white/10 bg-[#161616] rounded-b-2xl"
       footer={
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -185,7 +185,7 @@ export function HardwareInspectionModal({
       </div>
 
       {/* Modal Body */}
-      <div className="p-6 overflow-y-auto flex-1 min-h-0 space-y-6">
+      <div className="p-6 overflow-y-auto overscroll-contain scrollbar-thin flex-1 min-h-0 space-y-6">
         {activeTab === "spec" && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

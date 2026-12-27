@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { ProgressBar } from "@digitalcanopy/ui";
+import { ProgressBar } from "@digitalcanopy/ui/web";
 import { motion } from "framer-motion";
 import {
   Package,

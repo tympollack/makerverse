@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ShieldCheck } from "lucide-react";
-import { Modal } from "@digitalcanopy/ui";
+import { Modal } from "@digitalcanopy/ui/web";
 import type { BrandPassport } from "@/lib/mock/shopData";
 import { formatCents } from "@/lib/utils";
 
@@ -28,7 +28,7 @@ export function LedgerAuditModal({ brand, onClose }: LedgerAuditModalProps) {
       testID="ledger-audit-modal"
       className="max-w-2xl rounded-2xl border border-white/15 bg-[#181818] shadow-2xl"
       headerClassName="px-6 py-4 border-b border-white/10 bg-[#1E1E1E]"
-      bodyClassName="p-6 space-y-4 font-mono text-xs"
+      bodyClassName="p-6 space-y-4 font-mono text-xs scrollbar-thin"
       footerClassName="px-6 py-3 border-t border-white/10 bg-[#161616] rounded-b-2xl"
       footer={
         <button

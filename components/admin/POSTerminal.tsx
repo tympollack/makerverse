@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Smartphone, Nfc, QrCode, Package, CheckCircle2, Layers, ArrowRight, RotateCcw, Wifi, ShoppingBag, Plus, Minus, Sparkles, ShieldCheck, Zap, Lock, ExternalLink, Copy, Check, CheckCheck, Tag, Receipt, FileCheck, ChevronRight, Search,
 } from "lucide-react";
-import { ProgressBar } from "@digitalcanopy/ui";
+import { ProgressBar } from "@digitalcanopy/ui/web";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, PriceTag, ChipUID } from "@/components/ui/MonoValue";
 import { StatusBadge } from "@/components/ui/StatusBadge";

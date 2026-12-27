@@ -7,6 +7,8 @@ import { SpatialModal } from "@/components/shop/SpatialModal";
 import { LedgerAuditModal } from "@/components/shop/LedgerAuditModal";
 import { SkuMatrixTable } from "@/components/admin/SkuMatrixTable";
 import { ProductRegistrationDrawer } from "@/components/admin/ProductRegistrationDrawer";
+import { MakerverseFooter } from "@/components/ui/MakerverseFooter";
+import { ModalShell } from "@digitalcanopy/ui/web";
 import { BRAND_PASSPORT, PRODUCTS, SHOPPABLE_POSTS } from "@/lib/mock/shopData";
 import type { InventoryItem } from "@/lib/mock/adminData";
 
@@ -127,20 +129,34 @@ describe("TASK-MKR-ADOPT-CANOPY-UI: Migrated Modals, DataTable & ProgressBar", (
     expect(descRows[2].textContent).toContain("SKU-B");
   });
 
-  it("moves focus inside and traps Tab within ProductRegistrationDrawer, closing on Escape", async () => {
+  it("portals ProductRegistrationDrawer to document.body, traps Tab, coordinates stacked scroll locks, and closes topmost on Escape", async () => {
     const user = userEvent.setup();
-    const onClose = vi.fn();
+    const onCloseDrawer = vi.fn();
+    const onCloseModal = vi.fn();
 
-    render(
-      <ProductRegistrationDrawer
-        isOpen
-        onClose={onClose}
-        onRegisterProduct={vi.fn()}
-      />,
+    const { container, rerender } = render(
+      <div>
+        <ProductRegistrationDrawer
+          isOpen
+          onClose={onCloseDrawer}
+          onRegisterProduct={vi.fn()}
+        />
+        <ModalShell isOpen={false} onClose={onCloseModal} title="Stacked Dialog">
+          <p>Topmost content</p>
+        </ModalShell>
+      </div>,
     );
 
     const dialog = screen.getByRole("dialog", { name: /Register Product & Mint SKU/i });
     expect(dialog).toHaveAttribute("aria-modal", "true");
+    // Portaled outside component container into document.body
+    expect(container.contains(dialog)).toBe(false);
+    expect(document.body.contains(dialog)).toBe(true);
+    expect(document.body.style.overflow).toBe("hidden");
+
+    const form = dialog.querySelector("form");
+    expect(form?.className).toContain("overscroll-contain");
+    expect(form?.className).toContain("scrollbar-thin");
 
     await waitFor(() => {
       expect(dialog.contains(document.activeElement)).toBe(true);
@@ -149,8 +165,70 @@ describe("TASK-MKR-ADOPT-CANOPY-UI: Migrated Modals, DataTable & ProgressBar", (
     await user.tab();
     expect(dialog.contains(document.activeElement)).toBe(true);
 
-    // Verify Escape closes drawer
+    // Stack a second modal on top; Escape dismisses only the topmost modal and keeps scroll lock
+    rerender(
+      <div>
+        <ProductRegistrationDrawer
+          isOpen
+          onClose={onCloseDrawer}
+          onRegisterProduct={vi.fn()}
+        />
+        <ModalShell isOpen onClose={onCloseModal} title="Stacked Dialog">
+          <p>Topmost content</p>
+        </ModalShell>
+      </div>,
+    );
+
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onCloseModal).toHaveBeenCalledTimes(1);
+    expect(onCloseDrawer).toHaveBeenCalledTimes(0);
+
+    // Closing the stacked modal while drawer stays open preserves body scroll lock
+    rerender(
+      <div>
+        <ProductRegistrationDrawer
+          isOpen
+          onClose={onCloseDrawer}
+          onRegisterProduct={vi.fn()}
+        />
+        <ModalShell isOpen={false} onClose={onCloseModal} title="Stacked Dialog">
+          <p>Topmost content</p>
+        </ModalShell>
+      </div>,
+    );
+    expect(document.body.style.overflow).toBe("hidden");
+
+    // Verify Escape now closes the drawer and releases scroll lock on unmount/close
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onCloseDrawer).toHaveBeenCalledTimes(1);
+
+    rerender(<div />);
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("renders MakerverseFooter via @digitalcanopy/ui/web SiteFooter with ecosystem and internal links", () => {
+    render(<MakerverseFooter />);
+
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).toBeInTheDocument();
+    expect(screen.getByText("MAKERVERSE")).toBeInTheDocument();
+
+    const flagshipLink = screen.getByRole("link", { name: /Flagship Drop/i });
+    expect(flagshipLink).toHaveAttribute("href", "/get-bent");
+    expect(flagshipLink).not.toHaveAttribute("target", "_blank");
+
+    const vendorLink = screen.getByRole("link", { name: /Vendor Studio/i });
+    expect(vendorLink).toHaveAttribute("href", "/vendor");
+    expect(vendorLink).not.toHaveAttribute("target", "_blank");
+
+    const canopyLink = screen.getByRole("link", { name: "The Digital Canopy" });
+    expect(canopyLink).toHaveAttribute("href", "https://www.sunshade.icu");
+    expect(canopyLink).toHaveAttribute("target", "_blank");
+    expect(canopyLink).toHaveAttribute("rel", "noopener noreferrer");
+
+    const allLinks = screen.getAllByRole("link");
+    for (const link of allLinks) {
+      expect(link.getAttribute("href")).not.toBe("#");
+    }
   });
 });

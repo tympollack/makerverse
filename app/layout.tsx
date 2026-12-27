@@ -6,6 +6,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { RouteProgressBar } from "@/components/ui/RouteProgressBar";
 import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
+import { MakerverseFooter } from "@/components/ui/MakerverseFooter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,7 +40,7 @@ export default function RootLayout({
     <html lang="en" className={cn(inter.variable, jetbrainsMono.variable)}>
       <body
         className={cn(
-          "bg-[#1A1A1A] text-[#F9F9F9] min-h-screen",
+          "bg-[#1A1A1A] text-[#F9F9F9] min-h-screen flex flex-col",
           inter.className,
         )}
       >
@@ -47,7 +48,8 @@ export default function RootLayout({
           <RouteProgressBar />
         </Suspense>
         <ServiceWorkerRegistration />
-        {children}
+        <div className="flex-1 flex flex-col">{children}</div>
+        <MakerverseFooter />
       </body>
     </html>
   );

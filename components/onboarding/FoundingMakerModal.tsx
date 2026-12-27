@@ -2,7 +2,7 @@
 "use client";
 
 import { Sparkles, ShieldCheck } from "lucide-react";
-import { ModalShell } from "@digitalcanopy/ui";
+import { ModalShell } from "@digitalcanopy/ui/web";
 import { FoundingApplicationFields } from "@/components/onboarding/FoundingApplicationForm";
 
 interface FoundingMakerModalProps {

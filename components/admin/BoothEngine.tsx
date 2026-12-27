@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles, Users, Trophy, Cpu, Wifi, Radio, Sliders, CheckCircle2, XCircle, Clock, Search, RefreshCw, Gift, Copy, Check, QrCode, Zap, ShieldCheck, Plus, Play, Pause, MapPin, Flame, Award, Send,
 } from "lucide-react";
-import { ProgressBar } from "@digitalcanopy/ui";
+import { ProgressBar } from "@digitalcanopy/ui/web";
 import { FrostedCard } from "@/components/ui/FrostedCard";
 import { MonoValue, ChipUID } from "@/components/ui/MonoValue";
 import {
@@ -518,7 +518,7 @@ export function BoothEngine({
             </div>
 
             {/* Real-time Attendee Feed Stream */}
-            <div className="divide-y divide-white/5 max-h-[560px] overflow-y-auto">
+            <div className="divide-y divide-white/5 max-h-[560px] overflow-y-auto scrollbar-thin">
               <AnimatePresence initial={false}>
                 {filteredGuestbook.map((entry) => {
                   const tierConfig = ATTENDEE_TIER_CONFIG[entry.verifiedTier];
@@ -914,7 +914,7 @@ export function BoothEngine({
                   </span>
                 </div>
 
-                <div className="divide-y divide-white/5 max-h-56 overflow-y-auto">
+                <div className="divide-y divide-white/5 max-h-56 overflow-y-auto scrollbar-thin">
                   {raffleAttempts.map((attempt) => (
                     <div
                       key={attempt.id}

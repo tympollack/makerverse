@@ -254,7 +254,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
         {/* Mobile Navigation Strip */}
         <nav
           aria-label="Vendor mobile navigation"
-          className="md:hidden flex items-center gap-1.5 px-4 py-2 border-b border-white/8 bg-[#141414] overflow-x-auto"
+          className="md:hidden flex items-center gap-1.5 px-4 py-2 border-b border-white/8 bg-[#141414] overflow-x-auto scrollbar-none"
         >
           {NAV_ITEMS.map((item) => {
             const active = item.exact
@@ -279,7 +279,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
         </nav>
 
         {/* Page Content Viewport */}
-        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-auto scrollbar-thin p-4 sm:p-6 lg:p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={pathname}

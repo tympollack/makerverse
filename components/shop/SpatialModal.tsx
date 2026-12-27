@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Layers, Sparkles, ChevronRight, Clock } from "lucide-react";
-import { Modal } from "@digitalcanopy/ui";
+import { Modal } from "@digitalcanopy/ui/web";
 import { ProvenanceBadge } from "@/components/ui/ProvenanceBadge";
 import { PriceTag } from "@/components/ui/MonoValue";
 import { PRODUCTS, type Product, type ShoppablePost, type ShoppablePin } from "@/lib/mock/shopData";
@@ -101,7 +101,7 @@ export function SpatialModal({
       testID="spatial-view-modal"
       className="max-w-5xl w-full max-h-[90vh] h-auto rounded-2xl border border-white/15 bg-[#161616] shadow-2xl"
       headerClassName="px-6 py-4 border-b border-white/10 bg-[#1A1A1A]/90"
-      bodyClassName="p-0 flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 min-h-0"
+      bodyClassName="p-0 flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 lg:grid-cols-12 min-h-0"
     >
       {/* Spatial Canvas (Left) */}
       <div className="lg:col-span-8 bg-black/60 relative min-h-[340px] sm:min-h-[440px] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
@@ -148,7 +148,7 @@ export function SpatialModal({
       </div>
 
       {/* Linked Products Sidebar (Right) */}
-      <div className="lg:col-span-4 p-5 sm:p-6 bg-[#161616] flex flex-col gap-4 overflow-y-auto">
+      <div className="lg:col-span-4 p-5 sm:p-6 bg-[#161616] flex flex-col gap-4 overflow-y-auto scrollbar-thin">
         <div>
           <span className="text-[10px] font-mono text-orange-400 uppercase tracking-wider font-semibold">
             Tagged In This Scene
