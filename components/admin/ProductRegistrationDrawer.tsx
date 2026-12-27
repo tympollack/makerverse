@@ -275,6 +275,8 @@ export function ProductRegistrationDrawer({
     if (!el) return;
 
     const onWheel = (e: WheelEvent) => {
+      // Preserve browser zoom (Ctrl+wheel / trackpad pinch) and macOS Cmd+wheel gestures
+      if (e.ctrlKey || e.metaKey) return;
       handleScrollContainment(
         el,
         e.deltaY,

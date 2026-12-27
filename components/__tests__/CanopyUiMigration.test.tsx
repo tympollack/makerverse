@@ -158,6 +158,34 @@ describe("TASK-MKR-ADOPT-CANOPY-UI: Migrated Modals, DataTable & ProgressBar", (
     expect(form?.className).toContain("overscroll-contain");
     expect(form?.className).toContain("scrollbar-thin");
 
+    // Ctrl+wheel / Meta+wheel zoom gestures must not be cancelled at scroll boundaries
+    const ctrlWheelEvent = new WheelEvent("wheel", {
+      deltaY: -100,
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    form?.dispatchEvent(ctrlWheelEvent);
+    expect(ctrlWheelEvent.defaultPrevented).toBe(false);
+
+    const metaWheelEvent = new WheelEvent("wheel", {
+      deltaY: -100,
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    form?.dispatchEvent(metaWheelEvent);
+    expect(metaWheelEvent.defaultPrevented).toBe(false);
+
+    // Ordinary wheel scrolling at the top boundary remains contained
+    const normalWheelEvent = new WheelEvent("wheel", {
+      deltaY: -100,
+      bubbles: true,
+      cancelable: true,
+    });
+    form?.dispatchEvent(normalWheelEvent);
+    expect(normalWheelEvent.defaultPrevented).toBe(true);
+
     await waitFor(() => {
       expect(dialog.contains(document.activeElement)).toBe(true);
     });
