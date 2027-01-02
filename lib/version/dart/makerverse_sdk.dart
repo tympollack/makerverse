@@ -12,6 +12,7 @@ import 'dart:math';
 
 part 'hold_timer.dart';
 part 'offline_queue.dart';
+part 'spatial_deep_links.dart';
 
 /// Strongly-typed, immutable representation of a Makerverse Ecosystem Version.
 class EcosystemVersion implements Comparable<EcosystemVersion> {
