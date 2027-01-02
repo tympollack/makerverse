@@ -7,8 +7,11 @@
 library makerverse_sdk;
 
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 part 'hold_timer.dart';
+part 'offline_queue.dart';
 
 /// Strongly-typed, immutable representation of a Makerverse Ecosystem Version.
 class EcosystemVersion implements Comparable<EcosystemVersion> {
