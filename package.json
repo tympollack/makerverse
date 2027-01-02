@@ -15,7 +15,7 @@
     "db:seed": "vitest run lib/db/seed.ts"
   },
   "dependencies": {
-    "@digitalcanopy/email": "^0.1.2",
+    "@digitalcanopy/email": "^0.2.0",
     "@digitalcanopy/ui": "^0.7.2",
     "@supabase/supabase-js": "^2.121.0",
     "clsx": "^2.1.1",

@@ -6,6 +6,14 @@
 /// for cross-platform Flutter/Dart client applications.
 library makerverse_sdk;
 
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+part 'hold_timer.dart';
+part 'offline_queue.dart';
+part 'spatial_deep_links.dart';
+
 /// Strongly-typed, immutable representation of a Makerverse Ecosystem Version.
 class EcosystemVersion implements Comparable<EcosystemVersion> {
   final int major;

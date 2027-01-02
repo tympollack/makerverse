@@ -149,3 +149,6 @@ export const sdk = new MakerverseSDK({ version: MAKERVERSE_RELEASE_VERSION });
 export function createMakerverseSDK(config?: MakerverseSDKConfig): MakerverseSDK {
   return new MakerverseSDK(config);
 }
+
+// Re-export headless SDK modules (hold timer, offline queue, spatial deep links)
+export * from "../sdk";

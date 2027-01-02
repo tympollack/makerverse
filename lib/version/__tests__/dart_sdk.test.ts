@@ -25,4 +25,24 @@ describe("Dart SDK Semantic Versioning Implementation", () => {
   it("checks forward major version mismatch during gateway handshake", () => {
     expect(dartCode).toContain("clientVersion.major > gatewayConfig.gatewayVersion.major");
   });
+
+  it("includes headless hold timer, offline queue, and spatial deep-link part files", () => {
+    const dartDir = path.resolve(__dirname, "../dart");
+    expect(dartCode).toContain("part 'hold_timer.dart';");
+    expect(dartCode).toContain("part 'offline_queue.dart';");
+    expect(dartCode).toContain("part 'spatial_deep_links.dart';");
+
+    const holdTimerDart = fs.readFileSync(path.join(dartDir, "hold_timer.dart"), "utf8");
+    expect(holdTimerDart).toContain("onPaymentFailed");
+    expect(holdTimerDart).toContain("onHoldExpired");
+    expect(holdTimerDart).toContain("onPaymentRetry");
+
+    const offlineQueueDart = fs.readFileSync(path.join(dartDir, "offline_queue.dart"), "utf8");
+    expect(offlineQueueDart).toContain("SqliteDemandQueueStorage");
+    expect(offlineQueueDart).toContain("HiveBoxDemandQueueStorage");
+
+    const deepLinksDart = fs.readFileSync(path.join(dartDir, "spatial_deep_links.dart"), "utf8");
+    expect(deepLinksDart).toContain("MakerverseDeepLinks");
+    expect(deepLinksDart).toContain("buildCozySpatialPostLink");
+  });
 });
